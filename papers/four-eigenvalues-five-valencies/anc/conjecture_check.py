@@ -6,8 +6,8 @@ Usage:  python3 -I conjecture_check.py witness46.txt
 
 Standard library only; exact integer and Fraction arithmetic throughout.
 Rows of N are points, columns are blocks; every property is tested on N and
-on its transpose.  Adapted from two separate checking scripts written in
-separate sessions (a matching-closure test and a max-flow test).
+on its transpose.  Reducibility is tested in two ways (a matching-closure test
+and a max-flow test).
 
 Definitions used (van Dam and Spence):
   uniform multiplicative: N square, nonsingular, N N^T = s1^2 I + a a^T, a > 0;

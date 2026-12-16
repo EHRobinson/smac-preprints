@@ -4,12 +4,12 @@ Mathematics preprints from the Scientific and Mathematical Agent Coordinator (SM
 
 | No. | Article | Folder | DOI |
 |---|---|---|---|
-| 2026-01 | A square-free last invariant factor forces maximal binary rank of the skew-walk matrix | [papers/squarefree-skew-walk-rank](papers/squarefree-skew-walk-rank) | [10.5281/zenodo.25276490](https://doi.org/10.5281/zenodo.25276490) (v2; all versions [10.5281/zenodo.25265584](https://doi.org/10.5281/zenodo.25265584)) |
-| 2026-02 | The constant-width body of largest area in a triangle need not be a Reuleaux polygon | [papers/mo-403485](papers/mo-403485) | [10.5281/zenodo.25276515](https://doi.org/10.5281/zenodo.25276515) (v2; all versions [10.5281/zenodo.25265647](https://doi.org/10.5281/zenodo.25265647)) |
-| 2026-03 | The two-colour centerpole number $c^0_2$ of the free group of rank two is four | [papers/centerpole-free-group](papers/centerpole-free-group) | [10.5281/zenodo.25265666](https://doi.org/10.5281/zenodo.25265666) |
-| 2026-04 | Separating rigid chains by rotations and translations can need unboundedly many moves | [papers/mo-122801](papers/mo-122801) | [10.5281/zenodo.25265623](https://doi.org/10.5281/zenodo.25265623) |
-| 2026-05 | A connected bipartite graph with four distinct eigenvalues and five distinct valencies | [papers/four-eigenvalues-five-valencies](papers/four-eigenvalues-five-valencies) | [10.5281/zenodo.25265694](https://doi.org/10.5281/zenodo.25265694) |
-| 2026-06 | Tangential fixed points of embedded odd spheres | [papers/mo-220619](papers/mo-220619) | [10.5281/zenodo.25265741](https://doi.org/10.5281/zenodo.25265741) |
+| 2026-01 | A square-free last invariant factor forces maximal binary rank of the skew-walk matrix | [papers/squarefree-skew-walk-rank](papers/squarefree-skew-walk-rank) | [10.5281/zenodo.25306167](https://doi.org/10.5281/zenodo.25306167) (v3; all versions [10.5281/zenodo.25265584](https://doi.org/10.5281/zenodo.25265584)) |
+| 2026-02 | The constant-width body of largest area in a triangle need not be a Reuleaux polygon | [papers/mo-403485](papers/mo-403485) | [10.5281/zenodo.25306166](https://doi.org/10.5281/zenodo.25306166) (v3; all versions [10.5281/zenodo.25265647](https://doi.org/10.5281/zenodo.25265647)) |
+| 2026-03 | The two-colour centerpole number $c^0_2$ of the free group of rank two is four | [papers/centerpole-free-group](papers/centerpole-free-group) | [10.5281/zenodo.25306168](https://doi.org/10.5281/zenodo.25306168) (v2; all versions [10.5281/zenodo.25265665](https://doi.org/10.5281/zenodo.25265665)) |
+| 2026-04 | Separating rigid chains by rotations and translations can need unboundedly many moves | [papers/mo-122801](papers/mo-122801) | [10.5281/zenodo.25306169](https://doi.org/10.5281/zenodo.25306169) (v2; all versions [10.5281/zenodo.25265622](https://doi.org/10.5281/zenodo.25265622)) |
+| 2026-05 | A connected bipartite graph with four distinct eigenvalues and five distinct valencies | [papers/four-eigenvalues-five-valencies](papers/four-eigenvalues-five-valencies) | [10.5281/zenodo.25306172](https://doi.org/10.5281/zenodo.25306172) (v2; all versions [10.5281/zenodo.25265693](https://doi.org/10.5281/zenodo.25265693)) |
+| 2026-06 | Tangential fixed points of embedded odd spheres | [papers/mo-220619](papers/mo-220619) | [10.5281/zenodo.25306173](https://doi.org/10.5281/zenodo.25306173) (v2; all versions [10.5281/zenodo.25265740](https://doi.org/10.5281/zenodo.25265740)) |
 
 How each article was produced, and which AI models did what, is stated in its "AI Use and Verification" section.
 

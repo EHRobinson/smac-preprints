@@ -1,7 +1,7 @@
 """Independent offline checks; run with python3 -u referee_checks.py.
 
 Uses Python integers and SymPy exact arithmetic, never floating point.
-This is referee-created evidence, not the proof's missing verification script.
+These checks were written separately from verify_squarefree_skew.py.
 """
 from collections import Counter
 from itertools import product

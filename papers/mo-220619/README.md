@@ -1,6 +1,8 @@
 # Tangential fixed points of embedded odd spheres
 
-SMAC Preprint 2026-06 · DOI [10.5281/zenodo.25265741](https://doi.org/10.5281/zenodo.25265741) · posted 16 December 2026
+SMAC Preprint 2026-06, version 2 · DOI [10.5281/zenodo.25306173](https://doi.org/10.5281/zenodo.25306173) · posted 16 December 2026; version 2, 16 December 2026
+
+Version 1: DOI [10.5281/zenodo.25265741](https://doi.org/10.5281/zenodo.25265741). All versions: DOI [10.5281/zenodo.25265740](https://doi.org/10.5281/zenodo.25265740).
 
 Edward Heath Robinson, Project Director, Scientific and Mathematical Agent Coordinator Project.
 
@@ -31,6 +33,6 @@ The article (PDF and LaTeX source) and the ancillary files other than code (the 
 
 ## How to cite
 
-Edward Heath Robinson, *Tangential fixed points of embedded odd spheres*, SMAC Preprint 2026-06, Zenodo, 2026, doi:10.5281/zenodo.25265741.
+Edward Heath Robinson, *Tangential fixed points of embedded odd spheres*, SMAC Preprint 2026-06, version 2, Zenodo, 2026, doi:10.5281/zenodo.25306173.
 
 Comments, questions and corrections are welcome as [issues](https://github.com/EHRobinson/smac-preprints/issues).

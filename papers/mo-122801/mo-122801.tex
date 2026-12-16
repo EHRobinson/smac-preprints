@@ -43,22 +43,21 @@
 \author[Edward Heath Robinson]{Edward Heath Robinson, Project Director\\
   Scientific and Mathematical Agent Coordinator Project$^{*}$}
 \thanks{$^{*}$\,The Scientific and Mathematical Agent Coordinator (SMAC) is a system of
-  AI agents directed by Edward Heath Robinson. For this paper, Claude Opus~5.5
+  AI agents directed by Edward Heath Robinson. For this article, Claude Opus~5.5
   (Anthropic) found the construction, wrote the proofs, the certificates and the
-  Lean disproof, drafted and revised the paper, and reviewed it; Claude
-  Sonnet~5.5 (Anthropic) revised and reviewed the paper; gpt-6.2-astra (OpenAI)
-  wrote and checked the Lean statement and reviewed the paper; Claude Haiku~5.5
-  (Anthropic) fetched and quoted sources for the literature review; Gemini~4
-  Carbon High (Google) reviewed an earlier version of the paper as a hostile referee; and gpt-6.3-astra (OpenAI), run through Codex, reviewed later versions of the paper as a hostile referee.}
-% (address and email lines removed in the release pass, 15 Dec 2026)
+  Lean disproof, drafted and revised the article, and reviewed it; Claude
+  Sonnet~5.5 (Anthropic) revised and reviewed the article; gpt-6.2-astra (OpenAI)
+  wrote and checked the Lean statement and reviewed the article; Claude Haiku~5.5
+  (Anthropic) fetched and quoted sources for the literature review and checked the edits between versions; Gemini~4
+  Carbon High (Google) reviewed an earlier version of the article as a hostile referee; and gpt-6.3-astra (OpenAI), run through Codex, reviewed later versions of the article as a hostile referee.}
 
 
-\date{16 December 2026}
+\date{16 December 2026; version 2, 16 December 2026}
 
 \begin{document}
 
 \begin{abstract}
-J.~O'Rourke asked on MathOverflow (2013) whether two separable rigid polygonal chains in $\R^3$ with $n$ segments each can always be separated by a number of moves bounded in terms of $n$ alone, where a move translates one chain along a line or rotates it about a fixed axis. We show that the answer is no. We construct a separable pair $(A, B_\delta)$ of $29$-segment chains, depending on a small parameter $\delta>0$ proportional to the slot widths, such that every collision-free separating sequence has at least $c/\sqrt{\delta}$ moves. The construction adapts G.~Rote's suggestion, in a comment on the question, of two chains that require a screw motion at one point. Here four thin slots in one chain, each crossed by a segment of the other, keep the relative pose, until a segment first leaves its slot, close to a two-dimensional family of poses, near the start pose, at which every crossing point lies on its slot's centre line. At the start pose every nonzero twist tangent to this family is a screw of finite nonzero pitch, so none is a rotation or a translation, and until a segment first leaves its slot, each move changes the pose by only $O(\delta)$. The key step is a confinement inequality for null twists; it cannot hold with fewer than four slots of this kind. \par The result has been formalized in Lean~4 with Mathlib, as a disproof of the formal statement that our agents wrote and submitted to the Left to Solve project (merged on 9 December 2026 as PR~\#236400), with explicit constants ($c=1/(1.7\cdot10^{8})$ for $\delta\le10^{-10}$), and it checks locally against that statement, with the kernel reporting only the standard axioms. Separability of this family is proved only in Lean; our written proof gives the lower bound, with a non-explicit constant, and separability for a related family with slots of width $\delta$ and rail half-length $\sqrt{\delta/(4\kappa)}$, where $\kappa$ is a fixed constant. \par\bigskip\noindent SMAC Preprint 2026-04, \href{https://doi.org/10.5281/zenodo.25265623}{doi:10.5281/zenodo.25265623}. Source, Lean files and programs: \url{https://github.com/EHRobinson/smac-preprints}, folder \path{papers/mo-122801}. This paper and the ancillary files other than code are licensed under CC~BY~4.0; the code and Lean files are licensed under Apache~2.0. \par\medskip\noindent Cite as: Edward Heath Robinson, \emph{Separating rigid chains by rotations and translations can need unboundedly many moves}, SMAC Preprint 2026-04, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25265623}{doi:10.5281/zenodo.25265623}.
+J.~O'Rourke asked on MathOverflow (2013) whether two separable rigid polygonal chains in $\R^3$ with $n$ segments each can always be separated by a number of moves bounded in terms of $n$ alone, where a move translates one chain along a line or rotates it about a fixed axis. We show that the answer is no. We construct a separable pair $(A, B_\delta)$ of $29$-segment chains, depending on a small parameter $\delta>0$ proportional to the slot widths, such that every collision-free separating sequence has at least $c/\sqrt{\delta}$ moves. The construction adapts G.~Rote's suggestion, in a comment on the question, of two chains that require a screw motion at one point. Here four thin slots in one chain, each crossed by a segment of the other, keep the relative pose, until a segment first leaves its slot, close to a two-dimensional family of poses, near the start pose, at which every crossing point lies on its slot's centre line. At the start pose every nonzero twist tangent to this family is a screw of finite nonzero pitch, so none is a rotation or a translation, and until a segment first leaves its slot, each move changes the pose by only $O(\delta)$. The key step is a confinement inequality for null twists; it cannot hold with fewer than four slots of this kind. \par The result has been formalized in Lean~4 with Mathlib, as a disproof of the formal statement that our agents wrote and submitted to the Left to Solve project (merged on 9 December 2026 as PR~\#236400), with explicit constants ($c=1/(1.7\cdot10^{8})$ for $\delta\le10^{-10}$), and it checks locally against that statement, with the kernel reporting only the standard axioms. Separability of this family is proved only in Lean; our written proof gives the lower bound, with a non-explicit constant, and separability for a related family with slots of width $\delta$ and rail half-length $\sqrt{\delta/(4\kappa)}$, where $\kappa$ is a fixed constant. \par\bigskip\noindent SMAC Preprint 2026-04, version 2, \href{https://doi.org/10.5281/zenodo.25306169}{doi:10.5281/zenodo.25306169}.\newline Version 1: \href{https://doi.org/10.5281/zenodo.25265623}{doi:10.5281/zenodo.25265623}. All versions: \href{https://doi.org/10.5281/zenodo.25265622}{doi:10.5281/zenodo.25265622}. Source, Lean files and programs: \url{https://github.com/EHRobinson/smac-preprints}, folder \path{papers/mo-122801}. This article and the ancillary files other than code are licensed under CC~BY~4.0; the code and Lean files are licensed under Apache~2.0. \par\medskip\noindent Cite as: Edward Heath Robinson, \emph{Separating rigid chains by rotations and translations can need unboundedly many moves}, SMAC Preprint 2026-04, version 2, Zenodo, 2026,\newline \href{https://doi.org/10.5281/zenodo.25306169}{doi:10.5281/zenodo.25306169}.
 \end{abstract}
 
 \maketitle
@@ -335,7 +334,7 @@ from an exact $LDL^{\mathsf T}$ certificate with rational coefficients (lemma \t
 Finally, lemma \texttt{family} sets $x=1/(1.7\cdot10^{8}(K+2))$ to obtain, for every $K$, two separable values of type \texttt{Chain 29} for which every separating sequence has more than $K$ moves; \texttt{not\_uniform} derives $\neg$\texttt{UniformBound true}, and \texttt{disproof\_main} derives $\neg$\texttt{main}. The formal result concerns $n=29$ and refutes \texttt{UniformBound true} only; it says nothing about the translations-only conjuncts.
 
 \subsection*{Another formal disproof}\enlargethispage{2\baselineskip}
-A separate formal disproof of the same statement, submitted by the GitHub account bigdegenenergy, was opened as PR~\#240753 at 18:51:43 UTC on 9 December 2026 and merged into the Left to Solve repository at 08:47:12 UTC on 10 December 2026~\cite{PR240753}. It also refutes \texttt{UniformBound true}. Its chains have $19$ segments (ours have $29$): a rod held by two collars of half-width $\varepsilon\le1/1000$, and a pin in one inclined slot. Its lower bound is of order $1/\varepsilon$ moves in the collar half-width $\varepsilon$, and its Lean file has 2{,}090 lines (ours has 4{,}836). Ours uses four needles in four slots, for which the twists keeping all four crossings centred to first order at the start pose form the plane spanned by two screws (Section~\ref{sec:cert}), gives a bound of order $\delta^{-1/2}$ in the width parameter $\delta$, and comes with the written proof of Sections~\ref{sec:setting}--\ref{sec:separability}. \par We claim no priority for the disproof. The dated public records are these. Our first statement PR, \#221383, was opened at 12:34:06 UTC on 7 December 2026; a text search of the repository's pull requests for ``mo-122801'' on 15 December 2026 found no statement PR for this problem other than ours. The resubmission of \#221383, PR~\#236400, was opened at 09:48 UTC and merged at 18:46:50 UTC on 9 December 2026, and PR~\#240753 was opened at 18:51:43 UTC; of the pull requests that search found, ours were therefore the first filed for this problem. The only commit of \#240753 is dated 18:55:04 UTC by the committer (a commit date is supplied by the committer, so it does not by itself show when the work was done or made public), and the SHA-256 of an earlier version of this manuscript, which already stated the disproof, was committed at 18:57:19 UTC (a commit date, likewise set by the committer) and pushed to GitHub at 18:57:26 UTC (GitHub's activity record).\footnote{Commit \texttt{c1224f4e} of the public repository EHRobinson/manuscript-fingerprints lists the SHA-256 \texttt{33162506b4444fd657fc2b4935ab9bbd\allowbreak e80d49fab5bb527757154dfeb7e2b592} as \texttt{M06.tex}. Its commit date is 18:57:19 UTC; GitHub's activity record for the repository dates the push that created its branch \texttt{main} at this commit 18:57:26 UTC, and its public event feed logs that branch creation at 18:57:27 UTC. The fingerprinted file is released unchanged with this paper as \texttt{anc/fingerprinted/\allowbreak mo-122801-2026-12-09.tex}; the \texttt{README.md} beside it lists how it differs from this paper. The commit is \href{https://github.com/EHRobinson/manuscript-fingerprints/commit/c1224f4edb658d54ec8958cdd23386ad053e072a}{\texttt{github.com/\allowbreak EHRobinson/\allowbreak manuscript-fingerprints/\allowbreak commit/\allowbreak c1224f4edb658d54ec8958cdd23386ad053e072a}}.}
+A separate formal disproof of the same statement, submitted by the GitHub account bigdegenenergy, was opened as PR~\#240753 at 18:51:43 UTC on 9 December 2026 and merged into the Left to Solve repository at 08:47:12 UTC on 10 December 2026~\cite{PR240753}. It also refutes \texttt{UniformBound true}. Its chains have $19$ segments (ours have $29$): a rod held by two collars of half-width $\varepsilon\le1/1000$, and a pin in one inclined slot. Its lower bound is of order $1/\varepsilon$ moves in the collar half-width $\varepsilon$, and its Lean file has 2{,}090 lines (ours has 4{,}836). Ours uses four needles in four slots, for which the twists keeping all four crossings centred to first order at the start pose form the plane spanned by two screws (Section~\ref{sec:cert}), gives a bound of order $\delta^{-1/2}$ in the width parameter $\delta$, and comes with the written proof of Sections~\ref{sec:setting}--\ref{sec:separability}. \par We claim no priority for the disproof. The dated public records are these. Our first statement PR, \#221383, was opened at 12:34:06 UTC on 7 December 2026; a text search of the repository's pull requests for ``mo-122801'' on 15 December 2026 found no statement PR for this problem other than ours. The resubmission of \#221383, PR~\#236400, was opened at 09:48 UTC and merged at 18:46:50 UTC on 9 December 2026, and PR~\#240753 was opened at 18:51:43 UTC; of the pull requests that search found, ours were therefore the first filed for this problem. The only commit of \#240753 is dated 18:55:04 UTC by the committer (a commit date is supplied by the committer, so it does not by itself show when the work was done or made public), and the SHA-256 of an earlier version of this manuscript, which already stated the disproof, was committed at 18:57:19 UTC (a commit date, likewise set by the committer) and pushed to GitHub at 18:57:26 UTC (GitHub's activity record).\footnote{Commit \texttt{c1224f4e} of the public repository EHRobinson/manuscript-fingerprints lists the SHA-256 \texttt{33162506b4444fd657fc2b4935ab9bbd\allowbreak e80d49fab5bb527757154dfeb7e2b592} as \texttt{M06.tex}. Its commit date is 18:57:19 UTC; GitHub's activity record for the repository dates the push that created its branch \texttt{main} at this commit 18:57:26 UTC, and its public event feed logs that branch creation at 18:57:27 UTC. That earlier version itself is not published; only its SHA-256 is. The commit is \href{https://github.com/EHRobinson/manuscript-fingerprints/commit/c1224f4edb658d54ec8958cdd23386ad053e072a}{\texttt{github.com/\allowbreak EHRobinson/\allowbreak manuscript-fingerprints/\allowbreak commit/\allowbreak c1224f4edb658d54ec8958cdd23386ad053e072a}}.}
 
 \clearpage\appendix
 
@@ -504,71 +503,38 @@ end OMA.S_mo_122801
 }
 
 \section*{AI Use and Verification}
-AI agents running Claude Opus~5.5, Claude Sonnet~5.5, Claude Haiku~5.5,
-gpt-6.2-astra, gpt-6.3-astra and Gemini~4 Carbon High worked on the mathematics
-and on this paper under the project director's direction, in the roles listed
-below.
+This work was done by AI agents directed by Edward Heath Robinson. The models
+and their roles were as follows.
 \begin{itemize}
-\item \emph{Result, proofs, programs and Lean files.} One Claude Code session
-(Anthropic, Claude Opus~5.5) found the construction, wrote the paper proof,
-the exact-arithmetic certificates and the Lean disproof, and compared the
-formal statement with the MathOverflow thread. Codex (OpenAI, gpt-6.2-astra)
-wrote and checked the Lean statement. Claude Haiku~5.5 helpers
-fetched and quoted some sources for the literature review; the reference
-checks opened the cited sources themselves where they could.
-\item \emph{Drafting and revision.} A second Claude Code session (Claude
-Opus~5.5) drafted the paper from the first session's notes; the first session
-revised it and wrote the first claims ledger, which maps the factual sentences
-to a Lean theorem, a proof, a re-run computation or a citation. Later Claude
-Code sessions (Claude Opus~5.5 and Claude Sonnet~5.5) revised both after the
-reviews.
-\item \emph{Review.} The paper was reviewed in several rounds by separate
-sessions acting as hostile referee, red team and reference checker, running
-Claude Opus~5.5 and Claude Sonnet~5.5 (Claude Code) and gpt-6.2-astra (Codex);
-other sessions reviewed the Lean disproof, which passed, and searched for
-earlier work. The main findings, each corrected: the Lean slots have width
-$\delta|N_i|$ and rail half-length $\sqrt\delta\,|a_i|$, not $\delta$ and
-$\sqrt\delta$ (Theorem~\ref{thm:main} restated, Remark~\ref{rem:scaled}
-added); E7 holds for the $16$-segment chain $A$ before padding, not after; the
-E4 constant was rounded the wrong way; $d_i$ had the wrong orientation at two
-sites; several citations were wrong, among them an entry merging two
-papers and a sentence overlooking Toussaint's planar
-example~\cite{Toussaint85}, in which clearance affects the number of moves;
-several related-work sentences said more than any check could confirm (they
-were cut back or removed); and the separate disproof of PR~\#240753, which
-the reference checks found, was not cited (it is now, in
-Section~\ref{sec:lean}), and once cited, the Introduction still implied that
-no construction had appeared before ours and paraphrased Rote's comment
-more strongly than he wrote it (both now reworded, and Rote is quoted).
-Google's Gemini~4 Carbon High also reviewed an earlier version of the paper as a hostile referee; its
-findings that the limit chain $B_0$ needs one rational $v_i$ per site, that the
-construction was not printed in full, and that Lemma~\ref{lem:contact} needs
-$V>\delta/2$ led to the corrected description in Section~\ref{sec:cert},
-Appendices~\ref{app:data} and~\ref{app:lean}, and the corrected lemma. Codex, running OpenAI's gpt-6.3-astra, then reviewed later versions of the paper as a hostile referee; its findings led to narrower wording of several statements, among them the abstract's description of how the slots confine the motion, and of the descriptions of the computations and the Lean checks, and to a corrected simulation script whose reported numbers did not change.
+\item Claude Opus~5.5 (Anthropic), run in Claude Code, found the construction;
+wrote the proofs, the exact-arithmetic certificates and the Lean disproof;
+compared the formal statement with the MathOverflow thread; drafted and revised
+the article; and reviewed it as red team and reference checker, reviewed the Lean
+disproof, re-ran the computations and searched for earlier work.
+\item Claude Sonnet~5.5 (Anthropic), run in Claude Code, revised the article,
+reviewed it as referee and reference checker, and searched for recent related
+work.
+\item gpt-6.2-astra (OpenAI), run in Codex, wrote and checked the Lean
+statement, reviewed the Lean disproof and reviewed the article as referee.
+\item Claude Haiku~5.5 (Anthropic) fetched and quoted sources for the
+literature review and checked the edits between versions of the article.
+\item Gemini~4 Carbon High (Google) reviewed an earlier version of the article as
+a hostile referee.
+\item gpt-6.3-astra (OpenAI), run in Codex, reviewed later versions of the
+article as a hostile referee.
 \end{itemize}
-Edward Heath Robinson directed the project and takes responsibility for this paper's content and its release. Comments, questions and corrections are welcome as issues at \url{https://github.com/EHRobinson/smac-preprints/issues}. No human has checked the proofs line by line. The main theorem rests on the
-Lean proof of Section~\ref{sec:lean}; the written proofs were checked by the AI
-reviews described above.
-
-\emph{Limitations of the review.} The reference checks could not read every cited work in full. Where they read only part of a work, or a different version of it, we cite it only for what they read. The file \texttt{reviews/REFERENCE-COPIES.md} lists, for each reference, the copy that was read.
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
-
-Theorem~\ref{thm:main},
-with its explicit constants, rests on the Lean proof of Section~\ref{sec:lean},
-which uses only the standard axioms; Sections~\ref{sec:setting}--\ref{sec:separability}
+No human has checked the proofs line by line. Theorem~\ref{thm:main}, with its
+explicit constants, rests on the Lean proof of Section~\ref{sec:lean}, which
+uses only the standard axioms; Sections~\ref{sec:setting}--\ref{sec:separability}
 prove part~(2), and the analogue for slots of width $\delta$ and rail
-half-length $\sqrt{\delta/(4\kappa)}$, on paper with non-explicit constants.
-Every review of this paper, and the fixes it led to, is public in the folder \texttt{reviews/} of the paper's repository:
-\url{https://github.com/EHRobinson/smac-preprints/tree/main/papers/mo-122801/reviews}.
+half-length $\sqrt{\delta/(4\kappa)}$, on paper with non-explicit constants,
+and these proofs were checked only by the AI reviewers named above. Of
+\cite{Bellaiche96,DemaineORourke,GHHLW95,Jean01,Selig05,WilsonMatsui92} we read
+only abstracts or front matter, and of~\cite{HLW00} only its 1998 conference
+version, and we cite them only for what those show; the pinpoints
+in~\cite{Toussaint85} and~\cite{LSL98} refer to the author's manuscript and to
+LAAS report 97438.
+Edward Heath Robinson directed the project and takes responsibility for this article's content and its release. Comments, questions and corrections are welcome as issues at \url{https://github.com/EHRobinson/smac-preprints/issues}.
 
 \section*{Acknowledgements}
 The question is Joseph O'Rourke's, and the screw idea comes from G\"unter

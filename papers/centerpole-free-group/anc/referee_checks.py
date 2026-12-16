@@ -1,4 +1,4 @@
-"""Small, exhaustive free-word checks for the referee report. No dependencies.
+"""Small, exhaustive free-word checks. No dependencies.
 
 These checks are sanity checks, not proofs of the unbounded statements.
 Letters 1, 2 mean a, b; negative letters mean their inverses.
@@ -115,7 +115,7 @@ def main():
                 assert abs(n) <= 2 * abs(centre)
     print("Cyclic sign-colouring bounds checked for centres -4,...,4.")
 
-    # A concrete counterexample to the REPORT'S literal exponent inequality.
+    # A concrete example showing that the exponent inequality fails for arbitrary powers.
     # H=F(a,b), r=[a,b], C=r^2. The primitive root loop already lifts with
     # covering degree one; traversing it twice does not create degree two.
     r = (1, 2, -1, -2)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline exact checks for the proof in squarefree-skew-proof.txt.
+"""Offline exact checks for the proof in the article skew-walk-rank.pdf.
 
 Requires the already-installed SymPy. No network, floating point, or servers.
 Run: python3 verify_squarefree_skew.py > verification-output.txt

@@ -11,4 +11,4 @@ PASS n=10: walk=201 edges; lengths=40..80; extracted simple odd cycle=165 edges;
 PASS n=30: walk=601 edges; lengths=120..240; extracted simple odd cycle=485 edges; disjoint from earlier walks
 PASS n=90: walk=1801 edges; lengths=360..720; extracted simple odd cycle=1445 edges; disjoint from earlier walks
 PASS n=270: walk=5401 edges; lengths=1080..2160; extracted simple odd cycle=4325 edges; disjoint from earlier walks
-All finite checks passed. The infinite family is proved in Section 3 of the note centerpole-free-group.tex.
+All finite checks passed. The infinite family is proved in Section 3 of the article centerpole-free-group.tex.

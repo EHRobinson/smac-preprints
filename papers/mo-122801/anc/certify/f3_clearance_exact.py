@@ -68,7 +68,7 @@ print("after t=TMAX: min z of A = %s > max z of B_0 = %s:" % (amin,bmax), amin>b
 # whose rail coordinate grows at rate a_i.z/|a_i| > 0); record that the needle is transversal to the slot plane:
 print("needles transversal to their slot planes (d_i.d_i > 0, slot plane normal = d_i):", all(dot(s['d'],s['d'])>0 for s in S))
 
-# B_delta simplicity, local part (the argument of the paper, Section 5): a vertical drop leaving a slot, or a rise entering one,
+# B_delta simplicity, local part (the argument of the article, Section 5): a vertical drop leaving a slot, or a rise entering one,
 # meets that slot's plane only at its endpoint, since no slot plane is vertical (d_i has positive z-component; checked in
 # appendix_check.py), so it misses the slot's non-adjacent pieces; and it is not collinear with the adjacent incoming or outgoing
 # piece, which has direction N_i, provided N_i is not vertical.  Exact check: N_x^2 + N_y^2 > 0.

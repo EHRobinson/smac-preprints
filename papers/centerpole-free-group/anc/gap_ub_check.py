@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline, dependency-free checks for the upper bound in Section 3 of the note centerpole-free-group.tex. Uppercase means inverse."""
+"""Offline, dependency-free checks for the upper bound in Section 3 of the article centerpole-free-group.tex. Uppercase means inverse."""
 from collections import deque
 
 INV = dict(zip("abAB", "ABab"))
@@ -193,7 +193,7 @@ def main():
         print(f"PASS n={n}: walk={len(labels)} edges; "
               f"lengths={min(map(len, vertices))}..{max(map(len, vertices))}; "
               f"extracted simple odd cycle={len(cl)} edges; disjoint from earlier walks")
-    print("All finite checks passed. The infinite family is proved in Section 3 of the note centerpole-free-group.tex.")
+    print("All finite checks passed. The infinite family is proved in Section 3 of the article centerpole-free-group.tex.")
 
 
 if __name__ == "__main__":
