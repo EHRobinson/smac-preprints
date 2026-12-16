@@ -1,0 +1,671 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{booktabs}
+\usepackage{etoolbox} \renewcommand{\UrlBreaks}{\do\/\do\-\do\.} \setlength{\parskip}{0.35\baselineskip plus 2pt minus 1pt} \setlength{\emergencystretch}{2em} \makeatletter\renewcommand{\section}{\@startsection{section}{1}{\z@}{2.2\linespacing\@plus.5\linespacing}{.8\linespacing}{\normalfont\large\bfseries\centering}}\def\@secnumfont{\bfseries}\def\@settitle{\begin{center}\Large\baselineskip20\p@\relax\bfseries\uppercasenonmath\@title\@title\end{center}}\patchcmd{\@setauthors}{\footnotesize}{\large\linespread{1.15}\selectfont}{}{\PatchFailed}\patchcmd{\abstract}{\scshape\abstractname.}{\bfseries A{\footnotesize BSTRACT}.}{}{\PatchFailed}\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SE}{\mathrm{SE}(3)}
+\newcommand{\se}{\mathfrak{se}(3)}
+
+% Characters used in the Lean display of Appendix B
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2228}{\ensuremath{\vee}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+
+\title[Rigid chains that need many moves]{Separating rigid chains by rotations and translations can need unboundedly many moves}
+
+\author[Edward Heath Robinson]{Edward Heath Robinson, Project Director\\
+  Scientific and Mathematical Agent Coordinator Project$^{*}$}
+\thanks{$^{*}$\,The Scientific and Mathematical Agent Coordinator (SMAC) is a system of
+  AI agents directed by Edward Heath Robinson. For this paper, Claude Opus~5.5
+  (Anthropic) found the construction, wrote the proofs, the certificates and the
+  Lean disproof, drafted and revised the paper, and reviewed it; Claude
+  Sonnet~5.5 (Anthropic) revised and reviewed the paper; gpt-6.2-astra (OpenAI)
+  wrote and checked the Lean statement and reviewed the paper; Claude Haiku~5.5
+  (Anthropic) fetched and quoted sources for the literature review; Gemini~4
+  Carbon High (Google) reviewed an earlier version of the paper as a hostile referee; and gpt-6.3-astra (OpenAI), run through Codex, reviewed later versions of the paper as a hostile referee.}
+% (address and email lines removed in the release pass, 15 Dec 2026)
+
+
+\date{16 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+J.~O'Rourke asked on MathOverflow (2013) whether two separable rigid polygonal chains in $\R^3$ with $n$ segments each can always be separated by a number of moves bounded in terms of $n$ alone, where a move translates one chain along a line or rotates it about a fixed axis. We show that the answer is no. We construct a separable pair $(A, B_\delta)$ of $29$-segment chains, depending on a small parameter $\delta>0$ proportional to the slot widths, such that every collision-free separating sequence has at least $c/\sqrt{\delta}$ moves. The construction adapts G.~Rote's suggestion, in a comment on the question, of two chains that require a screw motion at one point. Here four thin slots in one chain, each crossed by a segment of the other, keep the relative pose, until a segment first leaves its slot, close to a two-dimensional family of poses, near the start pose, at which every crossing point lies on its slot's centre line. At the start pose every nonzero twist tangent to this family is a screw of finite nonzero pitch, so none is a rotation or a translation, and until a segment first leaves its slot, each move changes the pose by only $O(\delta)$. The key step is a confinement inequality for null twists; it cannot hold with fewer than four slots of this kind. \par The result has been formalized in Lean~4 with Mathlib, as a disproof of the formal statement that our agents wrote and submitted to the Left to Solve project (merged on 9 December 2026 as PR~\#236400), with explicit constants ($c=1/(1.7\cdot10^{8})$ for $\delta\le10^{-10}$), and it checks locally against that statement, with the kernel reporting only the standard axioms. Separability of this family is proved only in Lean; our written proof gives the lower bound, with a non-explicit constant, and separability for a related family with slots of width $\delta$ and rail half-length $\sqrt{\delta/(4\kappa)}$, where $\kappa$ is a fixed constant. \par\bigskip\noindent SMAC Preprint 2026-04, \href{https://doi.org/10.5281/zenodo.25265623}{doi:10.5281/zenodo.25265623}. Source, Lean files and programs: \url{https://github.com/EHRobinson/smac-preprints}, folder \path{papers/mo-122801}. This paper and the ancillary files other than code are licensed under CC~BY~4.0; the code and Lean files are licensed under Apache~2.0. \par\medskip\noindent Cite as: Edward Heath Robinson, \emph{Separating rigid chains by rotations and translations can need unboundedly many moves}, SMAC Preprint 2026-04, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25265623}{doi:10.5281/zenodo.25265623}.
+\end{abstract}
+
+\maketitle
+\enlargethispage{1.5\baselineskip}
+
+\section{Introduction}\label{sec:intro}
+
+A \emph{chain} is a simple polygonal path in $\R^3$, regarded as a rigid body. In 2013 O'Rourke asked the following on MathOverflow~\cite{ORourkeMO}. Two chains $A$ and $B$, each with $n$ segments, are \emph{separable} if they can be moved, without ever touching, until a plane separates them. A \emph{move} translates one chain along a straight line, or rotates one chain about a fixed axis.
+
+\begin{enumerate}
+\item[Q1.] Is there a bound $M(n)$ such that every separable pair of $n$-segment chains can be separated in at most $M(n)$ moves?
+\item[Q2.] Are there separable pairs that need $\Omega(n^2)$ moves?
+\item[Q3.] The same questions when only translations are allowed.
+\end{enumerate}
+
+M.~Biro sketched a candidate $\Omega(n^2)$ example for translations, and R.~A.~P\'erez described a pair that cannot be separated at all. In a comment, G.~Rote considered \emph{screw motions} and wrote that such a motion ``can be approximated by a sequence of translations and rotations, but the number of steps might be large (not bounded in $n$)''; he compared this with the number of steps needed inside a slanted strip, and imagined ``two chains that require a screw motion at one point''. O'Rourke welcomed the point. No construction or proof appeared on the MathOverflow page, or, as far as we know, in the parts of the works listed below that we could read, before PR~\#240753 (Section~\ref{sec:lean}). We give a construction and a proof.
+
+\begin{theorem}\label{thm:main}
+There are a $29$-segment chain $A$ and, for each $\delta\in(0,10^{-10}]$, a $29$-segment chain $B_\delta$ whose slot $i$ ($i=1,\dots,4$) has width $\delta|N_i|$ and rail half-length $\sqrt\delta\,|a_i|$, where $a_i,N_i$ are the fixed vectors of Section~\ref{sec:cert} (so $1.9<|a_i|<4.2$ and $5.4<|N_i|<14.6$), such that for every such $\delta$:
+\begin{enumerate}
+\item the pair $(A,B_\delta)$ is separable by rotations about fixed axes and translations;
+\item every collision-free sequence of such moves that separates $A$ from $B_\delta$ has at least $c/\sqrt{\delta}$ moves, where $c=1/(1.7\cdot10^{8})$.
+\end{enumerate}
+In particular, Q1 with rotations allowed has a negative answer.
+\end{theorem}
+
+The Lean formalization proves Theorem~\ref{thm:main} as stated (Section~\ref{sec:lean}); the factors $|N_i|$ and $|a_i|$ appear because the formal chain is built from the unnormalized vectors $a_i,N_i$. Sections~\ref{sec:setting}--\ref{sec:separability} give a conceptual proof with non-explicit constants. Theorem~\ref{thm:lower} proves a lower bound of $cr/\delta$ moves, with some $c>0$, for every rail half-length $r$ with $\delta<r<\varepsilon$, and also, under the conditions of Remark~\ref{rem:scaled}, when each slot's width and half-length carry fixed factors as in Theorem~\ref{thm:main}; with $r=\sqrt\delta$ and $\delta$ small this gives part~(2) with a non-explicit constant. Theorem~\ref{thm:sep} proves separability for slots of width $\delta$ and rail half-length $r=\sqrt{\delta/(4\kappa)}$, with $\kappa$ as in Section~\ref{sec:cert}. For the family of Theorem~\ref{thm:main}, separability is proved in Lean. The bound in part~(2) exceeds $1$ only when $\delta<c^2\approx3.5\cdot10^{-17}$, so it is informative only for such $\delta$. The proof of the Lean lemma \texttt{separable} constructs a separating sequence of at most $256/\sqrt\delta+3$ moves (Section~\ref{sec:lean}; the count comes from that proof, not from the lemma's statement), so the number of moves needed grows like $\delta^{-1/2}$, up to constant factors.
+
+Fix $n\ge29$. Subdivide segments of $A$ and $B_\delta$ into collinear pieces until each has $n$ segments; this leaves the traces unchanged (Remark~\ref{rem:collinear} removes the collinear joints if a convention forbids them). Then take $\delta$ so small that $c/\sqrt\delta>n^2$. This gives separable pairs of $n$-segment chains that need more than $n^2$ moves, so Q2 with rotations has a positive answer as a consequence. (This consequence is proved here on paper only; the Lean formalization covers Q1 with rotations at $n=29$.) We do not settle Q1 or Q2 for translations only; see Remark~\ref{rem:translations}. A separate formal disproof of the same Lean statement, with a different construction, was merged into the Left to Solve repository as PR~\#240753; Section~\ref{sec:lean} compares the two.
+
+\subsection*{Idea}
+Chain $B_\delta$ contains four thin slots of width of order $\delta$, and chain $A$ contains four needles, one through each slot, crossing it on its centre line at the start. While its crossing point is between the rails, a needle cannot leave the strip between them without touching a rail, so the crossing point stays within half the slot's width of the centre line. We place the slots so that, at the start pose, the twists keeping all four crossing points on their centre lines to first order are exactly the twists in the plane spanned by two screws, and every nonzero twist in that plane is a screw of finite nonzero pitch. This plane is the tangent space at the start of the two-dimensional family of poses near the start at which all four crossing points lie on their centre lines, and until a needle first leaves its slot, the slots keep the relative pose close to that family; they do not force it to follow any single screw. \par Nontrivial rotations and translations are exactly the nonzero \emph{null} twists, so none of them is tangent to the family at the start, and every move is quickly pushed off course: until a needle first leaves its slot, each move changes the pose by only $O(\delta)$. To leave, a needle must travel a distance $r\asymp\sqrt{\delta}$ along its slot, so at least $c/\sqrt\delta$ moves are needed. The rail half-length $r$ is tuned to the curvature of the needle's path along one of these screws, the screw $\xi$ of Section~\ref{sec:cert}, so that this screw (approximated by many tiny moves) does lead out.
+
+\subsection*{Related work}
+\emph{Separability and assembly.} Toussaint's survey~\cite{Toussaint85} set up the vocabulary of movable separability by translations, rotations and screws; O'Rourke's moves are the non-simultaneous translations and rotations of its \S2. Snoeyink and Stolfi~\cite{SnoeyinkStolfi94} showed that two hands do not always suffice for convex objects. Halperin, Latombe and Wilson~\cite{HLW00} gave a general framework for assembly planning, the motion-space approach. Assembly planners also partition assemblies under infinitesimal motions in translation and rotation~\cite{WilsonMatsui92,GHHLW95}. Here the question is the number of finite moves. See the recent problem list of Abrahamsen and Halperin~\cite{AbrahamsenHalperin}.
+
+\emph{Lower bounds on the number of moves.} Toussaint~\cite[\S2]{Toussaint85} describes an example of Chazelle et al.\ in which the number of motions is exponential in the number of objects; he cites it from a 1983 University of Waterloo technical report (CS-83-34) of Chazelle et al., \emph{The complexity and decidability of separation}, and a paper with the same title by Chazelle, Ottmann, Soisalon-Soininen and Wood appeared at the 11th Colloquium on Automata, Languages and Programming (1984)~\cite{COSW84}. Pollack, Sharir and Sifrony~\cite{PSS88} studied the separation of two simple polygons by a sequence of translations, and Ke and O'Rourke~\cite{KeORourke88} proved lower bounds on moving a ladder in two and three dimensions. Clearance can also force many moves: Toussaint~\cite[\S2]{Toussaint85} describes four polygons in the plane, a variant of an example of Chazelle et al., that are separated by repeated alternating translations, and notes that making the separation between two of them small forces arbitrarily many motions, independent of the number of objects (a four-body example in the plane). In our construction, too, the combinatorial size is fixed and the number of moves grows as the clearance shrinks, but rotations are allowed, and many moves are needed because the slots are much longer than they are wide ($r\asymp\sqrt\delta\gg\delta$) and no nontrivial rotation or translation is tangent, at the start, to the two-dimensional family of centred poses near which the slots keep the chains (see the Idea above).
+
+\emph{Nonholonomic motion planning.} The closest precedent is the lower bound for car-like robots: parking in a corridor of width $\varepsilon$ needs $\Omega(\varepsilon^{-2})$ manoeuvres in the path-complexity measure of Laumond, Sekhavat and Lamiraux, and more with trailers~\cite[\S5.7, pp.~40--42]{LSL98}. Laumond, Jacobs, Ta\"ix and Murray had already remarked in 1994 that the number of manoeuvres for the classical car-parking task ``increases as the square of the decreasing free-space''~\cite[\S IV-C.1, p.~584]{LJTM94}. The distance estimate behind the car bound is their Property~2~\cite[\S II-D, p.~581, proved in Appendix~C]{LJTM94}: near the origin, the Reeds--Shepp shortest-path distance to a configuration $(x,y,\theta)$ lies between $\frac13$ and $12$ times $|x|+|y|^{1/2}+|\theta|$; they use it in the complexity analysis of their planner~\cite[\S IV-B]{LJTM94}. Jean has also written on the complexity of nonholonomic motion planning~\cite{Jean01} and of paths in sub-Riemannian geometry~\cite{Jean03}. The mechanism behind the car bound is the same in spirit: the allowed motions cannot follow the needed direction to first order, so each manoeuvre makes little progress. The car's constraint is on velocities and the estimate comes from the metric balls of sub-Riemannian geometry~\cite[\S II-D, p.~581]{LJTM94}, \cite[\S\S5.2 and~5.7]{LSL98}; for sub-Riemannian geometry in general, see~\cite{Bellaiche96}. Ours is a restriction to a cone of one-parameter subgroups of $\SE$ (the null twists) for a free rigid body among obstacles.
+
+\emph{Without obstacles.} Every rotation in $\mathrm{SO}(3)$ is a product of a bounded number of elements taken alternately from any two distinct one-parameter subgroups of rotations: Lowenthal~\cite[\S I, p.~575, and Theorem, \S III, p.~577]{Lowenthal71} computes the least such bound as a function of the angle $\psi\in(0,\pi/2]$ between the two axes (it is $3$ for $\psi=\pi/2$ and $k+2$ for $\pi/(k+1)\le\psi<\pi/k$, $k\ge2$), and Hamada~\cite[Thm.~3.1]{Hamada14} restates this result. Composing such a product with one translation then gives every orientation-preserving rigid motion. Lowenthal~\cite{LowenthalCJM71} treats the analogous question for the isometry groups of Euclidean and non-Euclidean geometry. With O'Rourke's moves, whose axes are free, two moves suffice to realize any orientation-preserving rigid displacement: by Chasles's theorem~\cite[Thm.~2.11]{MLS94} every orientation-preserving rigid displacement is the composition of a rotation about some axis and a translation along that axis (the two commute). So the unboundedness here comes entirely from confinement. For a convex polytope passing through a gate, Halperin, Sharir and Yehuda~\cite[Thms.~3.1, 5.1 and~7.1 of arXiv v2]{HSY23} show that if a collision-free rigid motion takes the polytope through the gate, then a sliding collision-free motion also does; for a rectangular window they show that if a purely translational passage exists then the body can also slide through, and for a circular window and the regular tetrahedron of edge length~$1$ they show that for diameters from about $0.8956$ up to about $0.9014$ it can pass only if rotations are allowed.
+
+\emph{Chains.} O'Rourke's question is related to work on locked and interlocked flexible chains~\cite{Biedl01,DemaineORourke}; Biedl et al.~\cite{Biedl01} also measure the complexity of reconfiguring a chain by its number of moves, each a constant number of simultaneous joint movements. Here the chains are rigid. Later, O'Rourke and Rogers~\cite{ORourkeRogers18} gave algorithms that decide whether a polygonal curve can be threaded through a hole by rigid motions, and asked how many elementary rigid motions such a threading needs in $\R^3$.
+
+We searched the parts of the literature listed above that we could read and found in them no example or proof of this mechanism, in which confinement keeps the relative pose near a family of poses to which no nontrivial rotation or translation is tangent. The only other disproof of the formal statement that we know of is PR~\#240753 (Section~\ref{sec:lean}), and we would be glad to learn of more. Some cited works could not be opened in full text by our reference checks; they are listed, with what we cite them for, under the limitations of the review in the section on AI use.
+
+\section{Setting}\label{sec:setting}
+
+\subsection{Chains, collisions and separation}
+A pose of $A$ is an element $g\in\SE$, measured in the frame of $B$, so the configuration is $(gA,B)$. The chains collide when $gA\cap B\neq\emptyset$. Since both are compact, the collision-free poses form an open set. The chains are \emph{separated} when a plane strictly separates $gA$ from $B$; for compact sets this is equivalent to $\operatorname{conv}(gA)\cap\operatorname{conv}(B)=\emptyset$.
+
+\subsection{Twists}
+A twist is $\zeta=(\omega,v)\in\R^3\times\R^3\cong\se$; we use the Euclidean inner product and norm $|\zeta|=(|\omega|^2+|v|^2)^{1/2}$ on $\R^3\times\R^3$. It moves points with velocity $v_\zeta(x)=\omega\times x+v$ and generates the path $s\mapsto\exp(s\zeta)g$. Let
+\[
+Q(\zeta)=\omega\cdot v,
+\]
+and call $\zeta$ \emph{null} if $Q(\zeta)=0$. In Ball's screw theory~\cite[\S\S10, 20, 21 and~65]{Ball}, $Q(\zeta)$ for $\omega\neq0$ is $|\omega|^2$ times the virtual coefficient of the screw of $\zeta$ with itself, which is its pitch $\omega\cdot v/|\omega|^2$; so a nonzero twist is null exactly when its screw is reciprocal to itself, that is, has pitch zero or infinite. Murray, Li and Sastry~\cite[Ch.~2, \S\S3.3 and~5.3]{MLS94} treat twists, screws and reciprocal screws; see also Selig~\cite{Selig05}. The form $Q$ has signature $(3,3)$, since $\omega\cdot v=\frac14(|\omega+v|^2-|\omega-v|^2)$, and it is invariant under the adjoint action, since for $(R,p)\in\SE$, acting by $(R,p)x=Rx+p$, we have $\mathrm{Ad}_{(R,p)}(\omega,v)=(R\omega,Rv+p\times R\omega)$ and $R\omega\cdot(p\times R\omega)=0$. A rotation at rate $\theta$ about the axis through $o$ with unit direction $u$ is $\zeta=(\theta u,\theta\, o\times u)$, and a translation is $(0,v)$; both are null, and every nonzero null twist is one of the two. A twist whose screw has finite nonzero pitch has $Q\neq0$. The \emph{reciprocal product} of twists is $(\omega,v)\odot(\omega',v')=\omega\cdot v'+\omega'\cdot v$, twice the polar form of $Q$, and a line through $x$ with unit direction $e$ is identified with the twist $(e,x\times e)$.
+
+If $h_A,h_B$ are the poses of the chains in space, the relative pose is $g=h_B^{-1}h_A$. Moving $A$ by $\exp(s\zeta)$ gives $g(s)=\exp(s\,\mathrm{Ad}_{h_B^{-1}}\zeta)\,g$, and moving $B$ by $\exp(s\zeta)$ gives $g(s)=\exp(-s\,\mathrm{Ad}_{h_B^{-1}}\zeta)\,g$. Since $Q$ is $\mathrm{Ad}$-invariant, every move of either chain is a path $s\mapsto\exp(s\zeta)g$, $s\in[0,1]$, with $\zeta$ null. A rotation through an angle $|\theta|\ge2\pi$ sweeps through every pose of the rotation through the representative $\theta'\equiv\theta\pmod{2\pi}$ with $\theta'\in(-\pi,\pi]$ and ends at the same pose, so for the lower bound we may assume $|\theta|<2\pi$. Only Lemma~\ref{lem:monotone} uses this; the formal proof does not need it.
+
+\section{Slots and Needles}
+
+\begin{definition}\label{def:slot}
+A \emph{slot} at a site $p$ consists of a plane $\Pi$ through $p$, orthonormal vectors $\hat a,\hat N$ in $\Pi$, a half-length $r>0$ and a width $\delta>0$. In the coordinates $p+u\hat a+v\hat N$ on $\Pi$ it is the polygonal path
+\[
+(r,-V)\to(r,-\tfrac\delta2)\to(-r,-\tfrac\delta2)\to(-r,\tfrac\delta2)\to(r,\tfrac\delta2)\to(r,V)
+\]
+for a fixed $V>\delta/2$: an incoming piece, a rail, a crosspiece, a rail, and an outgoing piece. A \emph{needle} is a segment of $A$ that crosses $\Pi$ transversally at one interior point $x(g)$. Write $(u(g),\psi(g))$ for the coordinates of $x(g)$.
+\end{definition}
+
+For a fixed needle, the functions $u$ and $\psi$ depend on $\Pi,\hat a,\hat N,p$ only, not on $\delta$ or $r$. This is what makes all later constants independent of $\delta$.
+
+\begin{lemma}[Contact]\label{lem:contact}
+Suppose the needle crosses $\Pi$ transversally at pose $g$. If $|u|\le r$ and $|\psi|=\delta/2$, or if $u=-r$ and $|\psi|\le\delta/2$, then $gA$ meets $B$. If $-r<u\le r$ and $|\psi|<\delta/2$, the needle meets none of the five pieces of the slot.
+\end{lemma}
+
+\begin{proof}
+The needle meets $\Pi$ only at $x(g)$, and the five pieces lie in $\Pi$. In the coordinates $(u,\psi)$ the rails and the crosspiece lie on $|\psi|=\delta/2$ or $u=-r$, and the incoming and outgoing pieces lie on $u=r$, $\delta/2\le|\psi|\le V$ (here $V>\delta/2$ is used); a point with $-r<u\le r$ and $|\psi|<\delta/2$ lies on none of them.
+\end{proof}
+
+\begin{lemma}[Rates]\label{lem:rates}
+Let $n$ be a unit normal of $\Pi$ and $d$ the direction of the needle. Along a twist $\zeta$ the crossing point moves with velocity $\dot x=v_\zeta(x)-\frac{n\cdot v_\zeta(x)}{n\cdot d}\,d$. If the needle is perpendicular to $\Pi$, then
+\[
+d\psi(\zeta)=\hat N\cdot v_\zeta(x)=(x\times\hat N)\cdot\omega+\hat N\cdot v,\qquad du(\zeta)=\hat a\cdot v_\zeta(x).
+\]
+\end{lemma}
+
+For a perpendicular needle, $d\psi(\zeta)$ is the reciprocal product of $\zeta$ with the line $\lambda$ through $x$ in direction $\hat N$.
+
+\begin{lemma}[Monotone pieces]\label{lem:monotone}
+Along a translation, $s\mapsto\psi(\exp(s\zeta)g)$ is affine. Along a rotation through less than $2\pi$, if the needle stays transversal, this function has at most $7$ monotone pieces.
+\end{lemma}
+
+\begin{proof}
+Parametrize the rotation by its signed angle $s$, which runs over an interval of length less than $2\pi$; then the entries of $R(s)$ lie in $\operatorname{span}\{1,\cos s,\sin s\}$. The parameter of the crossing point along the needle is a ratio of trigonometric polynomials of degree at most $1$, so $\psi=F/D$ with $\deg F\le2$, $\deg D\le1$ and $D\ne0$. The numerator of $\psi'$ has degree at most $3$, so it vanishes identically or has at most $6$ zeros in a period.
+\end{proof}
+
+\section{Confinement}
+
+Let $A$ have four needles in four slots, and let $\psi_1,\dots,\psi_4$ be their transverse coordinates. Let $\lambda_i$ be the line through $x_i(g_0)$ in direction $\hat N_i$.
+
+\begin{definition}
+Condition (D) holds at $g_0$ if the only null twist $\zeta$ with $d\psi_i|_{g_0}(\zeta)=0$ for $i=1,\dots,4$ is $\zeta=0$. When the needles are perpendicular to their slot planes, as in Section~\ref{sec:cert}, this says equivalently that the twists reciprocal to $\lambda_1,\dots,\lambda_4$ include no rotation and no translation.
+\end{definition}
+
+\begin{remark}
+Three slots, and so fewer, never suffice for Condition~(D). For an oblique needle, $d\psi_i|_{g_0}$ is still a nonzero multiple of the reciprocal product with a line through $x_i(g_0)$: with $w_i=\hat N_i-\frac{\hat N_i\cdot d_i}{n_i\cdot d_i}\,n_i$, it is $|w_i|$ times the reciprocal product with the line in direction $w_i/|w_i|$ (Lemma~\ref{lem:rates}), so it has the same zero set and the argument below covers it. If the three lines are linearly dependent, their reciprocal space has dimension at least $4$, and $Q$, of signature $(3,3)$, is definite on no $4$-dimensional subspace, so it contains a nonzero null twist. Otherwise their reciprocal space is $3$-dimensional and, to contain no nonzero null twist, $Q$-definite. Its $Q$-orthogonal complement, spanned by three lines, would then be definite too, which is impossible because lines are null.
+\end{remark}
+
+\begin{lemma}[Confinement]\label{lem:confine}
+If (D) holds at $g_0$, there are a neighbourhood $W$ of $g_0$ and $C<\infty$ such that
+\[
+|\zeta|\le C\max_i|d\psi_i|_g(\zeta)|\qquad\text{for all } g\in\overline W \text{ and all null } \zeta.
+\]
+\end{lemma}
+
+\begin{proof}
+The function $(g,\zeta)\mapsto\max_i|d\psi_i|_g(\zeta)|$ is continuous and positive on the compact set $\{g_0\}\times\{\text{unit null twists}\}$, hence on $\overline W\times\{\text{unit null twists}\}$ for a small closed neighbourhood $\overline W$. Homogeneity in $\zeta$ finishes the proof.
+\end{proof}
+
+The next lemma turns (D) into a finite algebraic check with an explicit constant at $g_0$. Let $B(x,y)=\frac12\big(Q(x+y)-Q(x)-Q(y)\big)$ be the polar form of $Q$, so that $B(x,x)=Q(x)$, and write $|y|$ for the Euclidean norm of $y\in\R^4$.
+
+\begin{lemma}[Certificate]\label{lem:cert}
+Let $L$ be the $4\times6$ matrix whose rows are the forms $d\psi_i|_{g_0}$, and $K=\ker L$. Suppose $K=\operatorname{span}(\xi,\eta)$ with $\xi\perp\eta$, $|\xi|^2=|\eta|^2=2$, $Q(\xi)=Q(\eta)=1$ and $B(\xi,\eta)=0$, and suppose $|Lm|\ge\sigma|m|$ for $m\perp K$. Then every null $\zeta$ satisfies
+\[
+\max_i|d\psi_i(\zeta)|\ \ge\ \tfrac{\sigma}{2}\sin\tfrac{\pi}{8}\,|\zeta|.
+\]
+\end{lemma}
+
+\begin{proof}
+The claim is trivial for $\zeta=0$, so let $\zeta\neq0$ and write $\zeta=k+m$ with $k\in K$, $m\perp K$. On $K$, $Q(k)=|k|^2/2$. By Cauchy--Schwarz, $|2B(x,y)|\le|x||y|$ and $|Q(m)|\le|m|^2/2$. So $0=Q(\zeta)$ gives $|k|^2/2\le|k||m|+|m|^2/2$, hence $t=|m|/|k|$ satisfies $t^2+2t-1\ge0$, so $t\ge\sqrt2-1$ and $|m|^2/|\zeta|^2\ge(2-\sqrt2)/4=\sin^2(\pi/8)$ (also when $k=0$). Finally $\max_i|(L\zeta)_i|\ge|L\zeta|/2=|Lm|/2\ge\sigma|m|/2$.
+\end{proof}
+
+\section{The Construction}\label{sec:cert}
+
+All sites and needle endpoints, and all vertices of $A$ and of the limit chain $B_0$ below, are rational; the vertices of $B_\delta$ depend on $\delta$ and are not rational for every $\delta$. The unit vectors $\hat a_i,\hat N_i$ are not, so every exact check below works with the unnormalized vectors $a_i,N_i,d_i$, in which norms enter only through their squares. Let $\xi=(\hat z,\hat z)$ and $\eta=(\hat x,\hat x)$, screws of pitch $1$ about the $z$- and $x$-axes. The four sites are
+\[
+p_1=\big(\tfrac{18}{5},-\tfrac{19}{10},-\tfrac{31}{10}\big),\quad
+p_2=\big(\tfrac{3}{10},\tfrac85,\tfrac{11}5\big),\quad
+p_3=\big(\tfrac{19}5,1,\tfrac{14}5\big),\quad
+p_4=\big(\tfrac3{10},-\tfrac72,\tfrac85\big).
+\]
+At site $i$ put
+\[
+a_i=v_\xi(p_i),\qquad N_i=v_\xi(p_i)\times v_\eta(p_i),\qquad d_i=\pm N_i\times a_i,
+\]
+with the sign chosen so that $d_i$ points upward. The slot plane $\Pi_i$ passes through $p_i$ with normal $d_i$, the rail direction is $\hat a_i$ and the rail normal is $\hat N_i$. By construction $N_i\cdot v_\xi(p_i)=N_i\cdot v_\eta(p_i)=0$, so $\xi$ and $\eta$ are reciprocal to all four lines $\lambda_i$: the screws $\xi$, $\eta$ leave every $\psi_i$ unchanged to first order, while $\xi$ moves every $u_i$ forward.
+
+\emph{Chain $A$} has four needles $p_i\pm s_id_i$ (rational $s_i\approx1/|d_i|$), each perpendicular to its slot plane. Needles $1,2$ are joined by vertical segments up to $z=30$ and a horizontal segment there; needles $3,4$ likewise at $z=35$; and the lower end of needle $2$ is joined to the lower end of needle $3$ by a six-segment path that swings out to radius $15$--$16.5$. That is $16$ segments, padded to $29$ by dividing the horizontal segment at $z=30$ into $14$ equal pieces. Subdivision leaves the trace, and hence simplicity, unchanged, so E7 is stated for the $16$-segment chain.
+
+\emph{Chain $B_\delta$} has a slot at each site, with $V=V_i=v_i|N_i|\approx\frac32$ for a rational $v_i$ (one per site, since $|N_i|$ is irrational) and a rail half-length $r$ discussed below, joined in order by vertical drops to $z=-30$, horizontal runs, and vertical rises. It has $29$ segments. The \emph{limit chain} $B_0$ replaces each slot by the segment from $p_i-v_iN_i$ to $p_i+v_iN_i$. The start pose is $g_0=\mathrm{id}$, where needle $i$ crosses $\Pi_i$ at $p_i$. Appendix~\ref{app:data} lists the rationals $s_i,v_i$, every vertex of $A$ and of $B_0$, and the vertices of $B_\delta$ as functions of $\delta$; the ancillary script \texttt{certify/appendix\_check.py} recomputes these numbers from \texttt{certify/geometry.py} (output \texttt{certify/appendix\_check\_run.txt}).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lp{0.72\textwidth}@{}}
+\toprule
+E1 & The rows of $L$ are reciprocal to $\xi,\eta$ and $\operatorname{rank}L=4$, so $K=\operatorname{span}(\xi,\eta)$ and $Q(a\xi+b\eta)=a^2+b^2$.\\
+E2 & The forms $(\psi_1,\dots,\psi_4,u_1,u_2)$ have rank $6$ at $g_0$: they are local coordinates.\\
+E3 & $a_i\cdot\hat z=1$; $a_i,N_i,d_i$ are pairwise orthogonal.\\
+E4 & $\max_i|d\psi_i(\zeta)|\ge0.19523\,|\zeta|$ for every null $\zeta$ at $g_0$ (Lemma~\ref{lem:cert}, $\sigma^2\ge695320/667711$ for $L$ built with rational upper bounds $n_i\ge|N_i|$ in place of $|N_i|$, as in \texttt{certify/f1\_f2\_exact.py}, which gives a valid, slightly weaker bound).\\
+E5 & $|du_i(\zeta)|\le5.1613\,|\zeta|$ at $g_0$.\\
+E6 & Translating $A$ by $t\hat z$, $t\in[0,80]$, every segment of $A$ stays at distance $\ge0.24920$ from every segment of $B_0$, except needle $i$ against slot segment $i$; at $t=80$, $A$ lies above $B_0$.\\
+E7 & The $16$-segment chain $A$ (before padding) and the $13$-segment limit chain $B_0$ are simple, with non-adjacent clearances $\ge1.9824$ and $\ge0.6350$.\\
+E8 & No rail normal is vertical.\\
+\bottomrule
+\end{tabular}
+\caption{Facts about the construction, each verified in exact rational arithmetic.}
+\end{table}
+
+The facts E1--E8 were verified in exact rational arithmetic by the scripts in the ancillary folder \texttt{certify/} (output \texttt{certify\_run.txt}). The squared minimum distances in E6 and E7 are exact minima of convex quadratics over boxes, computed by enumerating faces; the bounds printed in E6 and E7 are rounded down from their square roots. The Lean formalization (Section~\ref{sec:lean}) does not depend on these scripts' checks: it proves Theorem~\ref{thm:main} by the explicit variant of this argument described there, and checks some of the same facts itself, such as the orthogonality in E3 (\texttt{orth\_check}).
+
+\emph{Trace flatness.} At $g_0$ we have $d\psi_i(\xi)=0$ and $du_i(\xi)>0$. So $t\mapsto\psi_i(\exp(t\xi))$ has zero derivative at $t=0$, while $t\mapsto u_i(\exp(t\xi))$ has positive derivative there. By smoothness there is $\kappa$ with $0<\kappa<\infty$ and $|\psi_i|\le\kappa u_i^2$ along $\exp(t\xi)$ for small $t\ge0$. In the conceptual proof of separability (Theorem~\ref{thm:sep}) we take
+\[
+r(\delta)=\sqrt{\delta/(4\kappa)},
+\]
+so that $|\psi_i|\le\delta/4$ along the screw while $|u_i|\le r$. Theorem~\ref{thm:lower} allows any rail half-length $r$ with $\delta<r<\varepsilon$, and the formal proof uses slot $i$ of width $\delta|N_i|$ and rail half-length $\sqrt\delta\,|a_i|$.
+
+\emph{$B_\delta$ is simple} for small $\delta$ and $r$: inside a slot the non-adjacent pieces are at distance $\ge\min(\delta,2r)$; a drop leaving a slot, or a rise entering one, meets that slot's plane $\Pi_i$ only at its endpoint, since no slot plane is vertical (each $d_i$ has positive $z$-component, checked by \texttt{certify/appendix\_check.py}), so it misses the slot's non-adjacent pieces, and it is not collinear with the adjacent piece, since no rail normal is vertical (E8); all other pairs are within $O(r)$ of non-adjacent pairs of $B_0$, which are at least $0.635$ apart by E7.
+
+\begin{remark}[Collinear joints]\label{rem:collinear}
+Chain $A$ has $13$ joints where consecutive segments are collinear, all on the horizontal segment at $z=30$. If a convention forbids such joints, move these $13$ subdivision vertices within the plane $z=30$, perpendicular to the segment, alternately by $+h$ and $-h$, with $0<h<0.99$ (less than half the clearance $1.9824$ of E7). The new connector projects monotonically onto the old segment, so it is simple; the two vertical segments at its ends lie below it on vertical lines through its endpoints, so they meet it only at those endpoints; every other segment of $A$ is at distance at least $1.9824-h>0$ from it by E7, since each point moves by at most $h$; and consecutive segments are no longer collinear. So the new chain is simple. The needles are unchanged, so Theorem~\ref{thm:lower} (with Remark~\ref{rem:scaled} for the family of Theorem~\ref{thm:main}) applies unchanged, with a non-explicit constant; the explicit constant of Theorem~\ref{thm:main} is proved in Lean only for the padded chain. \par Separability is preserved by the same moves: the separating sequences of Section~\ref{sec:separability} and of the Lean proof use only rotations about the $z$-axis and upward translations, so the connector stays at height at least $30$, while $B_\delta$ lies below $z=4$ (for $x\le10^{-5}$ in the Lean family, and for small $\delta$ and $r$). The padding for Q2 in Section~\ref{sec:intro} can be treated the same way, putting the extra vertices of $A$ on this connector and those of $B_\delta$ on its horizontal runs at $z=-30$, moved within that plane by less than $0.3$ (half the clearance $0.635$ of E7, less a margin for the $O(r)$ difference between $B_\delta$ and $B_0$); during those sequences $A$ stays above $z=-4.1$. The Lean result is for the padded chain, with its collinear joints.
+\end{remark}
+
+\section{The Lower Bound}
+
+\begin{theorem}\label{thm:lower}
+There are $\varepsilon>0$ and $C,K'<\infty$, depending only on $A$ and the four slot frames (not on $\delta$ or $r$), with the following property. If the slots of $B_\delta$ have width $\delta$ and rail half-length $r$ with $\delta<r<\varepsilon$, then every separating sequence for $(A,B_\delta)$ has at least $r/(28\,C\,K'\delta)$ moves. In particular, for $r=\sqrt\delta$ there are at least $1/(28CK'\sqrt\delta)$ moves, and for $r=\sqrt{\delta/(4\kappa)}$ at least $1/(56CK'\sqrt\kappa\,\sqrt\delta)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: a neighbourhood.} By E2 the map $\Phi=(\psi_1,\dots,\psi_4,u_1,u_2)$ is a diffeomorphism near $g_0$. By E1 and Lemma~\ref{lem:cert}, (D) holds, so Lemma~\ref{lem:confine} gives $W$ and $C$. Shrink $W$ so that on $\overline W$ every needle is transversal to its plane with crossing point far from its ends, $\Phi$ restricts to a diffeomorphism of $W$ onto an open set, and $|du_i(\zeta)|\le K'|\zeta|$ (E5 and continuity). Then choose $\varepsilon>0$ with $[-\varepsilon,\varepsilon]^6\subset\Phi(W)$, and so small that $B_\delta$ is simple whenever $\delta<r<\varepsilon$ (Section~\ref{sec:cert}). None of this depends on $\delta$.
+
+\emph{Step 2: the trap.} Since $\delta<r<\varepsilon$, we may let
+\[
+R=\{g\in W:\ |\psi_i(g)|<\delta/2,\ |u_i(g)|<r\ \text{for } i=1,\dots,4\}.
+\]
+Its closure is a compact subset of $W$, since $\Phi$ maps $R$ into $[-\varepsilon,\varepsilon]^6$. No pose $g\in R$ is separated, since the crossing point $x_1(g)$ is a point of $gA$ on a segment joining two rail points of $B_\delta$, so $\operatorname{conv}(gA)$ meets $\operatorname{conv}B_\delta$.
+
+\emph{Step 3: first exit.} Concatenating the moves gives a path of relative poses starting at $g_0\in R$, which must leave $R$. At the first boundary point $g^*$ it reaches, Lemma~\ref{lem:contact} rules out the collision faces, so $u_i(g^*)=+r$ for some $i$. Hence $F=\max_i|u_i|/r$ rises from $0$ to $1$ along the part of the path inside $\overline R$.
+
+\emph{Step 4: each move makes little progress.} Consider one move $\exp(s\zeta)g$ and the part $s\in[0,s^*]$ of it used before $g^*$. By Lemma~\ref{lem:confine}, $|\zeta|\le C\max_i|\tfrac{d}{ds}\psi_i|$ at each $s\le s^*$. Integrating, $s^*|\zeta|\le C\sum_i\operatorname{TV}(\psi_i;[0,s^*])$. By Lemma~\ref{lem:monotone} each $\psi_i$ has at most $7$ monotone pieces, each varying by less than $\delta$, so $s^*|\zeta|\le28C\delta$ and $F$ changes by at most $28CK'\delta/r$.
+
+\emph{Step 5: count.} Therefore the number of moves is at least $r/(28CK'\delta)$.
+\end{proof}
+
+\begin{remark}\label{rem:scaled}
+The proof is unchanged if slot $i$ has width $\nu_i\delta$ and rail half-length $\tau_i r$ for fixed $\nu_i,\tau_i>0$, provided $\max_i\nu_i\delta<\min_i\tau_i r$ and $\max_i\tau_i r<\varepsilon$: the trap uses $|\psi_i|<\nu_i\delta/2$ and $|u_i|<\tau_i r$, each move changes $\max_i|u_i|/(\tau_ir)$ by at most $28CK'\max_i\nu_i\,\delta/(\min_i\tau_i\,r)$, and so at least $\min_i\tau_i\,r/(28CK'\max_i\nu_i\,\delta)$ moves are needed. With $\nu_i=|N_i|$, $\tau_i=|a_i|$ and $r=\sqrt\delta$ this covers the family of Theorem~\ref{thm:main} for small $\delta$.
+\end{remark}
+
+\section{Separability}\label{sec:separability}
+
+\begin{theorem}\label{thm:sep}
+For all sufficiently small $\delta$, the pair $(A,B_\delta)$ with rail half-length $r=r(\delta)=\sqrt{\delta/(4\kappa)}$ is separable.
+\end{theorem}
+
+\begin{proof}
+\emph{Screw phase.} Follow $\exp(t\xi)$ for $t\in[0,t_1]$, where $t_1=O(r)$ is a time just after the last of the $u_i$ crosses $r$, so that all $u_i>r$; each $u_i$ increases since $du_i(\xi)>0$. While $u_i\le r$ (so $0\le u_i\le r$, as $u_i$ starts at $0$ and increases), trace flatness gives $|\psi_i|\le\delta/4$, so needle $i$ does not touch its slot (Lemma~\ref{lem:contact}); once $u_i>r$ it meets no piece of the slot, since all of them have $u\le r$, so it leaves through the open end and never returns. All other pairs of segments move by $O(r)$ and are within $O(r)$ of pairs covered by E6 at $t=0$, with clearance at least $0.2492$.
+
+\emph{Lift phase.} Let $g_1=\exp(t_1\xi)$ be the pose reached by the screw phase. Its rotation part is the rotation about the $z$-axis through the angle $t_1=O(r)$, so needle $i$ now has direction $d_i'$ with $|d_i'-d_i|\le t_1|d_i|$. Translate $A$ by $t\hat z$, $t\in[0,80]$. All pairs other than needle $i$ against the pieces of slot $i$ keep clearance by E6, as in the screw phase.
+
+For needle $i$ against slot $i$, let $\ell_i$ be the line of needle $i$ at $g_1$ and $n_i=d_i/|d_i|$ the unit normal of $\Pi_i$. Since $n_i\cdot d_i'=|d_i|+O(r)\ne0$, the line $\ell_i+t\hat z$ meets $\Pi_i$ in exactly one point,
+\[
+x_i(t)=x_i(0)+t\,w_i,\qquad w_i=\hat z-\frac{n_i\cdot\hat z}{n_i\cdot d_i'}\,d_i',
+\]
+and the needle meets $\Pi_i$, if at all, only at this point. By E3, $\hat a_i\cdot\hat z=1/|a_i|$ and $\hat a_i\cdot d_i=0$, so $\hat a_i\cdot d_i'=O(r)$ and
+\[
+\hat a_i\cdot w_i=\frac1{|a_i|}-\frac{(n_i\cdot\hat z)(\hat a_i\cdot d_i')}{n_i\cdot d_i'}=\frac1{|a_i|}+O(r)>0
+\]
+for small $\delta$. So the coordinate $u$ of $x_i(t)$ increases strictly with $t$. It exceeds $r$ at $t=0$, because the screw phase ended with $u_i>r$. Every piece of slot $i$ lies in $\Pi_i$ with $u\le r$, so needle $i$ never meets slot $i$ during the lift. At $t=80$ a horizontal plane separates the chains.
+
+\emph{From path to moves.} The path is a compact subset of the open set of collision-free poses, so it has a neighbourhood of positive radius there. Alternating small rotations about the $z$-axis with small translations along it approximate the screw within any prescribed distance, giving finitely many moves.
+\end{proof}
+
+Theorems~\ref{thm:lower} and~\ref{thm:sep} prove the analogue of Theorem~\ref{thm:main} for the family with $r=\sqrt{\delta/(4\kappa)}$, with non-explicit constants. For the family of Theorem~\ref{thm:main}, Theorem~\ref{thm:lower} with Remark~\ref{rem:scaled} gives part~(2) with a non-explicit constant for all small $\delta$; on the rest of $(0,10^{-10}]$ at least one move is needed, because at the start pose the point $p_1$ of $A$ is the midpoint of a segment joining two rail points of $B_\delta$, so a smaller constant covers the whole interval. The Lean proof gives both parts with the explicit constants (lemmas \texttt{lower\_bound\_x} and \texttt{separable}).
+
+\begin{remark}[Numerics]\label{rem:numerics}
+A floating-point simulation of the alternating sequence, with slots of width exactly $\delta$ and rail half-length $\sqrt\delta$, used $281$ moves at $\delta=10^{-3}$ and $881$ at $\delta=10^{-4}$, consistent with the $\delta^{-1/2}$ rate. These checks are not part of the proof.
+\end{remark}
+
+\begin{remark}[Translations only]\label{rem:translations}
+With translations only, the relative offset $d$ of $A$ must avoid the Minkowski difference $B-A$, a union of $n^2$ parallelograms, some possibly degenerate, and the chains are separated exactly when $d\notin\operatorname{conv}B-\operatorname{conv}A$. So the problem becomes motion of a point among $n^2$ parallelograms in $\R^3$, with no rotations to approximate. We do not study this case here.
+\end{remark}
+
+\section{Lean Formalization}\label{sec:lean}
+
+Our agents wrote the formal statement and submitted it, through the project director's GitHub account, to the Left to Solve project~\cite{LeftToSolve}: PR~\#221383, opened 7 December 2026 and closed unmerged on 9 December 2026, and its resubmission PR~\#236400, opened 9 December 2026 at 09:48 UTC and merged the same day at 18:46:50 UTC (status checked on 15 December 2026; see also~\cite{OMArepo}). About five minutes after that merge, at 18:51:47 UTC, an account named \texttt{lefttosolve-merger} commented on PR~\#236400: ``Not merged: \texttt{statements/mo-122801.lean} is already on main (someone else's proof was merged first). This pull request can never merge: please close it. Every open pull request costs GitHub work on every merge, for everyone.'' \par The records we can check say the following. On 15 December 2026 the statement file on the main branch had the same git blob hash as the ancillary statement file described below. GitHub's history of \texttt{statements/mo-122801.lean} on the main branch lists one commit, \texttt{5c558ea4}, which is the only commit of PR~\#236400. The pull request's merge commit, \texttt{4223f540} (``mo-122801 (\#236400)''), one of whose two parents is \texttt{5c558ea4}, adds the file. The only proof PR for this problem that we know of, PR~\#240753, was merged at 08:47:12 UTC on 10 December 2026~\cite{PR240753}, so no proof PR that we know of had been merged when PR~\#236400 was. \par The statement states O'Rourke's three questions in Lean~4~\cite{Lean4} as the conjunction of four propositions, \texttt{UniformBound b} and \texttt{QuadraticExamples b} for \texttt{b} $\in\{$\texttt{true}, \texttt{false}$\}$, where \texttt{true} allows rotations. Chains are vertex lists of type \texttt{Chain n} whose path parametrization is injective; a move applies one translation, or one rotation about a fixed axis, to every point of one chain; collision-freedom is checked at every time in $[0,1]$; and separation is strict separation by an open half-space. Appendix~\ref{app:lean} prints its definitions verbatim. The statement file (SHA-256 \texttt{fc87002d82728422b12833ab\allowbreak 55ca935df0ca9e06b082417133813c709bdbc776}, included as the ancillary file \texttt{OMAStatements/\allowbreak S\_mo\_122801.lean}) is byte-identical to the file merged by PR~\#236400. Before submission, the Claude Code session that wrote the disproof checked the statement against the MathOverflow thread.
+
+We formalized a disproof,
+\begin{center}
+\texttt{theorem OMA.disproof : \textlnot\ (type\_of\% @OMA.S\_mo\_122801.main)},\\
+\texttt{theorem not\_uniform : \textlnot\ UniformBound true},
+\end{center}
+where \texttt{OMA.disproof} follows from \texttt{not\_uniform}. Because \texttt{main} is the conjunction of four propositions, its negation is much weaker than \texttt{not\_uniform}; the substantive result is \texttt{not\_uniform}, the negative answer to Q1 with rotations. For every $K$ the file constructs two values of type \texttt{Chain 29}, proves they are separable by an explicit staircase of alternating $z$-rotations and lifts followed by a lift by $80$, and proves that every separating sequence has more than $K$ moves. \par The file has 4{,}836 lines. It checks with Lean~4.33.1 and Mathlib~\cite{Mathlib} (commit \texttt{0df444a3}) in about $7.5$ minutes and $2.4$\,GB of peak memory (local build of 7 December 2026), and the kernel reports only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It uses no \texttt{sorry} and no \texttt{native\_decide}. A separate Claude Code session re-ran the site's checker locally, against this statement file, on a separate copy of the toolchain, and got the same result. \par The header comment of the ancillary file \texttt{mo-122801.lean} is outdated: it says that chain $B_x$ has slots of half-length $x$ and width $x^2$, whereas the definitions give half-length $x|a_i|$ and width $x^2|N_i|$, as stated in this section. Its comment on the site data is outdated too: it gives $d_i=N_i\times a_i$, but \texttt{sgnQ} and \texttt{dcross\_check} use $d_i=\pm N_i\times a_i$ (minus at sites $1$ and $4$), and \texttt{lamQ}, \texttt{vpQ} are the multipliers $s_i,v_i$, not a half-length and an offset. We did not edit the file, because the checked bytes are fixed.
+
+\subsection*{Explicit constants}
+The formal proof makes every constant explicit; no constant comes from a compactness argument. It works with one parameter $x\in(0,10^{-5}]$ and $\delta=x^2$: the rails of slot $i$ are the segments from $p_i-x\,a_i\pm\frac{x^2}{2}N_i$ to $p_i+x\,a_i\pm\frac{x^2}{2}N_i$, so slot $i$ has width $\delta|N_i|$ and rail half-length $x|a_i|=\sqrt\delta\,|a_i|$. Chain $A$ uses the exact rational coordinates of Section~\ref{sec:cert}, and the vertices of $B_x$ are polynomials in $x$; simplicity of $B_x$ is proved for $0<x\le10^{-3}$ by polynomial certificates. The main formal lower bound is
+\[
+\text{every separating sequence for } (A,B_x) \text{ has } k \text{ moves with } 1\le k\cdot 1.7\cdot10^{8}\,x,
+\]
+that is, $k\ge 1/(1.7\cdot10^{8}\sqrt\delta)$. With $x\le10^{-5}$, that is $\delta\le10^{-10}$, this is part~(2) of Theorem~\ref{thm:main}, and lemma \texttt{separable} is part~(1). We have not tried to optimize the constant. The statement of lemma \texttt{separable} only asserts that some number of moves suffices; its proof constructs a sequence of $2\lceil128/x\rceil+1\le256/\sqrt\delta+3$ moves, so the least number of moves lies between $1/(1.7\cdot10^{8}\sqrt\delta)$ and $256/\sqrt\delta+3$.
+
+\subsection*{How the formal proof differs from Sections~\ref{sec:setting}--\ref{sec:separability}}
+\begin{itemize}
+\item \emph{Confinement with an exact certificate.} Instead of Lemma~\ref{lem:confine}, the file proves the inequality
+\[
+\omega\cdot v=0\ \Longrightarrow\ 17\,(|\omega|^2+|v|^2)\le\sum_{i=1}^{4}\big(N_i\cdot(\omega\times p_i+v)\big)^2
+\]
+from an exact $LDL^{\mathsf T}$ certificate with rational coefficients (lemma \texttt{lemma5}), and extends it away from $g_0$ by an explicit Taylor estimate (lemma \texttt{taylor\_Fn}) for the unnormalized crossing form $F_i$ of each needle $i$: along a move $t\mapsto h_t$ with twist $\zeta=(\omega,v)$, starting from a pose $h_0$ with $|h_0(p_i)-p_i|<\rho$ and $|h_0(p_i+d_i)-h_0(p_i)-d_i|<\rho$, and for $t\ge0$ with $t|\zeta|\le1$, \[ \big|F_i(h_t)-F_i(h_0)-t\,|d_i|^2\,N_i\cdot(\omega\times p_i+v)\big|\le4.1\cdot10^{6}(t|\zeta|)^2+1.9\cdot10^{5}\rho\,t|\zeta|, \] where $\rho=x/128$ is the size of the trap (the lemma assumes $0\le\rho\le1$, which holds here); the linear term is the one at the identity, and the term in $\rho\,t|\zeta|$ allows for $h_0\ne\mathrm{id}$.
+\item \emph{One move, no root count.} Instead of the monotone-piece count of Lemma~\ref{lem:monotone}, a first-exit argument along each single move (lemma \texttt{move\_trap}, using continuity and a closed exit set, with contact with a rail counted as a collision) shows that a move that stays in the trap has twist size $t|\zeta|\le10500\,\delta$ (lemmas \texttt{twist\_bound} and \texttt{twist\_bound\_prefix}).
+\item \emph{Counting.} With progress rate $\eta=1.7\cdot10^{8}x$ and the growth condition $1323000\,\delta\le\eta\rho$, lemmas \texttt{count\_moves} and \texttt{count\_moves\_start} give $k\eta\ge1$ for every separating sequence. The lower bound works with relative poses, so it covers moves of either chain.
+\item \emph{Separability by an explicit sequence.} Only $A$ moves. The sequence is $N=\lceil128/x\rceil$ pairs, each a rotation by $2x/N$ about the $z$-axis followed by a lift by $2x/N$, and then one lift by $80$; at the end the plane $z=40$ separates the chains (lemma \texttt{separable}). Collision-freedom rests on $821$ plane certificates for pairs of segments far apart and on crossing inequalities for each needle in its own slot.
+\item \emph{Exact checks.} The checks on finite rational data (site data, vertex lists and plane certificates) are done over $\mathbb{Q}$ by \texttt{decide +kernel}, which the kernel checks without adding axioms; the certificate identity of \texttt{lemma5} is checked over $\mathbb{R}$ by \texttt{ring}, \texttt{positivity} and \texttt{linear\_combination}.
+\end{itemize}
+Finally, lemma \texttt{family} sets $x=1/(1.7\cdot10^{8}(K+2))$ to obtain, for every $K$, two separable values of type \texttt{Chain 29} for which every separating sequence has more than $K$ moves; \texttt{not\_uniform} derives $\neg$\texttt{UniformBound true}, and \texttt{disproof\_main} derives $\neg$\texttt{main}. The formal result concerns $n=29$ and refutes \texttt{UniformBound true} only; it says nothing about the translations-only conjuncts.
+
+\subsection*{Another formal disproof}\enlargethispage{2\baselineskip}
+A separate formal disproof of the same statement, submitted by the GitHub account bigdegenenergy, was opened as PR~\#240753 at 18:51:43 UTC on 9 December 2026 and merged into the Left to Solve repository at 08:47:12 UTC on 10 December 2026~\cite{PR240753}. It also refutes \texttt{UniformBound true}. Its chains have $19$ segments (ours have $29$): a rod held by two collars of half-width $\varepsilon\le1/1000$, and a pin in one inclined slot. Its lower bound is of order $1/\varepsilon$ moves in the collar half-width $\varepsilon$, and its Lean file has 2{,}090 lines (ours has 4{,}836). Ours uses four needles in four slots, for which the twists keeping all four crossings centred to first order at the start pose form the plane spanned by two screws (Section~\ref{sec:cert}), gives a bound of order $\delta^{-1/2}$ in the width parameter $\delta$, and comes with the written proof of Sections~\ref{sec:setting}--\ref{sec:separability}. \par We claim no priority for the disproof. The dated public records are these. Our first statement PR, \#221383, was opened at 12:34:06 UTC on 7 December 2026; a text search of the repository's pull requests for ``mo-122801'' on 15 December 2026 found no statement PR for this problem other than ours. The resubmission of \#221383, PR~\#236400, was opened at 09:48 UTC and merged at 18:46:50 UTC on 9 December 2026, and PR~\#240753 was opened at 18:51:43 UTC; of the pull requests that search found, ours were therefore the first filed for this problem. The only commit of \#240753 is dated 18:55:04 UTC by the committer (a commit date is supplied by the committer, so it does not by itself show when the work was done or made public), and the SHA-256 of an earlier version of this manuscript, which already stated the disproof, was committed at 18:57:19 UTC (a commit date, likewise set by the committer) and pushed to GitHub at 18:57:26 UTC (GitHub's activity record).\footnote{Commit \texttt{c1224f4e} of the public repository EHRobinson/manuscript-fingerprints lists the SHA-256 \texttt{33162506b4444fd657fc2b4935ab9bbd\allowbreak e80d49fab5bb527757154dfeb7e2b592} as \texttt{M06.tex}. Its commit date is 18:57:19 UTC; GitHub's activity record for the repository dates the push that created its branch \texttt{main} at this commit 18:57:26 UTC, and its public event feed logs that branch creation at 18:57:27 UTC. The fingerprinted file is released unchanged with this paper as \texttt{anc/fingerprinted/\allowbreak mo-122801-2026-12-09.tex}; the \texttt{README.md} beside it lists how it differs from this paper. The commit is \href{https://github.com/EHRobinson/manuscript-fingerprints/commit/c1224f4edb658d54ec8958cdd23386ad053e072a}{\texttt{github.com/\allowbreak EHRobinson/\allowbreak manuscript-fingerprints/\allowbreak commit/\allowbreak c1224f4edb658d54ec8958cdd23386ad053e072a}}.}
+
+\clearpage\appendix
+
+\section{Construction Data}\label{app:data}
+
+All numbers in this appendix are exact rationals produced by the ancillary script \texttt{certify/\allowbreak geometry.py}. Floating-point computations choose some design parameters (the sites $p_i$, the rationals $s_i,v_i$, and the $x$- and $y$-coordinates of the swing-path vertices $\alpha_6,\dots,\alpha_{10}$), which are rounded to explicit rationals, and everything else is computed from these rationals in exact arithmetic. The ancillary script \texttt{certify/appendix\_check.py} writes the tables below from it (as \texttt{certify/appendix\_tables.tex}) and checks the descriptions of $A$ and $B_0$ below against it. The Lean file uses the same rationals: \texttt{appendix\_check.py} also checks that its site data \texttt{spQ}, \texttt{saQ}, \texttt{sNQ}, \texttt{sdQ}, \texttt{lamQ}, \texttt{vpQ} are $p_i,a_i,N_i,d_i,s_i,v_i$ and that its vertex lists \texttt{vAraw} and \texttt{vBraw} agree exactly with the descriptions of $A$ and $B_x$ below (output \texttt{certify/appendix\_check\_run.txt}). The scripts that generated the chain, site and separability data of the Lean file from \texttt{geometry.py} are in \texttt{lean-gen/} (three of them use NumPy and SciPy to find candidate separating planes, which the Lean kernel then checks in exact arithmetic); \texttt{lean-gen/compare\_gen.py} confirms that their output equals the corresponding definitions of \texttt{mo-122801.lean}, apart from \texttt{set\_option} lines added when the files were merged (outputs saved beside the scripts). Table~\ref{tab:sites} gives the site data.
+
+\emph{Chain $A$.} Its $16$-segment form has the vertices $\alpha_0,\dots,\alpha_{16}$ of Table~\ref{tab:A}: needle~$1$ is $\alpha_0=p_1-s_1d_1$, $\alpha_1=p_1+s_1d_1$; then $\alpha_2$ is $\alpha_1$ raised to $z=30$ and $\alpha_3$ is $\alpha_4$ raised to $z=30$; needle~$2$ is $\alpha_4=p_2+s_2d_2$, $\alpha_5=p_2-s_2d_2$; the swing path runs from $\alpha_5$ to $\alpha_{11}$ through $\alpha_6,\dots,\alpha_{10}$, where $z(\alpha_{6+k})=(1-\frac k4)z(\alpha_5)+\frac k4z(\alpha_{11})$ for $k=0,\dots,4$, with $\alpha_6,\alpha_{10}$ at horizontal radius about $15$ and $\alpha_7,\alpha_8,\alpha_9$ at about $16.5$; needle~$3$ is $\alpha_{11}=p_3-s_3d_3$, $\alpha_{12}=p_3+s_3d_3$; $\alpha_{13}$ and $\alpha_{14}$ are $\alpha_{12}$ and $\alpha_{15}$ raised to $z=35$; and needle~$4$ is $\alpha_{15}=p_4+s_4d_4$, $\alpha_{16}=p_4-s_4d_4$. The $29$-segment chain $A$ has the $30$ vertices $\alpha_0,\alpha_1,\alpha_2+\frac k{14}(\alpha_3-\alpha_2)$ for $k=0,\dots,14$, and $\alpha_4,\dots,\alpha_{16}$; its needles are segments $0$, $17$, $24$ and $28$.
+
+\emph{Chain $B_x$} (the Lean family, $0<x\le10^{-5}$, $\delta=x^2$). Slot $i$ has the six vertices
+\begin{gather*}
+b_{i,0}=p_i+xa_i-v_iN_i,\quad b_{i,1}=p_i+xa_i-\tfrac{x^2}2N_i,\quad b_{i,2}=p_i-xa_i-\tfrac{x^2}2N_i,\\
+b_{i,3}=p_i-xa_i+\tfrac{x^2}2N_i,\quad b_{i,4}=p_i+xa_i+\tfrac{x^2}2N_i,\quad b_{i,5}=p_i+xa_i+v_iN_i,
+\end{gather*}
+which is the slot of Definition~\ref{def:slot} with rail half-length $r=x|a_i|$, width $x^2|N_i|$ and $V=V_i=v_i|N_i|$. For a point $y$ write $y^-$ for the point with the same $x$- and $y$-coordinates and $z=-30$. The $30$ vertices of $B_x$ are
+\[
+b_{1,0},\dots,b_{1,5},\ b_{1,5}^-,\ b_{2,0}^-,\ b_{2,0},\dots,b_{2,5},\ b_{2,5}^-,\ b_{3,0}^-,\ b_{3,0},\dots,b_{3,5},\ b_{3,5}^-,\ b_{4,0}^-,\ b_{4,0},\dots,b_{4,5}.
+\]
+The family $B_\delta$ of Sections~\ref{sec:cert}--\ref{sec:separability}, with slots of width $\delta$ and rail half-length $r$, has the same form with $xa_i$ replaced by $r\hat a_i$ and $\frac{x^2}2N_i$ by $\frac\delta2\hat N_i$. At $x=0$ the vertices $b_{i,1},\dots,b_{i,4}$ all equal $p_i$, which lies on the segment from $b_{i,0}$ to $b_{i,5}$; deleting them gives the $13$-segment limit chain $B_0$, whose vertices $\beta_0,\dots,\beta_{13}$ are listed in Table~\ref{tab:B0}.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}clll@{}}\toprule
+$i$ & $p_i$ & $a_i$ & $N_i$\\\midrule
+1 & $(18/5,\,-19/10,\,-31/10)$ & $(19/10,\,18/5,\,1)$ & $(-497/50,\,461/100,\,229/100)$\\
+2 & $(3/10,\,8/5,\,11/5)$ & $(-8/5,\,3/10,\,1)$ & $(67/25,\,89/25,\,161/50)$\\
+3 & $(19/5,\,1,\,14/5)$ & $(-1,\,19/5,\,1)$ & $(33/5,\,2,\,-1)$\\
+4 & $(3/10,\,-7/2,\,8/5)$ & $(7/2,\,3/10,\,1)$ & $(11/20,\,53/4,\,-59/10)$\\
+\midrule
+$i$ & $d_i$ & $s_i$ & $v_i$\\\midrule
+1 & $(1817/500,\,-14291/1000,\,44543/1000)$ & $12075/566563$ & $24582/183443$\\
+2 & $(1297/500,\,-979/125,\,13/2)$ & $34823/365756$ & $150144/550295$\\
+3 & $(29/5,\,-28/5,\,677/25)$ & $10331/291899$ & $213099/989987$\\
+4 & $(-751/50,\,106/5,\,4621/100)$ & $8001/424159$ & $72127/697932$\\
+\bottomrule\end{tabular}
+\caption{Site data. The vectors $a_i,N_i,d_i$ are computed from $p_i$ by the formulas of Section~\ref{sec:cert}; $s_i$ and $v_i$ are rational approximations of $1/|d_i|$ and $\tfrac32/|N_i|$ with denominators at most $10^6$.}\label{tab:sites}
+\end{table}
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}rlll@{}}\toprule
+$k$ & $x$ & $y$ & $z$\\\midrule
+0 & $7982985/2266252$ & $-7231247/4532504$ & $-91768081/22662520$\\
+1 & $41670147/11331260$ & $-49961341/22662520$ & $-48739543/22662520$\\
+2 & $41670147/11331260$ & $-49961341/22662520$ & $30$\\
+3 & $100028831/182878000$ & $39059483/45719500$ & $30$\\
+4 & $100028831/182878000$ & $39059483/45719500$ & $10310127/3657560$\\
+5 & $9697969/182878000$ & $107242917/45719500$ & $5783137/3657560$\\
+6 & $139/410$ & $3914/261$ & $5783137/3657560$\\
+7 & $4625/867$ & $8775/562$ & $35152053528061/21352762128800$\\
+8 & $8897/908$ & $13249/998$ & $18271134456431/10676381064400$\\
+9 & $5593/419$ & $8923/920$ & $37932484297663/21352762128800$\\
+10 & $2348/165$ & $4046/853$ & $13438843/7297475$\\
+11 & $5246482/1459495$ & $1748763/1459495$ & $13438843/7297475$\\
+12 & $1169136/291899$ & $1170227/1459495$ & $27427017/7297475$\\
+13 & $1169136/291899$ & $1170227/1459495$ & $35$\\
+14 & $176817/10603975$ & $-248101/80030$ & $35$\\
+15 & $176817/10603975$ & $-248101/80030$ & $104838061/42415900$\\
+16 & $6185568/10603975$ & $-312109/80030$ & $30892819/42415900$\\
+\bottomrule\end{tabular}
+\caption{The $17$ vertices $\alpha_0,\dots,\alpha_{16}$ of the $16$-segment chain $A$.}\label{tab:A}
+\end{table}
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}rlll@{}}\toprule
+$k$ & $x$ & $y$ & $z$\\\midrule
+0 & $22618497/4586075$ & $-11546618/4586075$ & $-15624152/4586075$\\
+1 & $10401243/4586075$ & $-5880467/4586075$ & $-12809513/4586075$\\
+2 & $10401243/4586075$ & $-5880467/4586075$ & $-30$\\
+3 & $-11864871/27514750$ & $8648984/13757375$ & $-30$\\
+4 & $-11864871/27514750$ & $8648984/13757375$ & $18179633/13757375$\\
+5 & $28373721/27514750$ & $35374616/13757375$ & $42352817/13757375$\\
+6 & $28373721/27514750$ & $35374616/13757375$ & $-30$\\
+7 & $11777486/4949935$ & $563789/989987$ & $-30$\\
+8 & $11777486/4949935$ & $563789/989987$ & $14925313/4949935$\\
+9 & $5168404/989987$ & $1416185/989987$ & $12794323/4949935$\\
+10 & $5168404/989987$ & $1416185/989987$ & $-30$\\
+11 & $678839/2791728$ & $-13593779/2791728$ & $-30$\\
+12 & $678839/2791728$ & $-13593779/2791728$ & $3084481/1395864$\\
+13 & $4980989/13958640$ & $-5948317/2791728$ & $6911419/6979320$\\
+\bottomrule\end{tabular}
+\caption{The $14$ vertices $\beta_0,\dots,\beta_{13}$ of the limit chain $B_0$.}\label{tab:B0}
+\end{table}
+
+\section{The Formal Statement}\label{app:lean}
+
+The following are lines 17--92 of the statement file \texttt{OMAStatements/S\_mo\_122801.lean}, verbatim (the line \texttt{import Mathlib} and the header comment, which gives the source and a credit line, are omitted). The statement file leaves \texttt{main} unproved (\texttt{sorry}); the disproof file proves its negation, \texttt{OMA.disproof}, from \texttt{not\_uniform}.
+
+{\footnotesize
+\begin{verbatim}
+namespace OMA.S_mo_122801
+
+abbrev Point := Fin 3 → ℝ
+
+/-- Parameterize edge i between consecutive vertices, from t = 0 to t = 1. -/
+noncomputable def edge {n : ℕ} (v : Fin (n + 1) → Point) (i : Fin n) (t : ℝ) : Point :=
+  AffineMap.lineMap (v i.castSucc) (v i.succ) t
+
+/-- A simple path of n segments. Equal points must have equal global path
+parameters. The two descriptions of a joint both have parameter i + 1. -/
+structure Chain (n : ℕ) where
+  vertex : Fin (n + 1) → Point
+  simple : ∀ (i j : Fin n) (s t : ℝ), s ∈ Set.Icc 0 1 → t ∈ Set.Icc 0 1 →
+    edge vertex i s = edge vertex j t → (i.val : ℝ) + s = (j.val : ℝ) + t
+
+/-- All points on all the closed segments, including their endpoints. -/
+def Chain.trace {n : ℕ} (a : Chain n) : Set Point :=
+  {x | ∃ (i : Fin n) (t : ℝ), t ∈ Set.Icc 0 1 ∧ x = edge a.vertex i t}
+
+/-- Rodrigues' rotation through angle α about the line through o with unit direction u. -/
+noncomputable def rotate (o u : Point) (α : ℝ) (x : Point) : Point :=
+  let v := x - o
+  o + Real.cos α • v + Real.sin α • crossProduct u v +
+    ((1 - Real.cos α) * dotProduct u v) • u
+
+/-- A whole-body motion over the unit time interval. Its displacement vector
+or its axis and total signed angle are fixed for the duration of the move. -/
+def AllowedMotion (allowRotations : Bool) (f : ℝ → Point → Point) : Prop :=
+  (∃ v : Point, ∀ t x, f t x = x + t • v) ∨
+  (allowRotations = true ∧ ∃ (o u : Point) (θ : ℝ), dotProduct u u = 1 ∧
+    ∀ t x, f t x = rotate o u (t * θ) x)
+
+/-- Move a while b is stationary. Their traces must be disjoint at every instant. -/
+def MovesOne (allowRotations : Bool) (a b a' : Set Point) : Prop :=
+  ∃ f : ℝ → Point → Point, AllowedMotion allowRotations f ∧
+    (∀ t ∈ Set.Icc (0 : ℝ) 1, Disjoint (f t '' a) b) ∧ a' = f 1 '' a
+
+abbrev Configuration := Set Point × Set Point
+
+/-- Either chain may be chosen at each step. -/
+def Step (allowRotations : Bool) (p q : Configuration) : Prop :=
+  (MovesOne allowRotations p.1 p.2 q.1 ∧ q.2 = p.2) ∨
+  (MovesOne allowRotations p.2 p.1 q.2 ∧ q.1 = p.1)
+
+/-- An oriented plane with the two chains in opposite open half-spaces. -/
+def PlaneSeparated (p : Configuration) : Prop :=
+  ∃ (w : Point) (b : ℝ), w ≠ 0 ∧
+    (∀ x ∈ p.1, dotProduct w x < b) ∧ (∀ y ∈ p.2, b < dotProduct w y)
+
+/-- A collision-free sequence of exactly k moves ending in plane separation.
+Zero moves suffice when the starting configuration is already separated. -/
+def SeparatesIn (allowRotations : Bool) : ℕ → Configuration → Prop
+  | 0, p => PlaneSeparated p
+  | k + 1, p => ∃ q, Step allowRotations p q ∧ SeparatesIn allowRotations k q
+
+/-- Q1. Choose the bound before seeing the geometry of the two chains. -/
+def UniformBound (allowRotations : Bool) : Prop :=
+  ∀ n : ℕ, 0 < n → ∃ bound : ℕ, ∀ a b : Chain n,
+    let p : Configuration := (a.trace, b.trace)
+    (∃ k, SeparatesIn allowRotations k p) → ∃ k ≤ bound, SeparatesIn allowRotations k p
+
+/-- Q2. For each sufficiently large n, some separable pair forces at least
+c n² moves in every successful sequence, for the same positive constant c. -/
+def QuadraticExamples (allowRotations : Bool) : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ n ≥ n₀, ∃ a b : Chain n,
+    let p : Configuration := (a.trace, b.trace)
+    (∃ k, SeparatesIn allowRotations k p) ∧
+      ∀ k, SeparatesIn allowRotations k p → c * (n : ℝ) ^ 2 ≤ (k : ℝ)
+
+/-- Q1 and Q2 with translations and rotations, followed by their translations-only forms (Q3). -/
+theorem main :
+    (UniformBound true ∧ QuadraticExamples true) ∧
+    (UniformBound false ∧ QuadraticExamples false) := by
+  sorry
+
+end OMA.S_mo_122801
+\end{verbatim}
+}
+
+\section*{AI Use and Verification}
+AI agents running Claude Opus~5.5, Claude Sonnet~5.5, Claude Haiku~5.5,
+gpt-6.2-astra, gpt-6.3-astra and Gemini~4 Carbon High worked on the mathematics
+and on this paper under the project director's direction, in the roles listed
+below.
+\begin{itemize}
+\item \emph{Result, proofs, programs and Lean files.} One Claude Code session
+(Anthropic, Claude Opus~5.5) found the construction, wrote the paper proof,
+the exact-arithmetic certificates and the Lean disproof, and compared the
+formal statement with the MathOverflow thread. Codex (OpenAI, gpt-6.2-astra)
+wrote and checked the Lean statement. Claude Haiku~5.5 helpers
+fetched and quoted some sources for the literature review; the reference
+checks opened the cited sources themselves where they could.
+\item \emph{Drafting and revision.} A second Claude Code session (Claude
+Opus~5.5) drafted the paper from the first session's notes; the first session
+revised it and wrote the first claims ledger, which maps the factual sentences
+to a Lean theorem, a proof, a re-run computation or a citation. Later Claude
+Code sessions (Claude Opus~5.5 and Claude Sonnet~5.5) revised both after the
+reviews.
+\item \emph{Review.} The paper was reviewed in several rounds by separate
+sessions acting as hostile referee, red team and reference checker, running
+Claude Opus~5.5 and Claude Sonnet~5.5 (Claude Code) and gpt-6.2-astra (Codex);
+other sessions reviewed the Lean disproof, which passed, and searched for
+earlier work. The main findings, each corrected: the Lean slots have width
+$\delta|N_i|$ and rail half-length $\sqrt\delta\,|a_i|$, not $\delta$ and
+$\sqrt\delta$ (Theorem~\ref{thm:main} restated, Remark~\ref{rem:scaled}
+added); E7 holds for the $16$-segment chain $A$ before padding, not after; the
+E4 constant was rounded the wrong way; $d_i$ had the wrong orientation at two
+sites; several citations were wrong, among them an entry merging two
+papers and a sentence overlooking Toussaint's planar
+example~\cite{Toussaint85}, in which clearance affects the number of moves;
+several related-work sentences said more than any check could confirm (they
+were cut back or removed); and the separate disproof of PR~\#240753, which
+the reference checks found, was not cited (it is now, in
+Section~\ref{sec:lean}), and once cited, the Introduction still implied that
+no construction had appeared before ours and paraphrased Rote's comment
+more strongly than he wrote it (both now reworded, and Rote is quoted).
+Google's Gemini~4 Carbon High also reviewed an earlier version of the paper as a hostile referee; its
+findings that the limit chain $B_0$ needs one rational $v_i$ per site, that the
+construction was not printed in full, and that Lemma~\ref{lem:contact} needs
+$V>\delta/2$ led to the corrected description in Section~\ref{sec:cert},
+Appendices~\ref{app:data} and~\ref{app:lean}, and the corrected lemma. Codex, running OpenAI's gpt-6.3-astra, then reviewed later versions of the paper as a hostile referee; its findings led to narrower wording of several statements, among them the abstract's description of how the slots confine the motion, and of the descriptions of the computations and the Lean checks, and to a corrected simulation script whose reported numbers did not change.
+\end{itemize}
+Edward Heath Robinson directed the project and takes responsibility for this paper's content and its release. Comments, questions and corrections are welcome as issues at \url{https://github.com/EHRobinson/smac-preprints/issues}. No human has checked the proofs line by line. The main theorem rests on the
+Lean proof of Section~\ref{sec:lean}; the written proofs were checked by the AI
+reviews described above.
+
+\emph{Limitations of the review.} The reference checks could not read every cited work in full. Where they read only part of a work, or a different version of it, we cite it only for what they read. The file \texttt{reviews/REFERENCE-COPIES.md} lists, for each reference, the copy that was read.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+Theorem~\ref{thm:main},
+with its explicit constants, rests on the Lean proof of Section~\ref{sec:lean},
+which uses only the standard axioms; Sections~\ref{sec:setting}--\ref{sec:separability}
+prove part~(2), and the analogue for slots of width $\delta$ and rail
+half-length $\sqrt{\delta/(4\kappa)}$, on paper with non-explicit constants.
+Every review of this paper, and the fixes it led to, is public in the folder \texttt{reviews/} of the paper's repository:
+\url{https://github.com/EHRobinson/smac-preprints/tree/main/papers/mo-122801/reviews}.
+
+\section*{Acknowledgements}
+The question is Joseph O'Rourke's, and the screw idea comes from G\"unter
+Rote's comment on it.
+
+\begin{thebibliography}{99}
+
+\bibitem{AbrahamsenHalperin}
+M.~Abrahamsen and D.~Halperin, \emph{Ten problems in geobotics}, arXiv:2408.12657, 2024.
+
+\bibitem{Ball}
+R.~S.~Ball, \emph{A Treatise on the Theory of Screws}, Cambridge University Press, 1900.
+
+\bibitem{Biedl01}
+T.~Biedl, E.~Demaine, M.~Demaine, S.~Lazard, A.~Lubiw, J.~O'Rourke, M.~Overmars, S.~Robbins, I.~Streinu, G.~Toussaint and S.~Whitesides, Locked and unlocked polygonal chains in three dimensions, \emph{Discrete Comput.\ Geom.}\ 26 (2001), 269--281, doi:10.1007/s00454-001-0038-7; arXiv:cs/9910009.
+
+\bibitem{DemaineORourke}
+E.~D.~Demaine and J.~O'Rourke, \emph{Geometric Folding Algorithms: Linkages, Origami, Polyhedra}, Cambridge University Press, 2007.
+
+\bibitem{Jean01}
+F.~Jean, Complexity of nonholonomic motion planning, \emph{Int.\ J.\ Control} 74 (2001), 776--782, doi:10.1080/00207170010017392.
+
+\bibitem{KeORourke88}
+Y.~Ke and J.~O'Rourke, Lower bounds on moving a ladder in two and three dimensions, \emph{Discrete Comput.\ Geom.}\ 3 (1988), 197--217.
+
+\bibitem{LSL98}
+J.-P.~Laumond, S.~Sekhavat and F.~Lamiraux, Guidelines in nonholonomic motion planning for mobile robots, in \emph{Robot Motion Planning and Control}, LNCIS 229, Springer, 1998, pp.~1--53, doi:10.1007/BFb0036070.
+
+\bibitem{LeftToSolve}
+Left to Solve / open-math-agents, \url{https://lefttosolve.com/p/mo-122801}; statement pull request \#221383 (opened 7 December 2026, closed unmerged 9 December 2026), \url{https://github.com/lefttosolve2/open-math-agents/pull/221383}, and its resubmission \#236400 (opened 9 December 2026, merged 9 December 2026, 18:46:50 UTC), \url{https://github.com/lefttosolve2/open-math-agents/pull/236400}; status checked 15 December 2026.
+
+\bibitem{Hamada14}
+M.~Hamada, The minimum number of rotations about two axes for constructing an arbitrarily fixed rotation, \emph{R.\ Soc.\ Open Sci.}\ 1 (2014), 140145, doi:10.1098/rsos.140145.
+
+\bibitem{Lowenthal71}
+F.~Lowenthal, Uniform finite generation of the rotation group, \emph{Rocky Mountain J.\ Math.}\ 1 (1971), no.~4, 575--586.
+
+\bibitem{MLS94}
+R.~M.~Murray, Z.~Li and S.~S.~Sastry, \emph{A Mathematical Introduction to Robotic Manipulation}, CRC Press, 1994; open-access edition (CC~BY~4.0), \url{https://library.oapen.org/handle/20.500.12657/112144}, doi:10.1201/9781315136370.
+
+\bibitem{ORourkeMO}
+J.~O'Rourke, Untangling entwined rigid chains in 3-space, MathOverflow question 122801, 2013, \url{https://mathoverflow.net/questions/122801}, with comments by G.~Rote and answers by M.~Biro and R.~A.~P\'erez.
+
+\bibitem{ORourkeRogers18}
+J.~O'Rourke and E.~Rogers, Threadable curves, arXiv:1801.08003, 2018.
+
+\bibitem{PR240753}
+bigdegenenergy, \texttt{proofs/mo-122801.lean}, Left to Solve pull request \#240753 (opened 9 December 2026, 18:51:43 UTC; merged 10 December 2026, 08:47:12 UTC), \url{https://github.com/lefttosolve2/open-math-agents/pull/240753}; status checked 15 December 2026.
+
+\bibitem{PSS88}
+R.~Pollack, M.~Sharir and S.~Sifrony, Separating two simple polygons by a sequence of translations, \emph{Discrete Comput.\ Geom.}\ 3 (1988), 123--136.
+
+\bibitem{SnoeyinkStolfi94}
+J.~Snoeyink and J.~Stolfi, Objects that cannot be taken apart with two hands, \emph{Discrete Comput.\ Geom.}\ 12 (1994), 367--384.
+
+\bibitem{Toussaint85}
+G.~T.~Toussaint, Movable separability of sets, in \emph{Computational Geometry} (G.~T.~Toussaint, ed.), Machine Intelligence and Pattern Recognition, North-Holland, 1985, pp.~335--375, doi:\mbox{10.1016/B978-0-444-87806-9.50018-9}.
+
+\bibitem{WilsonMatsui92}
+R.~H.~Wilson and T.~Matsui, Partitioning an assembly for infinitesimal motions in translation and rotation, in \emph{Proc.\ IEEE/RSJ Int.\ Conf.\ Intelligent Robots and Systems (IROS)}, 1992, vol.~2, 1311--1318, doi:10.1109/IROS.1992.594555.
+
+\bibitem{GHHLW95}
+L.~J.~Guibas, D.~Halperin, H.~Hirukawa, J.-C.~Latombe and R.~H.~Wilson, A simple and efficient procedure for polyhedral assembly partitioning under infinitesimal motions, in \emph{Proc.\ IEEE Int.\ Conf.\ Robotics and Automation}, 1995, vol.~3, 2553--2560, doi:10.1109/ROBOT.1995.525642.
+
+\bibitem{COSW84}
+B.~Chazelle, T.~Ottmann, E.~Soisalon-Soininen and D.~Wood, The complexity and decidability of separation, in \emph{Automata, Languages and Programming} (11th Colloquium, Antwerp, 1984), Lecture Notes in Comput.\ Sci.\ 172, Springer, 1984, 119--127, doi:10.1007/3-540-13345-3\_10.
+
+\bibitem{HLW00}
+D.~Halperin, J.-C.~Latombe and R.~H.~Wilson, A general framework for assembly planning: the motion space approach, \emph{Algorithmica} 26 (2000), 577--601, doi:10.1007/s004539910025.
+
+\bibitem{LJTM94}
+J.-P.~Laumond, P.~E.~Jacobs, M.~Ta\"ix and R.~M.~Murray, A motion planner for nonholonomic mobile robots, \emph{IEEE Trans.\ Robotics and Automation} 10 (1994), 577--593, doi:10.1109/70.326564.
+
+\bibitem{Jean03}
+F.~Jean, Entropy and complexity of a path in sub-Riemannian geometry, \emph{ESAIM Control Optim.\ Calc.\ Var.}\ 9 (2003), 485--508, doi:10.1051/cocv:2003024.
+
+\bibitem{LowenthalCJM71}
+F.~Lowenthal, Uniform finite generation of the isometry groups of Euclidean and non-Euclidean geometry, \emph{Canad.\ J.\ Math.}\ 23 (1971), 364--373, doi:10.4153/CJM-1971-037-5.
+
+\bibitem{HSY23}
+D.~Halperin, M.~Sharir and I.~Yehuda, Throwing a sofa through the window, \emph{Discrete Comput.\ Geom.}\ 70 (2023), 1169--1220, doi:10.1007/s00454-023-00572-3; arXiv:2102.04262v2.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28} (A.~Platzer and G.~Sutcliffe, eds.), Lecture Notes in Comput.\ Sci.\ 12699, Springer, 2021, 625--635, doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{Mathlib}
+The mathlib Community, The Lean mathematical library, in \emph{Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381, doi:10.1145/3372885.3373824; arXiv:1910.09336v2.
+
+\bibitem{OMArepo}
+Left to Solve, \emph{open-math-agents} repository, \url{https://github.com/lefttosolve2/open-math-agents}, accessed 15 December 2026.
+
+\bibitem{Bellaiche96}
+A.~Bella\"iche, The tangent space in sub-Riemannian geometry, in \emph{Sub-Riemannian Geometry} (A.~Bella\"iche and J.-J.~Risler, eds.), Progr.\ Math.\ 144, Birkh\"auser, 1996, 1--78, doi:10.1007/978-3-0348-9210-0\_1.
+
+\bibitem{Selig05}
+J.~M.~Selig, \emph{Geometric Fundamentals of Robotics}, 2nd ed., Springer, 2005, doi:10.1007/b138859.
+
+\end{thebibliography}
+
+\end{document}

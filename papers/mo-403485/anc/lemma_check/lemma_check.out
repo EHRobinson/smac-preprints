@@ -1,0 +1,810 @@
+Grid NG=49152; A(T)=1.732050807569; side normals at 60,120,270 deg
+
+=== NEGATIVE CONTROL: Reuleaux triangle w=1, vertices (0,1),(+-1/2,1-sqrt3/2) ===
+   vertices (from vertex intervals at 90,210,330 deg): (0.000000,1.000000); (-0.500000,0.133975); (0.500000,0.133975)
+   h_K(u_i)-h_i = [0.0000e+00 1.1102e-16 2.2204e-16]  (K in T: True)
+   arc [0.000,60.000] contains normal(s) [60]
+   arc [120.000,180.000] contains normal(s) [120]
+   arc [240.000,300.000] contains normal(s) [270]
+   every arc contains a side normal: True
+
+=== Reuleaux triangle rotated 10 deg ===  arcs(deg): [10.00,70.00], [130.00,190.00], [250.00,310.00]
+   closure |int_S u| = 9.9e-16
+   width w=0.99130502  const-width err=8.9e-16  A(K)=0.6925682646 (shoelace 0.6925682604)  A'=V(K,T)=1.7320508076  A(T)=1.7320508076
+   h_K(u_i)-h_i = [ 0.000e+00 -1.110e-16 -5.274e-17]; boundary max x.u_i-h_i = -5.3e-17  -> K in T: True
+   arc [10.00,70.00] contains a side normal: skipped
+   arc J=[130.000,190.000] deg, len 60.000; |Phi_p(a)|,|Phi_p(b)|=1.1e-16,0.0e+00
+   claim1: min Phi_p on (a,b) = -2.214300e-01, max = -2.161908e-04  -> OK
+   eps=0.05: c0=1 c1=6.1036e+00 c2=6.1036e+00 support-in-S=True |int phi u|=1.7e-15
+     claim2: int phi Phi_p = -7.455755e-02  (parts c0:-6.714e-02 c1:-3.709e-03 c2:-3.709e-03) -> OK
+     |ghat_1|=3.9e-16  h''+h-g resid=3.6e-15  V(K,G): 2.5818096251e-02 vs 2.5818096251e-02  V(T,G): 5.8131141633e-17 vs 9.7144514655e-17
+     tau=3.248e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 2.581810e-02, finite-diff 2.581810e-02
+       s=0.1: gain(mixed-vol)=1.674765e-04 gain(shoelace)=1.674765e-04 diff=-5.9e-12 L in T=0.0e+00 width(L)=0.99130502 (w=0.99130502) cw err=8.9e-16 -> OK
+       s=0.01: gain(mixed-vol)=1.677030e-05 gain(shoelace)=1.677030e-05 diff=-6.0e-13 L in T=-5.1e-17 width(L)=0.99130502 (w=0.99130502) cw err=1.0e-15 -> OK
+     tau=1.624e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=3.3e-16
+       d/dtau[lam V(K,M)]: predicted 2.581810e-02, finite-diff 2.581810e-02
+       s=0.1: gain(mixed-vol)=8.385779e-06 gain(shoelace)=8.385780e-06 diff=-3.0e-13 L in T=0.0e+00 width(L)=0.99130502 (w=0.99130502) cw err=8.9e-16 -> OK
+       s=0.01: gain(mixed-vol)=8.386346e-07 gain(shoelace)=8.386346e-07 diff=-3.0e-14 L in T=0.0e+00 width(L)=0.99130502 (w=0.99130502) cw err=1.0e-15 -> OK
+   eps=0.01: c0=1 c1=3.0154e+01 c2=3.0154e+01 support-in-S=True |int phi u|=1.6e-15
+     claim2: int phi Phi_p = -6.863627e-02  (parts c0:-6.714e-02 c1:-7.481e-04 c2:-7.481e-04) -> OK
+     |ghat_1|=3.2e-16  h''+h-g resid=1.1e-14  V(K,G): 2.3767650251e-02 vs 2.3767650251e-02  V(T,G): -6.3944255797e-16 vs -5.7939764098e-16
+     tau=6.575e-03 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=1.1e-11
+       d/dtau[lam V(K,M)]: predicted 2.376765e-02, finite-diff 2.376765e-02
+       s=0.1: gain(mixed-vol)=3.124535e-05 gain(shoelace)=3.124535e-05 diff=-1.2e-12 L in T=1.1e-12 width(L)=0.99130502 (w=0.99130502) cw err=8.9e-16 -> OK
+       s=0.01: gain(mixed-vol)=3.125423e-06 gain(shoelace)=3.125423e-06 diff=-1.2e-13 L in T=1.1e-13 width(L)=0.99130502 (w=0.99130502) cw err=7.8e-16 -> OK
+     tau=3.288e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=5.7e-13
+       d/dtau[lam V(K,M)]: predicted 2.376765e-02, finite-diff 2.376765e-02
+       s=0.1: gain(mixed-vol)=1.562736e-06 gain(shoelace)=1.562736e-06 diff=-6.3e-14 L in T=5.7e-14 width(L)=0.99130502 (w=0.99130502) cw err=8.9e-16 -> OK
+       s=0.01: gain(mixed-vol)=1.562758e-07 gain(shoelace)=1.562758e-07 diff=-5.3e-15 L in T=5.6e-15 width(L)=0.99130502 (w=0.99130502) cw err=1.0e-15 -> OK
+   arc [250.00,310.00] contains a side normal: skipped
+
+=== Regular Reuleaux pentagon (phi0=0) ===  arcs(deg): [0.00,36.00], [72.00,108.00], [144.00,180.00], [216.00,252.00], [288.00,324.00]
+   closure |int_S u| = 1.1e-16
+   width w=0.88537293  const-width err=6.7e-16  A(K)=0.5945746545 (shoelace 0.5945746511)  A'=V(K,T)=1.7320508076  A(T)=1.7320508076
+   h_K(u_i)-h_i = [ 0.000e+00  0.000e+00 -1.665e-16]; boundary max x.u_i-h_i = 0.0e+00  -> K in T: True
+   arc J=[0.000,36.000] deg, len 36.000; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,1.1e-16
+   claim1: min Phi_p on (a,b) = -7.663169e-02, max = -7.594405e-05  -> OK
+   eps=0.05: c0=1 c1=3.3250e+00 c2=3.3250e+00 support-in-S=True |int phi u|=6.1e-17
+     claim2: int phi Phi_p = -1.626771e-02  (parts c0:-1.395e-02 c1:-1.159e-03 c2:-1.159e-03) -> OK
+     |ghat_1|=8.4e-17  h''+h-g resid=1.8e-15  V(K,G): 4.8361842998e-03 vs 4.8361842998e-03  V(T,G): 2.9065570817e-17 vs 4.0332320816e-17
+     tau=5.326e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=4.4e-16
+       d/dtau[lam V(K,M)]: predicted 4.836184e-03, finite-diff 4.836184e-03
+       s=0.1: gain(mixed-vol)=5.137092e-05 gain(shoelace)=5.137093e-05 diff=-5.0e-12 L in T=2.2e-16 width(L)=0.88537293 (w=0.88537293) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=5.149629e-06 gain(shoelace)=5.149630e-06 diff=-5.0e-13 L in T=0.0e+00 width(L)=0.88537293 (w=0.88537293) cw err=7.8e-16 -> OK
+     tau=2.663e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=3.3e-16
+       d/dtau[lam V(K,M)]: predicted 4.836184e-03, finite-diff 4.836184e-03
+       s=0.1: gain(mixed-vol)=2.575163e-06 gain(shoelace)=2.575163e-06 diff=-2.5e-13 L in T=2.2e-16 width(L)=0.88537293 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=2.575476e-07 gain(shoelace)=2.575477e-07 diff=-2.5e-14 L in T=0.0e+00 width(L)=0.88537293 (w=0.88537293) cw err=6.7e-16 -> OK
+   eps=0.01: c0=1 c1=1.6511e+01 c2=1.6511e+01 support-in-S=True |int phi u|=4.8e-18
+     claim2: int phi Phi_p = -1.442696e-02  (parts c0:-1.395e-02 c1:-2.389e-04 c2:-2.389e-04) -> OK
+     |ghat_1|=1.7e-16  h''+h-g resid=7.1e-15  V(K,G): 4.2889534660e-03 vs 4.2889534660e-03  V(T,G): -1.2498195451e-15 vs -1.1952244749e-15
+     tau=1.072e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=3.4e-11
+       d/dtau[lam V(K,M)]: predicted 4.288953e-03, finite-diff 4.288953e-03
+       s=0.1: gain(mixed-vol)=9.194171e-06 gain(shoelace)=9.194172e-06 diff=-1.0e-12 L in T=3.4e-12 width(L)=0.88537293 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=9.198937e-07 gain(shoelace)=9.198938e-07 diff=-9.9e-14 L in T=3.4e-13 width(L)=0.88537293 (w=0.88537293) cw err=7.8e-16 -> OK
+     tau=5.362e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.7e-12
+       d/dtau[lam V(K,M)]: predicted 4.288953e-03, finite-diff 4.288953e-03
+       s=0.1: gain(mixed-vol)=4.599601e-07 gain(shoelace)=4.599602e-07 diff=-4.8e-14 L in T=1.7e-13 width(L)=0.88537293 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=4.599720e-08 gain(shoelace)=4.599721e-08 diff=-3.6e-15 L in T=1.7e-14 width(L)=0.88537293 (w=0.88537293) cw err=7.8e-16 -> OK
+   arc J=[72.000,108.000] deg, len 36.000; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,4.4e-16
+   claim1: min Phi_p on (a,b) = -4.015514e-01, max = -2.410248e-04  -> OK
+   eps=0.05: c0=1 c1=3.3250e+00 c2=3.3250e+00 support-in-S=True |int phi u|=2.0e-16
+     claim2: int phi Phi_p = -7.307028e-02  (parts c0:-6.548e-02 c1:-3.796e-03 c2:-3.796e-03) -> OK
+     |ghat_1|=7.4e-17  h''+h-g resid=1.8e-15  V(K,G): 4.8361842998e-03 vs 4.8361842998e-03  V(T,G): -4.9192465746e-02 vs -4.9192463387e-02
+     tau=5.325e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00151480 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=3.3e-16
+       d/dtau[lam V(K,M)]: predicted 2.172287e-02, finite-diff 2.175577e-02
+       s=0.1: gain(mixed-vol)=2.316024e-04 gain(shoelace)=2.316024e-04 diff=-3.9e-12 L in T=1.1e-16 width(L)=0.88550704 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=2.317089e-05 gain(shoelace)=2.317089e-05 diff=-4.0e-13 L in T=1.1e-16 width(L)=0.88538634 (w=0.88537293) cw err=6.7e-16 -> OK
+     tau=2.663e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00007563 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=3.3e-16
+       d/dtau[lam V(K,M)]: predicted 2.172287e-02, finite-diff 2.172451e-02
+       s=0.1: gain(mixed-vol)=1.156909e-05 gain(shoelace)=1.156909e-05 diff=-2.0e-13 L in T=1.1e-16 width(L)=0.88537962 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=1.156936e-06 gain(shoelace)=1.156936e-06 diff=-1.8e-14 L in T=0.0e+00 width(L)=0.88537360 (w=0.88537293) cw err=6.7e-16 -> OK
+   eps=0.01: c0=1 c1=1.6511e+01 c2=1.6511e+01 support-in-S=True |int phi u|=4.6e-17
+     claim2: int phi Phi_p = -6.700360e-02  (parts c0:-6.548e-02 c1:-7.627e-04 c2:-7.627e-04) -> OK
+     |ghat_1|=2.3e-16  h''+h-g resid=7.1e-15  V(K,G): 4.2889534685e-03 vs 4.2889534685e-03  V(T,G): -4.5532701456e-02 vs -4.5532699098e-02
+     tau=1.073e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00028202 V(N,T)-A(T)=-2.2e-16 N in T (max h_N(u_i)-h_i)=1.6e-11
+       d/dtau[lam V(K,M)]: predicted 1.991932e-02, finite-diff 1.992494e-02
+       s=0.1: gain(mixed-vol)=4.273478e-05 gain(shoelace)=4.273478e-05 diff=-8.0e-13 L in T=1.6e-12 width(L)=0.88539790 (w=0.88537293) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=4.273889e-06 gain(shoelace)=4.273889e-06 diff=-7.9e-14 L in T=1.6e-13 width(L)=0.88537542 (w=0.88537293) cw err=6.7e-16 -> OK
+     tau=5.363e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00001410 V(N,T)-A(T)=-2.2e-16 N in T (max h_N(u_i)-h_i)=8.2e-13
+       d/dtau[lam V(K,M)]: predicted 1.991932e-02, finite-diff 1.991960e-02
+       s=0.1: gain(mixed-vol)=2.136383e-06 gain(shoelace)=2.136383e-06 diff=-3.8e-14 L in T=8.2e-14 width(L)=0.88537417 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=2.136394e-07 gain(shoelace)=2.136394e-07 diff=-2.7e-15 L in T=8.2e-15 width(L)=0.88537305 (w=0.88537293) cw err=7.8e-16 -> OK
+   arc J=[144.000,180.000] deg, len 36.000; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -7.663169e-02, max = -7.594405e-05  -> OK
+   eps=0.05: c0=1 c1=3.3250e+00 c2=3.3250e+00 support-in-S=True |int phi u|=2.6e-16
+     claim2: int phi Phi_p = -1.626771e-02  (parts c0:-1.395e-02 c1:-1.159e-03 c2:-1.159e-03) -> OK
+     |ghat_1|=1.1e-16  h''+h-g resid=1.8e-15  V(K,G): 4.8361842998e-03 vs 4.8361842998e-03  V(T,G): -2.9065570817e-17 vs -4.7704895589e-18
+     tau=5.326e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=7.8e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=4.4e-16
+       d/dtau[lam V(K,M)]: predicted 4.836184e-03, finite-diff 4.836184e-03
+       s=0.1: gain(mixed-vol)=5.137092e-05 gain(shoelace)=5.137093e-05 diff=-5.0e-12 L in T=2.2e-16 width(L)=0.88537293 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=5.149629e-06 gain(shoelace)=5.149630e-06 diff=-5.0e-13 L in T=0.0e+00 width(L)=0.88537293 (w=0.88537293) cw err=6.7e-16 -> OK
+     tau=2.663e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=4.4e-16
+       d/dtau[lam V(K,M)]: predicted 4.836184e-03, finite-diff 4.836184e-03
+       s=0.1: gain(mixed-vol)=2.575163e-06 gain(shoelace)=2.575163e-06 diff=-2.5e-13 L in T=2.2e-16 width(L)=0.88537293 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=2.575476e-07 gain(shoelace)=2.575476e-07 diff=-2.5e-14 L in T=0.0e+00 width(L)=0.88537293 (w=0.88537293) cw err=6.7e-16 -> OK
+   eps=0.01: c0=1 c1=1.6511e+01 c2=1.6511e+01 support-in-S=True |int phi u|=4.2e-16
+     claim2: int phi Phi_p = -1.442696e-02  (parts c0:-1.395e-02 c1:-2.389e-04 c2:-2.389e-04) -> OK
+     |ghat_1|=1.5e-16  h''+h-g resid=7.1e-15  V(K,G): 4.2889534660e-03 vs 4.2889534660e-03  V(T,G): 0.0000000000e+00 vs -2.5153490402e-17
+     tau=1.072e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=3.4e-11
+       d/dtau[lam V(K,M)]: predicted 4.288953e-03, finite-diff 4.288953e-03
+       s=0.1: gain(mixed-vol)=9.194171e-06 gain(shoelace)=9.194172e-06 diff=-9.9e-13 L in T=3.4e-12 width(L)=0.88537293 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=9.198937e-07 gain(shoelace)=9.198938e-07 diff=-1.0e-13 L in T=3.4e-13 width(L)=0.88537293 (w=0.88537293) cw err=6.7e-16 -> OK
+     tau=5.362e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.7e-12
+       d/dtau[lam V(K,M)]: predicted 4.288953e-03, finite-diff 4.288953e-03
+       s=0.1: gain(mixed-vol)=4.599601e-07 gain(shoelace)=4.599602e-07 diff=-5.0e-14 L in T=1.7e-13 width(L)=0.88537293 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=4.599720e-08 gain(shoelace)=4.599721e-08 diff=-3.8e-15 L in T=1.7e-14 width(L)=0.88537293 (w=0.88537293) cw err=7.8e-16 -> OK
+   arc J=[216.000,252.000] deg, len 36.000; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -2.341825e-01, max = -1.400698e-04  -> OK
+   eps=0.05: c0=1 c1=3.3250e+00 c2=3.3250e+00 support-in-S=True |int phi u|=3.2e-16
+     claim2: int phi Phi_p = -4.307061e-02  (parts c0:-3.772e-02 c1:-2.184e-03 c2:-3.163e-03) -> OK
+     |ghat_1|=4.0e-17  h''+h-g resid=1.8e-15  V(K,G): 4.8361842998e-03 vs 4.8361842998e-03  V(T,G): -2.3211989547e-02 vs -2.3211988935e-02
+     tau=5.325e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00071420 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=4.4e-16
+       d/dtau[lam V(K,M)]: predicted 1.280435e-02, finite-diff 1.281349e-02
+       s=0.1: gain(mixed-vol)=1.363436e-04 gain(shoelace)=1.363436e-04 diff=-4.5e-12 L in T=1.1e-16 width(L)=0.88543616 (w=0.88537293) cw err=8.9e-16 -> OK
+       s=0.01: gain(mixed-vol)=1.364631e-05 gain(shoelace)=1.364631e-05 diff=-4.5e-13 L in T=0.0e+00 width(L)=0.88537925 (w=0.88537293) cw err=6.7e-16 -> OK
+     tau=2.663e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00003569 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=4.4e-16
+       d/dtau[lam V(K,M)]: predicted 1.280435e-02, finite-diff 1.280480e-02
+       s=0.1: gain(mixed-vol)=6.818860e-06 gain(shoelace)=6.818860e-06 diff=-2.3e-13 L in T=1.1e-16 width(L)=0.88537609 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=6.819158e-07 gain(shoelace)=6.819158e-07 diff=-2.1e-14 L in T=1.1e-16 width(L)=0.88537324 (w=0.88537293) cw err=6.7e-16 -> OK
+   eps=0.01: c0=1 c1=1.6511e+01 c2=1.6511e+01 support-in-S=True |int phi u|=2.4e-16
+     claim2: int phi Phi_p = -3.880338e-02  (parts c0:-3.772e-02 c1:-4.424e-04 c2:-6.370e-04) -> OK
+     |ghat_1|=3.3e-16  h''+h-g resid=5.3e-15  V(K,G): 4.2889534675e-03 vs 4.2889534675e-03  V(T,G): -2.1110598694e-02 vs -2.1110598082e-02
+     tau=1.072e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00013073 V(N,T)-A(T)=-2.2e-16 N in T (max h_N(u_i)-h_i)=3.3e-11
+       d/dtau[lam V(K,M)]: predicted 1.153575e-02, finite-diff 1.153726e-02
+       s=0.1: gain(mixed-vol)=2.474135e-05 gain(shoelace)=2.474135e-05 diff=-9.1e-13 L in T=3.3e-12 width(L)=0.88538450 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=2.474592e-06 gain(shoelace)=2.474592e-06 diff=-8.9e-14 L in T=3.3e-13 width(L)=0.88537408 (w=0.88537293) cw err=7.8e-16 -> OK
+     tau=5.362e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000654 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.7e-12
+       d/dtau[lam V(K,M)]: predicted 1.153575e-02, finite-diff 1.153583e-02
+       s=0.1: gain(mixed-vol)=1.237155e-06 gain(shoelace)=1.237155e-06 diff=-4.3e-14 L in T=1.7e-13 width(L)=0.88537351 (w=0.88537293) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=1.237166e-07 gain(shoelace)=1.237166e-07 diff=-1.1e-15 L in T=1.6e-14 width(L)=0.88537298 (w=0.88537293) cw err=6.7e-16 -> OK
+   arc J=[288.000,324.000] deg, len 36.000; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -2.341825e-01, max = -1.400698e-04  -> OK
+   eps=0.05: c0=1 c1=3.3250e+00 c2=3.3250e+00 support-in-S=True |int phi u|=3.2e-16
+     claim2: int phi Phi_p = -4.307061e-02  (parts c0:-3.772e-02 c1:-3.163e-03 c2:-2.184e-03) -> OK
+     |ghat_1|=3.5e-17  h''+h-g resid=1.8e-15  V(K,G): 4.8361842998e-03 vs 4.8361842998e-03  V(T,G): -2.3211989547e-02 vs -2.3211988935e-02
+     tau=5.325e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00071420 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=4.4e-16
+       d/dtau[lam V(K,M)]: predicted 1.280435e-02, finite-diff 1.281349e-02
+       s=0.1: gain(mixed-vol)=1.363436e-04 gain(shoelace)=1.363436e-04 diff=-4.5e-12 L in T=1.1e-16 width(L)=0.88543616 (w=0.88537293) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=1.364631e-05 gain(shoelace)=1.364631e-05 diff=-4.5e-13 L in T=0.0e+00 width(L)=0.88537925 (w=0.88537293) cw err=6.7e-16 -> OK
+     tau=2.663e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00003569 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=3.3e-16
+       d/dtau[lam V(K,M)]: predicted 1.280435e-02, finite-diff 1.280480e-02
+       s=0.1: gain(mixed-vol)=6.818860e-06 gain(shoelace)=6.818860e-06 diff=-2.2e-13 L in T=1.1e-16 width(L)=0.88537609 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=6.819158e-07 gain(shoelace)=6.819158e-07 diff=-2.2e-14 L in T=0.0e+00 width(L)=0.88537324 (w=0.88537293) cw err=8.9e-16 -> OK
+   eps=0.01: c0=1 c1=1.6511e+01 c2=1.6511e+01 support-in-S=True |int phi u|=2.1e-16
+     claim2: int phi Phi_p = -3.880338e-02  (parts c0:-3.772e-02 c1:-6.370e-04 c2:-4.424e-04) -> OK
+     |ghat_1|=1.5e-16  h''+h-g resid=7.1e-15  V(K,G): 4.2889534675e-03 vs 4.2889534675e-03  V(T,G): -2.1110598694e-02 vs -2.1110598082e-02
+     tau=1.072e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00013073 V(N,T)-A(T)=-2.2e-16 N in T (max h_N(u_i)-h_i)=3.3e-11
+       d/dtau[lam V(K,M)]: predicted 1.153575e-02, finite-diff 1.153726e-02
+       s=0.1: gain(mixed-vol)=2.474135e-05 gain(shoelace)=2.474135e-05 diff=-9.1e-13 L in T=3.3e-12 width(L)=0.88538450 (w=0.88537293) cw err=7.8e-16 -> OK
+       s=0.01: gain(mixed-vol)=2.474592e-06 gain(shoelace)=2.474592e-06 diff=-9.1e-14 L in T=3.3e-13 width(L)=0.88537408 (w=0.88537293) cw err=7.8e-16 -> OK
+     tau=5.362e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000654 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.7e-12
+       d/dtau[lam V(K,M)]: predicted 1.153575e-02, finite-diff 1.153583e-02
+       s=0.1: gain(mixed-vol)=1.237155e-06 gain(shoelace)=1.237155e-06 diff=-4.3e-14 L in T=1.7e-13 width(L)=0.88537351 (w=0.88537293) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=1.237166e-07 gain(shoelace)=1.237166e-07 diff=-2.6e-15 L in T=1.6e-14 width(L)=0.88537298 (w=0.88537293) cw err=6.7e-16 -> OK
+
+=== Regular Reuleaux pentagon rotated 25 deg ===  arcs(deg): [25.00,61.00], [97.00,133.00], [169.00,205.00], [241.00,277.00], [313.00,349.00]
+   closure |int_S u| = 3.1e-16
+   width w=0.95603713  const-width err=1.0e-15  A(K)=0.6932716446 (shoelace 0.6932716407)  A'=V(K,T)=1.7320508076  A(T)=1.7320508076
+   h_K(u_i)-h_i = [ 1.110e-16  2.220e-16 -4.025e-16]; boundary max x.u_i-h_i = 3.3e-16  -> K in T: True
+   arc [25.00,61.00] contains a side normal: skipped
+   arc [97.00,133.00] contains a side normal: skipped
+   arc J=[169.000,205.000] deg, len 36.000; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -7.096756e-02, max = -7.033074e-05  -> OK
+   eps=0.05: c0=1 c1=3.3250e+00 c2=3.3250e+00 support-in-S=True |int phi u|=2.8e-16
+     claim2: int phi Phi_p = -1.506530e-02  (parts c0:-1.292e-02 c1:-1.074e-03 c2:-1.074e-03) -> OK
+     |ghat_1|=5.2e-17  h''+h-g resid=1.3e-15  V(K,G): 5.2221743286e-03 vs 5.2221743286e-03  V(T,G): -2.9065570817e-17 vs -8.6736173799e-18
+     tau=5.751e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=2.0e-17
+       d/dtau[lam V(K,M)]: predicted 5.222174e-03, finite-diff 5.222174e-03
+       s=0.1: gain(mixed-vol)=5.989822e-05 gain(shoelace)=5.989822e-05 diff=-5.8e-12 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=6.004440e-06 gain(shoelace)=6.004441e-06 diff=-5.8e-13 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.0e-15 -> OK
+     tau=2.875e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=7.0e-17
+       d/dtau[lam V(K,M)]: predicted 5.222174e-03, finite-diff 5.222174e-03
+       s=0.1: gain(mixed-vol)=3.002626e-06 gain(shoelace)=3.002626e-06 diff=-2.9e-13 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=3.002991e-07 gain(shoelace)=3.002992e-07 diff=-2.9e-14 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.1e-15 -> OK
+   eps=0.01: c0=1 c1=1.6511e+01 c2=1.6511e+01 support-in-S=True |int phi u|=2.6e-16
+     claim2: int phi Phi_p = -1.336061e-02  (parts c0:-1.292e-02 c1:-2.212e-04 c2:-2.212e-04) -> OK
+     |ghat_1|=1.9e-16  h''+h-g resid=1.1e-14  V(K,G): 4.6312674008e-03 vs 4.6312674008e-03  V(T,G): -1.3079506868e-15 vs -1.3099330648e-15
+     tau=1.158e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=5.0e-17
+       d/dtau[lam V(K,M)]: predicted 4.631267e-03, finite-diff 4.631267e-03
+       s=0.1: gain(mixed-vol)=1.072028e-05 gain(shoelace)=1.072028e-05 diff=-1.2e-12 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.072584e-06 gain(shoelace)=1.072584e-06 diff=-1.2e-13 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.2e-15 -> OK
+     tau=5.790e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=4.3e-17
+       d/dtau[lam V(K,M)]: predicted 4.631267e-03, finite-diff 4.631267e-03
+       s=0.1: gain(mixed-vol)=5.363072e-07 gain(shoelace)=5.363073e-07 diff=-6.0e-14 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=5.363211e-08 gain(shoelace)=5.363212e-08 diff=-6.4e-15 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.0e-15 -> OK
+   arc [241.00,277.00] contains a side normal: skipped
+   arc J=[313.000,349.000] deg, len 36.000; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -7.096756e-02, max = -7.033074e-05  -> OK
+   eps=0.05: c0=1 c1=3.3250e+00 c2=3.3250e+00 support-in-S=True |int phi u|=4.6e-16
+     claim2: int phi Phi_p = -1.506530e-02  (parts c0:-1.292e-02 c1:-1.074e-03 c2:-1.074e-03) -> OK
+     |ghat_1|=5.4e-17  h''+h-g resid=1.8e-15  V(K,G): 5.2221743286e-03 vs 5.2221743286e-03  V(T,G): 2.9065570817e-17 vs 4.2500725161e-17
+     tau=5.751e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=4.1e-17
+       d/dtau[lam V(K,M)]: predicted 5.222174e-03, finite-diff 5.222174e-03
+       s=0.1: gain(mixed-vol)=5.989834e-05 gain(shoelace)=5.989835e-05 diff=-5.8e-12 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=6.004452e-06 gain(shoelace)=6.004453e-06 diff=-5.9e-13 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.1e-15 -> OK
+     tau=2.875e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=4.0e-17
+       d/dtau[lam V(K,M)]: predicted 5.222174e-03, finite-diff 5.222174e-03
+       s=0.1: gain(mixed-vol)=3.002632e-06 gain(shoelace)=3.002633e-06 diff=-2.9e-13 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=3.002998e-07 gain(shoelace)=3.002998e-07 diff=-2.9e-14 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.0e-15 -> OK
+   eps=0.01: c0=1 c1=1.6511e+01 c2=1.6511e+01 support-in-S=True |int phi u|=5.5e-16
+     claim2: int phi Phi_p = -1.336061e-02  (parts c0:-1.292e-02 c1:-2.212e-04 c2:-2.212e-04) -> OK
+     |ghat_1|=6.6e-17  h''+h-g resid=7.1e-15  V(K,G): 4.6312673995e-03 vs 4.6312673995e-03  V(T,G): 4.3598356225e-17 vs 7.8062556419e-17
+     tau=1.158e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.1e-16
+       d/dtau[lam V(K,M)]: predicted 4.631267e-03, finite-diff 4.631267e-03
+       s=0.1: gain(mixed-vol)=1.072050e-05 gain(shoelace)=1.072051e-05 diff=-1.2e-12 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.072606e-06 gain(shoelace)=1.072606e-06 diff=-1.2e-13 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.0e-15 -> OK
+     tau=5.790e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=7.8e-17
+       d/dtau[lam V(K,M)]: predicted 4.631267e-03, finite-diff 4.631267e-03
+       s=0.1: gain(mixed-vol)=5.363185e-07 gain(shoelace)=5.363186e-07 diff=-5.9e-14 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=5.363324e-08 gain(shoelace)=5.363325e-08 diff=-6.3e-15 L in T=2.2e-16 width(L)=0.95603713 (w=0.95603713) cw err=1.2e-15 -> OK
+
+=== Regular Reuleaux heptagon rotated 5 deg ===  arcs(deg): [5.00,30.71], [56.43,82.14], [107.86,133.57], [159.29,185.00], [210.71,236.43], [262.14,287.86], [313.57,339.29]
+   closure |int_S u| = 1.2e-16
+   width w=0.94741929  const-width err=6.7e-16  A(K)=0.6928996446 (shoelace 0.6928996408)  A'=V(K,T)=1.7320508076  A(T)=1.7320508076
+   h_K(u_i)-h_i = [-1.11e-16  0.00e+00 -1.16e-16]; boundary max x.u_i-h_i = 0.0e+00  -> K in T: True
+   arc J=[5.000,30.714] deg, len 25.714; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -3.516332e-02, max = -3.498955e-05  -> OK
+   eps=0.05: c0=1 c1=2.3134e+00 c2=2.3134e+00 support-in-S=True |int phi u|=2.1e-16
+     claim2: int phi Phi_p = -5.592624e-03  (parts c0:-4.573e-03 c1:-5.100e-04 c2:-5.100e-04) -> OK
+     |ghat_1|=3.2e-17  h''+h-g resid=8.9e-16  V(K,G): 1.9375635682e-03 vs 1.9375635682e-03  V(T,G): -2.9065570817e-17 vs -5.8546917314e-18
+     tau=8.191e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=8.2e-17
+       d/dtau[lam V(K,M)]: predicted 1.937564e-03, finite-diff 1.937564e-03
+       s=0.1: gain(mixed-vol)=3.161829e-05 gain(shoelace)=3.161830e-05 diff=-5.7e-12 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=3.172726e-06 gain(shoelace)=3.172727e-06 diff=-5.8e-13 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=7.8e-16 -> OK
+     tau=4.095e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=8.6e-17
+       d/dtau[lam V(K,M)]: predicted 1.937564e-03, finite-diff 1.937564e-03
+       s=0.1: gain(mixed-vol)=1.586666e-06 gain(shoelace)=1.586666e-06 diff=-2.9e-13 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=1.586938e-07 gain(shoelace)=1.586938e-07 diff=-2.8e-14 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+   eps=0.01: c0=1 c1=1.1510e+01 c2=1.1510e+01 support-in-S=True |int phi u|=5.5e-17
+     claim2: int phi Phi_p = -4.786678e-03  (parts c0:-4.573e-03 c1:-1.070e-04 c2:-1.070e-04) -> OK
+     |ghat_1|=3.2e-17  h''+h-g resid=5.3e-15  V(K,G): 1.6583438212e-03 vs 1.6583438212e-03  V(T,G): -2.8338931546e-16 vs -2.6758109617e-16
+     tau=1.646e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=8.2e-17
+       d/dtau[lam V(K,M)]: predicted 1.658344e-03, finite-diff 1.658344e-03
+       s=0.1: gain(mixed-vol)=5.455917e-06 gain(shoelace)=5.455918e-06 diff=-1.2e-12 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=5.459956e-07 gain(shoelace)=5.459957e-07 diff=-1.2e-13 L in T=1.1e-16 width(L)=0.94741929 (w=0.94741929) cw err=7.8e-16 -> OK
+     tau=8.232e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=9.3e-17
+       d/dtau[lam V(K,M)]: predicted 1.658344e-03, finite-diff 1.658344e-03
+       s=0.1: gain(mixed-vol)=2.730090e-07 gain(shoelace)=2.730091e-07 diff=-5.7e-14 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=2.730191e-08 gain(shoelace)=2.730192e-08 diff=-6.4e-15 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+   arc [56.43,82.14] contains a side normal: skipped
+   arc [107.86,133.57] contains a side normal: skipped
+   arc J=[159.286,185.000] deg, len 25.714; |Phi_p(a)|,|Phi_p(b)|=5.6e-17,0.0e+00
+   claim1: min Phi_p on (a,b) = -3.516332e-02, max = -3.498955e-05  -> OK
+   eps=0.05: c0=1 c1=2.3134e+00 c2=2.3134e+00 support-in-S=True |int phi u|=1.3e-16
+     claim2: int phi Phi_p = -5.592624e-03  (parts c0:-4.573e-03 c1:-5.100e-04 c2:-5.100e-04) -> OK
+     |ghat_1|=9.5e-17  h''+h-g resid=1.3e-15  V(K,G): 1.9375635682e-03 vs 1.9375635682e-03  V(T,G): 0.0000000000e+00 vs -1.9840899756e-17
+     tau=8.191e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=7.3e-17
+       d/dtau[lam V(K,M)]: predicted 1.937564e-03, finite-diff 1.937564e-03
+       s=0.1: gain(mixed-vol)=3.161833e-05 gain(shoelace)=3.161834e-05 diff=-5.7e-12 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=3.172730e-06 gain(shoelace)=3.172731e-06 diff=-5.8e-13 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+     tau=4.095e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=6.3e-17
+       d/dtau[lam V(K,M)]: predicted 1.937564e-03, finite-diff 1.937564e-03
+       s=0.1: gain(mixed-vol)=1.586668e-06 gain(shoelace)=1.586668e-06 diff=-2.9e-13 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=1.586940e-07 gain(shoelace)=1.586940e-07 diff=-2.9e-14 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=7.8e-16 -> OK
+   eps=0.01: c0=1 c1=1.1510e+01 c2=1.1510e+01 support-in-S=True |int phi u|=4.2e-17
+     claim2: int phi Phi_p = -4.786678e-03  (parts c0:-4.573e-03 c1:-1.070e-04 c2:-1.070e-04) -> OK
+     |ghat_1|=3.5e-17  h''+h-g resid=3.6e-15  V(K,G): 1.6583438211e-03 vs 1.6583438211e-03  V(T,G): 3.7785242062e-16 vs 3.4629417389e-16
+     tau=1.646e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=8.9e-17
+       d/dtau[lam V(K,M)]: predicted 1.658344e-03, finite-diff 1.658344e-03
+       s=0.1: gain(mixed-vol)=5.455621e-06 gain(shoelace)=5.455622e-06 diff=-1.2e-12 L in T=1.1e-16 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=5.459659e-07 gain(shoelace)=5.459660e-07 diff=-1.2e-13 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=7.8e-16 -> OK
+     tau=8.231e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=7.7e-17
+       d/dtau[lam V(K,M)]: predicted 1.658344e-03, finite-diff 1.658344e-03
+       s=0.1: gain(mixed-vol)=2.729942e-07 gain(shoelace)=2.729942e-07 diff=-5.9e-14 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=2.730043e-08 gain(shoelace)=2.730043e-08 diff=-6.1e-15 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+   arc J=[210.714,236.429] deg, len 25.714; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -3.516332e-02, max = -3.498955e-05  -> OK
+   eps=0.05: c0=1 c1=2.3134e+00 c2=2.3134e+00 support-in-S=True |int phi u|=1.3e-16
+     claim2: int phi Phi_p = -5.592624e-03  (parts c0:-4.573e-03 c1:-5.100e-04 c2:-5.100e-04) -> OK
+     |ghat_1|=6.6e-17  h''+h-g resid=1.8e-15  V(K,G): 1.9375635682e-03 vs 1.9375635682e-03  V(T,G): -1.4532785408e-17 vs -2.2985086057e-17
+     tau=8.191e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=6.0e-17
+       d/dtau[lam V(K,M)]: predicted 1.937564e-03, finite-diff 1.937564e-03
+       s=0.1: gain(mixed-vol)=3.161829e-05 gain(shoelace)=3.161829e-05 diff=-5.7e-12 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=3.172726e-06 gain(shoelace)=3.172726e-06 diff=-5.8e-13 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=7.8e-16 -> OK
+     tau=4.095e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=8.8e-17
+       d/dtau[lam V(K,M)]: predicted 1.937564e-03, finite-diff 1.937564e-03
+       s=0.1: gain(mixed-vol)=1.586666e-06 gain(shoelace)=1.586666e-06 diff=-2.9e-13 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=1.586938e-07 gain(shoelace)=1.586938e-07 diff=-2.9e-14 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+   eps=0.01: c0=1 c1=1.1510e+01 c2=1.1510e+01 support-in-S=True |int phi u|=9.5e-17
+     claim2: int phi Phi_p = -4.786678e-03  (parts c0:-4.573e-03 c1:-1.070e-04 c2:-1.070e-04) -> OK
+     |ghat_1|=9.3e-17  h''+h-g resid=3.6e-15  V(K,G): 1.6583438212e-03 vs 1.6583438212e-03  V(T,G): 5.1228068565e-16 vs 5.2909066017e-16
+     tau=1.646e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=9.7e-17
+       d/dtau[lam V(K,M)]: predicted 1.658344e-03, finite-diff 1.658344e-03
+       s=0.1: gain(mixed-vol)=5.456048e-06 gain(shoelace)=5.456049e-06 diff=-1.2e-12 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=5.460087e-07 gain(shoelace)=5.460088e-07 diff=-1.2e-13 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=7.8e-16 -> OK
+     tau=8.232e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=1.1e-16
+       d/dtau[lam V(K,M)]: predicted 1.658344e-03, finite-diff 1.658344e-03
+       s=0.1: gain(mixed-vol)=2.730156e-07 gain(shoelace)=2.730156e-07 diff=-5.8e-14 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=2.730257e-08 gain(shoelace)=2.730257e-08 diff=-6.6e-15 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+   arc [262.14,287.86] contains a side normal: skipped
+   arc J=[313.571,339.286] deg, len 25.714; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -3.516332e-02, max = -3.498955e-05  -> OK
+   eps=0.05: c0=1 c1=2.3134e+00 c2=2.3134e+00 support-in-S=True |int phi u|=1.7e-16
+     claim2: int phi Phi_p = -5.592624e-03  (parts c0:-4.573e-03 c1:-5.100e-04 c2:-5.100e-04) -> OK
+     |ghat_1|=1.0e-16  h''+h-g resid=1.3e-15  V(K,G): 1.9375635682e-03 vs 1.9375635682e-03  V(T,G): -3.6331963521e-17 vs -3.5128150389e-17
+     tau=8.191e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=1.1e-16
+       d/dtau[lam V(K,M)]: predicted 1.937564e-03, finite-diff 1.937564e-03
+       s=0.1: gain(mixed-vol)=3.161840e-05 gain(shoelace)=3.161841e-05 diff=-5.7e-12 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=3.172737e-06 gain(shoelace)=3.172738e-06 diff=-5.8e-13 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=7.8e-16 -> OK
+     tau=4.095e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=5.5e-17
+       d/dtau[lam V(K,M)]: predicted 1.937564e-03, finite-diff 1.937564e-03
+       s=0.1: gain(mixed-vol)=1.586671e-06 gain(shoelace)=1.586672e-06 diff=-2.9e-13 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=1.586944e-07 gain(shoelace)=1.586944e-07 diff=-2.8e-14 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=7.8e-16 -> OK
+   eps=0.01: c0=1 c1=1.1510e+01 c2=1.1510e+01 support-in-S=True |int phi u|=2.0e-16
+     claim2: int phi Phi_p = -4.786678e-03  (parts c0:-4.573e-03 c1:-1.070e-04 c2:-1.070e-04) -> OK
+     |ghat_1|=8.6e-17  h''+h-g resid=3.6e-15  V(K,G): 1.6583438209e-03 vs 1.6583438209e-03  V(T,G): 3.6331963521e-17 vs 4.5536491244e-17
+     tau=1.646e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=1.0e-16
+       d/dtau[lam V(K,M)]: predicted 1.658344e-03, finite-diff 1.658344e-03
+       s=0.1: gain(mixed-vol)=5.455470e-06 gain(shoelace)=5.455471e-06 diff=-1.2e-12 L in T=1.1e-16 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=5.459508e-07 gain(shoelace)=5.459509e-07 diff=-1.2e-13 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+     tau=8.231e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=7.8e-17
+       d/dtau[lam V(K,M)]: predicted 1.658344e-03, finite-diff 1.658344e-03
+       s=0.1: gain(mixed-vol)=2.729866e-07 gain(shoelace)=2.729867e-07 diff=-5.6e-14 L in T=-9.7e-17 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+       s=0.01: gain(mixed-vol)=2.729967e-08 gain(shoelace)=2.729968e-08 diff=-5.4e-15 L in T=0.0e+00 width(L)=0.94741929 (w=0.94741929) cw err=6.7e-16 -> OK
+
+=== Irregular Reuleaux pentagon (seed 1) ===  arcs(deg): [17.19,22.64], [58.85,116.22], [172.49,197.19], [202.64,238.85], [296.22,352.49]
+   closure |int_S u| = 3.1e-16
+   width w=0.86696765  const-width err=1.0e-15  A(K)=0.5397358569 (shoelace 0.5397358537)  A'=V(K,T)=1.7320508076  A(T)=1.7320508076
+   h_K(u_i)-h_i = [0.000e+00 1.110e-16 3.462e-19]; boundary max x.u_i-h_i = 3.5e-19  -> K in T: True
+   arc J=[17.189,22.638] deg, len 5.449; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -1.817801e-03, max = -1.816097e-06  -> OK
+   eps=0.05: c0=1 c1=4.7678e-01 c2=4.7678e-01 support-in-S=True |int phi u|=2.1e-17
+     claim2: int phi Phi_p = -8.835010e-05  (parts c0:-5.010e-05 c1:-1.912e-05 c2:-1.912e-05) -> OK
+     |ghat_1|=3.1e-18  h''+h-g resid=4.4e-16  V(K,G): 2.3842859404e-05 vs 2.3842859404e-05  V(T,G): 5.4497945281e-18 vs 2.3276465391e-18
+     tau=1.734e-01 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.1e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 2.384286e-05, finite-diff 2.384286e-05
+       s=0.1: gain(mixed-vol)=8.199023e-07 gain(shoelace)=8.199046e-07 diff=-2.3e-12 L in T=1.1e-16 width(L)=0.86696765 (w=0.86696765) cw err=1.3e-15 -> OK
+       s=0.01: gain(mixed-vol)=8.261464e-08 gain(shoelace)=8.261488e-08 diff=-2.3e-13 L in T=9.2e-19 width(L)=0.86696765 (w=0.86696765) cw err=1.3e-15 -> OK
+     tau=8.670e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.1e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 2.384286e-05, finite-diff 2.384286e-05
+       s=0.1: gain(mixed-vol)=4.132467e-08 gain(shoelace)=4.132478e-08 diff=-1.2e-13 L in T=1.1e-16 width(L)=0.86696765 (w=0.86696765) cw err=1.3e-15 -> OK
+       s=0.01: gain(mixed-vol)=4.134028e-09 gain(shoelace)=4.134041e-09 diff=-1.3e-14 L in T=1.1e-16 width(L)=0.86696765 (w=0.86696765) cw err=1.3e-15 -> OK
+   eps=0.01: c0=1 c1=2.3808e+00 c2=2.3808e+00 support-in-S=True |int phi u|=7.3e-18
+     claim2: int phi Phi_p = -6.041442e-05  (parts c0:-5.010e-05 c1:-5.157e-06 c2:-5.157e-06) -> OK
+     |ghat_1|=8.4e-18  h''+h-g resid=8.9e-16  V(K,G): 1.6303915673e-05 vs 1.6303915673e-05  V(T,G): 7.4480525218e-17 vs 6.8496166313e-17
+     tau=7.283e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.1e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.3e-13
+       d/dtau[lam V(K,M)]: predicted 1.630392e-05, finite-diff 1.630392e-05
+       s=0.1: gain(mixed-vol)=2.365966e-07 gain(shoelace)=2.365976e-07 diff=-9.8e-13 L in T=1.3e-14 width(L)=0.86696765 (w=0.86696765) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.373940e-08 gain(shoelace)=2.373950e-08 diff=-9.7e-14 L in T=1.4e-15 width(L)=0.86696765 (w=0.86696765) cw err=1.3e-15 -> OK
+     tau=3.641e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.1e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=6.6e-15
+       d/dtau[lam V(K,M)]: predicted 1.630392e-05, finite-diff 1.630392e-05
+       s=0.1: gain(mixed-vol)=1.187192e-08 gain(shoelace)=1.187197e-08 diff=-4.9e-14 L in T=6.7e-16 width(L)=0.86696765 (w=0.86696765) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.187391e-09 gain(shoelace)=1.187397e-09 diff=-5.9e-15 L in T=2.2e-16 width(L)=0.86696765 (w=0.86696765) cw err=1.3e-15 -> OK
+   arc [58.85,116.22] contains a side normal: skipped
+   arc J=[172.495,197.189] deg, len 24.694; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -3.803226e-02, max = -3.785672e-05  -> OK
+   eps=0.05: c0=1 c1=2.2169e+00 c2=2.2169e+00 support-in-S=True |int phi u|=2.6e-16
+     claim2: int phi Phi_p = -5.847559e-03  (parts c0:-4.750e-03 c1:-5.490e-04 c2:-5.490e-04) -> OK
+     |ghat_1|=4.8e-17  h''+h-g resid=1.3e-15  V(K,G): 1.5780687417e-03 vs 1.5780687417e-03  V(T,G): -5.8131141633e-17 vs -2.9219248548e-17
+     tau=7.821e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.1e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 1.578069e-03, finite-diff 1.578069e-03
+       s=0.1: gain(mixed-vol)=2.458766e-05 gain(shoelace)=2.458766e-05 diff=-4.8e-12 L in T=1.1e-16 width(L)=0.86696765 (w=0.86696765) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.467588e-06 gain(shoelace)=2.467589e-06 diff=-4.9e-13 L in T=8.5e-19 width(L)=0.86696765 (w=0.86696765) cw err=1.2e-15 -> OK
+     tau=3.911e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 1.578069e-03, finite-diff 1.578069e-03
+       s=0.1: gain(mixed-vol)=1.234039e-06 gain(shoelace)=1.234039e-06 diff=-2.4e-13 L in T=1.1e-16 width(L)=0.86696765 (w=0.86696765) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.234260e-07 gain(shoelace)=1.234260e-07 diff=-2.4e-14 L in T=1.1e-16 width(L)=0.86696765 (w=0.86696765) cw err=1.3e-15 -> OK
+   eps=0.01: c0=1 c1=1.1032e+01 c2=1.1032e+01 support-in-S=True |int phi u|=1.5e-16
+     claim2: int phi Phi_p = -4.980544e-03  (parts c0:-4.750e-03 c1:-1.155e-04 c2:-1.155e-04) -> OK
+     |ghat_1|=2.4e-16  h''+h-g resid=3.6e-15  V(K,G): 1.3440890975e-03 vs 1.3440890975e-03  V(T,G): 1.4242129700e-15 vs 1.4519093393e-15
+     tau=1.572e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.1e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=4.1e-11
+       d/dtau[lam V(K,M)]: predicted 1.344089e-03, finite-diff 1.344089e-03
+       s=0.1: gain(mixed-vol)=4.221471e-06 gain(shoelace)=4.221472e-06 diff=-9.7e-13 L in T=4.1e-12 width(L)=0.86696765 (w=0.86696765) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=4.224728e-07 gain(shoelace)=4.224729e-07 diff=-9.7e-14 L in T=4.1e-13 width(L)=0.86696765 (w=0.86696765) cw err=1.1e-15 -> OK
+     tau=7.859e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.1e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.1e-12
+       d/dtau[lam V(K,M)]: predicted 1.344089e-03, finite-diff 1.344089e-03
+       s=0.1: gain(mixed-vol)=2.112455e-07 gain(shoelace)=2.112455e-07 diff=-4.9e-14 L in T=2.1e-13 width(L)=0.86696765 (w=0.86696765) cw err=1.3e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.112536e-08 gain(shoelace)=2.112537e-08 diff=-5.3e-15 L in T=2.1e-14 width(L)=0.86696765 (w=0.86696765) cw err=1.2e-15 -> OK
+   arc J=[202.638,238.855] deg, len 36.217; |Phi_p(a)|,|Phi_p(b)|=1.1e-16,2.2e-16
+   claim1: min Phi_p on (a,b) = -8.370534e-02, max = -8.294589e-05  -> OK
+   eps=0.05: c0=1 c1=3.3472e+00 c2=3.3472e+00 support-in-S=True |int phi u|=3.7e-16
+     claim2: int phi Phi_p = -1.869120e-02  (parts c0:-1.533e-02 c1:-1.267e-03 c2:-2.095e-03) -> OK
+     |ghat_1|=4.1e-17  h''+h-g resid=1.8e-15  V(K,G): 4.8207134284e-03 vs 4.8207134284e-03  V(T,G): -7.1703802212e-04 vs -7.1704239328e-04
+     tau=5.180e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00002145 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 5.044154e-03, finite-diff 5.044264e-03
+       s=0.1: gain(mixed-vol)=5.212658e-05 gain(shoelace)=5.212659e-05 diff=-4.7e-12 L in T=3.6e-19 width(L)=0.86696951 (w=0.86696765) cw err=1.3e-15 -> OK
+       s=0.01: gain(mixed-vol)=5.224728e-06 gain(shoelace)=5.224728e-06 diff=-4.8e-13 L in T=3.5e-19 width(L)=0.86696784 (w=0.86696765) cw err=1.2e-15 -> OK
+     tau=2.590e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000107 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=3.3e-16
+       d/dtau[lam V(K,M)]: predicted 5.044154e-03, finite-diff 5.044161e-03
+       s=0.1: gain(mixed-vol)=2.612646e-06 gain(shoelace)=2.612646e-06 diff=-2.4e-13 L in T=1.1e-16 width(L)=0.86696775 (w=0.86696765) cw err=1.3e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.612948e-07 gain(shoelace)=2.612948e-07 diff=-2.5e-14 L in T=0.0e+00 width(L)=0.86696766 (w=0.86696765) cw err=1.2e-15 -> OK
+   eps=0.01: c0=1 c1=1.6621e+01 c2=1.6621e+01 support-in-S=True |int phi u|=2.2e-16
+     claim2: int phi Phi_p = -1.585072e-02  (parts c0:-1.533e-02 c1:-2.611e-04 c2:-2.611e-04) -> OK
+     |ghat_1|=1.5e-16  h''+h-g resid=7.1e-15  V(K,G): 4.2776021524e-03 vs 4.2776021524e-03  V(T,G): -5.4497945281e-16 vs -6.9215466691e-16
+     tau=1.043e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=3.6e-11
+       d/dtau[lam V(K,M)]: predicted 4.277602e-03, finite-diff 4.277602e-03
+       s=0.1: gain(mixed-vol)=8.920358e-06 gain(shoelace)=8.920359e-06 diff=-9.5e-13 L in T=3.6e-12 width(L)=0.86696765 (w=0.86696765) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=8.924952e-07 gain(shoelace)=8.924953e-07 diff=-9.7e-14 L in T=3.6e-13 width(L)=0.86696765 (w=0.86696765) cw err=1.3e-15 -> OK
+     tau=5.216e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.1e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.8e-12
+       d/dtau[lam V(K,M)]: predicted 4.277602e-03, finite-diff 4.277602e-03
+       s=0.1: gain(mixed-vol)=4.462604e-07 gain(shoelace)=4.462604e-07 diff=-4.6e-14 L in T=1.8e-13 width(L)=0.86696765 (w=0.86696765) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=4.462719e-08 gain(shoelace)=4.462719e-08 diff=-4.4e-15 L in T=1.8e-14 width(L)=0.86696765 (w=0.86696765) cw err=1.3e-15 -> OK
+   arc J=[296.222,352.495] deg, len 56.273; |Phi_p(a)|,|Phi_p(b)|=2.2e-16,0.0e+00
+   claim1: min Phi_p on (a,b) = -2.601483e-01, max = -2.332149e-04  -> OK
+   eps=0.05: c0=1 c1=5.6195e+00 c2=5.6195e+00 support-in-S=True |int phi u|=1.6e-15
+     claim2: int phi Phi_p = -8.608576e-02  (parts c0:-7.395e-02 c1:-8.210e-03 c2:-3.930e-03) -> OK
+     |ghat_1|=8.3e-17  h''+h-g resid=2.7e-15  V(K,G): 1.8433405994e-02 vs 1.8433405994e-02  V(T,G): -1.5398346014e-02 vs -1.5398346014e-02
+     tau=3.086e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00027439 V(N,T)-A(T)=-2.2e-16 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 2.323179e-02, finite-diff 2.323816e-02
+       s=0.1: gain(mixed-vol)=1.432242e-04 gain(shoelace)=1.432242e-04 diff=-4.4e-12 L in T=5.1e-18 width(L)=0.86699144 (w=0.86696765) cw err=1.3e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.433877e-05 gain(shoelace)=1.433877e-05 diff=-4.4e-13 L in T=8.2e-19 width(L)=0.86697003 (w=0.86696765) cw err=1.2e-15 -> OK
+     tau=1.543e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.1e-15 lambda=1.00001372 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=3.3e-16
+       d/dtau[lam V(K,M)]: predicted 2.323179e-02, finite-diff 2.323211e-02
+       s=0.1: gain(mixed-vol)=7.167971e-06 gain(shoelace)=7.167971e-06 diff=-2.2e-13 L in T=1.1e-16 width(L)=0.86696884 (w=0.86696765) cw err=1.3e-15 -> OK
+       s=0.01: gain(mixed-vol)=7.168379e-07 gain(shoelace)=7.168379e-07 diff=-2.0e-14 L in T=1.1e-16 width(L)=0.86696777 (w=0.86696765) cw err=1.2e-15 -> OK
+   eps=0.01: c0=1 c1=2.7786e+01 c2=2.7786e+01 support-in-S=True |int phi u|=1.2e-15
+     claim2: int phi Phi_p = -7.637863e-02  (parts c0:-7.395e-02 c1:-1.640e-03 c2:-7.930e-04) -> OK
+     |ghat_1|=4.3e-16  h''+h-g resid=1.1e-14  V(K,G): 1.6908237033e-02 vs 1.6908237033e-02  V(T,G): -1.1886093816e-02 vs -1.1886093816e-02
+     tau=6.240e-03 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00004282 V(N,T)-A(T)=-2.2e-16 N in T (max h_N(u_i)-h_i)=1.1e-11
+       d/dtau[lam V(K,M)]: predicted 2.061214e-02, finite-diff 2.061302e-02
+       s=0.1: gain(mixed-vol)=2.571881e-05 gain(shoelace)=2.571881e-05 diff=-8.9e-13 L in T=1.1e-12 width(L)=0.86697137 (w=0.86696765) cw err=1.3e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.572523e-06 gain(shoelace)=2.572523e-06 diff=-9.0e-14 L in T=1.1e-13 width(L)=0.86696803 (w=0.86696765) cw err=1.2e-15 -> OK
+     tau=3.120e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.1e-15 lambda=1.00000214 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=5.6e-13
+       d/dtau[lam V(K,M)]: predicted 2.061214e-02, finite-diff 2.061219e-02
+       s=0.1: gain(mixed-vol)=1.286227e-06 gain(shoelace)=1.286227e-06 diff=-4.5e-14 L in T=5.6e-14 width(L)=0.86696784 (w=0.86696765) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.286243e-07 gain(shoelace)=1.286243e-07 diff=-6.1e-15 L in T=5.6e-15 width(L)=0.86696767 (w=0.86696765) cw err=1.2e-15 -> OK
+
+=== Irregular Reuleaux heptagon (seed 7) ===  arcs(deg): [8.00,44.04], [63.03,80.88], [116.21,145.13], [160.94,188.00], [224.04,243.03], [260.88,296.21], [325.13,340.94]
+   closure |int_S u| = 8.9e-16
+   width w=0.96305513  const-width err=8.9e-16  A(K)=0.7064076521 (shoelace 0.7064076481)  A'=V(K,T)=1.7320508076  A(T)=1.7320508076
+   h_K(u_i)-h_i = [0.000e+00 0.000e+00 2.659e-17]; boundary max x.u_i-h_i = 2.7e-17  -> K in T: True
+   arc J=[8.000,44.035] deg, len 36.035; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -7.030252e-02, max = -6.967054e-05  -> OK
+   eps=0.05: c0=1 c1=3.3286e+00 c2=3.3286e+00 support-in-S=True |int phi u|=9.5e-17
+     claim2: int phi Phi_p = -1.493694e-02  (parts c0:-1.281e-02 c1:-1.064e-03 c2:-1.064e-03) -> OK
+     |ghat_1|=8.6e-17  h''+h-g resid=1.3e-15  V(K,G): 5.2757858587e-03 vs 5.2757858587e-03  V(T,G): 5.0864748929e-17 vs 3.0357660830e-17
+     tau=5.786e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 5.275786e-03, finite-diff 5.275786e-03
+       s=0.1: gain(mixed-vol)=6.089154e-05 gain(shoelace)=6.089155e-05 diff=-5.9e-12 L in T=2.9e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=6.103999e-06 gain(shoelace)=6.104000e-06 diff=-5.9e-13 L in T=2.7e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+     tau=2.893e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 5.275786e-03, finite-diff 5.275786e-03
+       s=0.1: gain(mixed-vol)=3.052412e-06 gain(shoelace)=3.052412e-06 diff=-3.0e-13 L in T=1.8e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=3.052783e-07 gain(shoelace)=3.052783e-07 diff=-3.0e-14 L in T=2.6e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+   eps=0.01: c0=1 c1=1.6529e+01 c2=1.6529e+01 support-in-S=True |int phi u|=1.1e-16
+     claim2: int phi Phi_p = -1.324798e-02  (parts c0:-1.281e-02 c1:-2.192e-04 c2:-2.192e-04) -> OK
+     |ghat_1|=1.4e-16  h''+h-g resid=7.1e-15  V(K,G): 4.6792357978e-03 vs 4.6792357978e-03  V(T,G): 3.0518849358e-16 vs 3.1658703437e-16
+     tau=1.165e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.7e-11
+       d/dtau[lam V(K,M)]: predicted 4.679236e-03, finite-diff 4.679236e-03
+       s=0.1: gain(mixed-vol)=1.089919e-05 gain(shoelace)=1.089919e-05 diff=-1.2e-12 L in T=2.7e-12 width(L)=0.96305513 (w=0.96305513) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.090484e-06 gain(shoelace)=1.090484e-06 diff=-1.2e-13 L in T=2.7e-13 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+     tau=5.827e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.4e-12
+       d/dtau[lam V(K,M)]: predicted 4.679236e-03, finite-diff 4.679236e-03
+       s=0.1: gain(mixed-vol)=5.452575e-07 gain(shoelace)=5.452576e-07 diff=-5.9e-14 L in T=1.4e-13 width(L)=0.96305513 (w=0.96305513) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=5.452716e-08 gain(shoelace)=5.452717e-08 diff=-6.7e-15 L in T=1.4e-14 width(L)=0.96305513 (w=0.96305513) cw err=1.1e-15 -> OK
+   arc J=[63.025,80.877] deg, len 17.852; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -1.671284e-02, max = -1.666656e-05  -> OK
+   eps=0.05: c0=1 c1=1.5830e+00 c2=1.5830e+00 support-in-S=True |int phi u|=2.1e-16
+     claim2: int phi Phi_p = -1.973122e-03  (parts c0:-1.509e-03 c1:-2.321e-04 c2:-2.321e-04) -> OK
+     |ghat_1|=4.6e-17  h''+h-g resid=6.7e-16  V(K,G): 6.9691440813e-04 vs 6.9691440813e-04  V(T,G): 8.7196712450e-17 vs 7.0906822081e-17
+     tau=1.217e-01 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=3.3e-16
+       d/dtau[lam V(K,M)]: predicted 6.969144e-04, finite-diff 6.969144e-04
+       s=0.1: gain(mixed-vol)=1.686690e-05 gain(shoelace)=1.686690e-05 diff=-6.0e-12 L in T=2.4e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.694997e-06 gain(shoelace)=1.694998e-06 diff=-6.0e-13 L in T=2.6e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+     tau=6.084e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=3.3e-16
+       d/dtau[lam V(K,M)]: predicted 6.969144e-04, finite-diff 6.969144e-04
+       s=0.1: gain(mixed-vol)=8.477293e-07 gain(shoelace)=8.477296e-07 diff=-3.0e-13 L in T=1.1e-16 width(L)=0.96305513 (w=0.96305513) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=8.479370e-08 gain(shoelace)=8.479373e-08 diff=-3.1e-14 L in T=2.7e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+   eps=0.01: c0=1 c1=7.8874e+00 c2=7.8874e+00 support-in-S=True |int phi u|=1.8e-17
+     claim2: int phi Phi_p = -1.609001e-03  (parts c0:-1.509e-03 c1:-5.002e-05 c2:-5.002e-05) -> OK
+     |ghat_1|=5.2e-17  h''+h-g resid=3.6e-15  V(K,G): 5.6830518623e-04 vs 5.6830518623e-04  V(T,G): 1.6349383584e-16 vs 1.3379054808e-16
+     tau=2.442e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=9.1e-13
+       d/dtau[lam V(K,M)]: predicted 5.683052e-04, finite-diff 5.683052e-04
+       s=0.1: gain(mixed-vol)=2.772300e-06 gain(shoelace)=2.772301e-06 diff=-1.2e-12 L in T=9.1e-14 width(L)=0.96305513 (w=0.96305513) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.775271e-07 gain(shoelace)=2.775272e-07 diff=-1.2e-13 L in T=9.0e-15 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+     tau=1.221e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=4.5e-14
+       d/dtau[lam V(K,M)]: predicted 5.683052e-04, finite-diff 5.683052e-04
+       s=0.1: gain(mixed-vol)=1.387718e-07 gain(shoelace)=1.387718e-07 diff=-6.0e-14 L in T=4.6e-15 width(L)=0.96305513 (w=0.96305513) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.387792e-08 gain(shoelace)=1.387793e-08 diff=-5.1e-15 L in T=4.4e-16 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+   arc [116.21,145.13] contains a side normal: skipped
+   arc J=[160.936,188.000] deg, len 27.064; |Phi_p(a)|,|Phi_p(b)|=5.6e-17,0.0e+00
+   claim1: min Phi_p on (a,b) = -3.892573e-02, max = -3.871577e-05  -> OK
+   eps=0.05: c0=1 c1=2.4421e+00 c2=2.4421e+00 support-in-S=True |int phi u|=4.0e-16
+     claim2: int phi Phi_p = -6.463335e-03  (parts c0:-5.327e-03 c1:-5.679e-04 c2:-5.679e-04) -> OK
+     |ghat_1|=8.2e-17  h''+h-g resid=1.3e-15  V(K,G): 2.2828745273e-03 vs 2.2828745273e-03  V(T,G): 0.0000000000e+00 vs 2.2117724319e-17
+     tau=7.887e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 2.282875e-03, finite-diff 2.282875e-03
+       s=0.1: gain(mixed-vol)=3.588047e-05 gain(shoelace)=3.588048e-05 diff=-5.9e-12 L in T=2.7e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=3.599796e-06 gain(shoelace)=3.599796e-06 diff=-6.0e-13 L in T=2.7e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.1e-15 -> OK
+     tau=3.944e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 2.282875e-03, finite-diff 2.282875e-03
+       s=0.1: gain(mixed-vol)=1.800224e-06 gain(shoelace)=1.800225e-06 diff=-3.0e-13 L in T=3.0e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.800518e-07 gain(shoelace)=1.800518e-07 diff=-3.0e-14 L in T=2.7e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+   eps=0.01: c0=1 c1=1.2147e+01 c2=1.2147e+01 support-in-S=True |int phi u|=3.5e-16
+     claim2: int phi Phi_p = -5.565052e-03  (parts c0:-5.327e-03 c1:-1.188e-04 c2:-1.188e-04) -> OK
+     |ghat_1|=2.7e-16  h''+h-g resid=5.3e-15  V(K,G): 1.9655977878e-03 vs 1.9655977878e-03  V(T,G): -9.1556548073e-16 vs -8.7571009472e-16
+     tau=1.586e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=5.1e-15
+       d/dtau[lam V(K,M)]: predicted 1.965598e-03, finite-diff 1.965598e-03
+       s=0.1: gain(mixed-vol)=6.228578e-06 gain(shoelace)=6.228579e-06 diff=-1.2e-12 L in T=4.4e-16 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=6.232950e-07 gain(shoelace)=6.232952e-07 diff=-1.2e-13 L in T=2.6e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+     tau=7.928e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=5.6e-16
+       d/dtau[lam V(K,M)]: predicted 1.965598e-03, finite-diff 1.965598e-03
+       s=0.1: gain(mixed-vol)=3.116597e-07 gain(shoelace)=3.116597e-07 diff=-6.0e-14 L in T=1.1e-16 width(L)=0.96305513 (w=0.96305513) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=3.116706e-08 gain(shoelace)=3.116707e-08 diff=-6.4e-15 L in T=2.6e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+   arc J=[224.035,243.025] deg, len 18.990; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -6.164500e-02, max = -3.439049e-05  -> OK
+   eps=0.05: c0=1 c1=1.6870e+00 c2=1.6870e+00 support-in-S=True |int phi u|=7.9e-17
+     claim2: int phi Phi_p = -6.916842e-03  (parts c0:-4.907e-03 c1:-5.033e-04 c2:-1.507e-03) -> OK
+     |ghat_1|=5.1e-17  h''+h-g resid=8.9e-16  V(K,G): 8.2961715820e-04 vs 8.2961715820e-04  V(T,G): -3.9560108706e-03 vs -3.9560108706e-03
+     tau=1.142e-01 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00026084 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 2.443055e-03, finite-diff 2.443692e-03
+       s=0.1: gain(mixed-vol)=5.570532e-05 gain(shoelace)=5.570533e-05 diff=-5.8e-12 L in T=3.6e-17 width(L)=0.96308025 (w=0.96305513) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=5.579193e-06 gain(shoelace)=5.579194e-06 diff=-5.8e-13 L in T=2.8e-17 width(L)=0.96305764 (w=0.96305513) cw err=1.1e-15 -> OK
+     tau=5.709e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00001304 V(N,T)-A(T)=-2.2e-16 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 2.443055e-03, finite-diff 2.443087e-03
+       s=0.1: gain(mixed-vol)=2.789146e-06 gain(shoelace)=2.789146e-06 diff=-2.9e-13 L in T=3.2e-18 width(L)=0.96305638 (w=0.96305513) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.789363e-07 gain(shoelace)=2.789363e-07 diff=-2.9e-14 L in T=2.4e-17 width(L)=0.96305525 (w=0.96305513) cw err=1.2e-15 -> OK
+   eps=0.01: c0=1 c1=8.4038e+00 c2=8.4038e+00 support-in-S=True |int phi u|=1.2e-16
+     claim2: int phi Phi_p = -5.315356e-03  (parts c0:-4.907e-03 c1:-1.043e-04 c2:-3.043e-04) -> OK
+     |ghat_1|=1.8e-16  h''+h-g resid=3.6e-15  V(K,G): 6.8255097481e-04 vs 6.8255097481e-04  V(T,G): -2.9296768333e-03 vs -2.9296768333e-03
+     tau=2.292e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00003877 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=3.5e-12
+       d/dtau[lam V(K,M)]: predicted 1.877404e-03, finite-diff 1.877477e-03
+       s=0.1: gain(mixed-vol)=8.602818e-06 gain(shoelace)=8.602820e-06 diff=-1.2e-12 L in T=3.5e-13 width(L)=0.96305886 (w=0.96305513) cw err=1.3e-15 -> OK
+       s=0.01: gain(mixed-vol)=8.605946e-07 gain(shoelace)=8.605947e-07 diff=-1.2e-13 L in T=3.5e-14 width(L)=0.96305550 (w=0.96305513) cw err=1.2e-15 -> OK
+     tau=1.146e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000194 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.7e-13
+       d/dtau[lam V(K,M)]: predicted 1.877404e-03, finite-diff 1.877408e-03
+       s=0.1: gain(mixed-vol)=4.302901e-07 gain(shoelace)=4.302902e-07 diff=-5.9e-14 L in T=1.7e-14 width(L)=0.96305531 (w=0.96305513) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=4.302980e-08 gain(shoelace)=4.302980e-08 diff=-6.2e-15 L in T=1.7e-15 width(L)=0.96305515 (w=0.96305513) cw err=1.1e-15 -> OK
+   arc [260.88,296.21] contains a side normal: skipped
+   arc J=[325.131,340.936] deg, len 15.806; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -1.307200e-02, max = -1.304151e-05  -> OK
+   eps=0.05: c0=1 c1=1.3974e+00 c2=1.3974e+00 support-in-S=True |int phi u|=1.5e-16
+     claim2: int phi Phi_p = -1.402249e-03  (parts c0:-1.045e-03 c1:-1.786e-04 c2:-1.786e-04) -> OK
+     |ghat_1|=1.3e-17  h''+h-g resid=6.7e-16  V(K,G): 4.9527961740e-04 vs 4.9527961740e-04  V(T,G): 2.1799178113e-17 vs 6.3967928177e-18
+     tau=1.378e-01 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 4.952796e-04, finite-diff 4.952796e-04
+       s=0.1: gain(mixed-vol)=1.357031e-05 gain(shoelace)=1.357032e-05 diff=-6.0e-12 L in T=2.5e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.364546e-06 gain(shoelace)=1.364546e-06 diff=-6.0e-13 L in T=2.6e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+     tau=6.892e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 4.952796e-04, finite-diff 4.952796e-04
+       s=0.1: gain(mixed-vol)=6.824816e-07 gain(shoelace)=6.824819e-07 diff=-3.0e-13 L in T=1.2e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=6.826695e-08 gain(shoelace)=6.826698e-08 diff=-3.1e-14 L in T=2.5e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+   eps=0.01: c0=1 c1=6.9650e+00 c2=6.9650e+00 support-in-S=True |int phi u|=8.6e-17
+     claim2: int phi Phi_p = -1.122847e-03  (parts c0:-1.045e-03 c1:-3.894e-05 c2:-3.894e-05) -> OK
+     |ghat_1|=6.7e-17  h''+h-g resid=2.7e-15  V(K,G): 3.9659380418e-04 vs 3.9659380418e-04  V(T,G): 4.4324995496e-16 vs 4.5937646048e-16
+     tau=2.765e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=2.5e-14
+       d/dtau[lam V(K,M)]: predicted 3.965938e-04, finite-diff 3.965938e-04
+       s=0.1: gain(mixed-vol)=2.190561e-06 gain(shoelace)=2.190562e-06 diff=-1.2e-12 L in T=2.6e-15 width(L)=0.96305513 (w=0.96305513) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.193210e-07 gain(shoelace)=2.193211e-07 diff=-1.2e-13 L in T=2.2e-16 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+     tau=1.383e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.3e-15
+       d/dtau[lam V(K,M)]: predicted 3.965938e-04, finite-diff 3.965938e-04
+       s=0.1: gain(mixed-vol)=1.096678e-07 gain(shoelace)=1.096679e-07 diff=-6.2e-14 L in T=2.7e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.096745e-08 gain(shoelace)=1.096745e-08 diff=-5.1e-15 L in T=2.7e-17 width(L)=0.96305513 (w=0.96305513) cw err=1.2e-15 -> OK
+
+=== Irregular Reuleaux 9-gon (seed 3) ===  arcs(deg): [28.91,53.66], [74.30,89.83], [114.59,137.46], [155.28,178.81], [195.74,208.91], [233.66,254.30], [269.83,294.59], [317.46,335.28], [358.81,375.74]
+   closure |int_S u| = 9.0e-16
+   width w=0.94235495  const-width err=8.9e-16  A(K)=0.6869083328 (shoelace 0.6869083290)  A'=V(K,T)=1.7320508076  A(T)=1.7320508076
+   h_K(u_i)-h_i = [ 0.000e+00  1.110e-16 -2.052e-16]; boundary max x.u_i-h_i = 1.1e-16  -> K in T: True
+   arc J=[28.909,53.655] deg, len 24.746; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -3.262176e-02, max = -3.247066e-05  -> OK
+   eps=0.05: c0=1 c1=2.2218e+00 c2=2.2218e+00 support-in-S=True |int phi u|=1.3e-16
+     claim2: int phi Phi_p = -5.024478e-03  (parts c0:-4.082e-03 c1:-4.710e-04 c2:-4.710e-04) -> OK
+     |ghat_1|=7.4e-17  h''+h-g resid=1.8e-15  V(K,G): 1.7256778245e-03 vs 1.7256778245e-03  V(T,G): 1.0899589056e-17 vs 4.3801767768e-17
+     tau=8.483e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 1.725678e-03, finite-diff 1.725678e-03
+       s=0.1: gain(mixed-vol)=2.916132e-05 gain(shoelace)=2.916132e-05 diff=-5.7e-12 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.926573e-06 gain(shoelace)=2.926574e-06 diff=-5.8e-13 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+     tau=4.241e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 1.725678e-03, finite-diff 1.725678e-03
+       s=0.1: gain(mixed-vol)=1.463577e-06 gain(shoelace)=1.463577e-06 diff=-2.9e-13 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.463838e-07 gain(shoelace)=1.463838e-07 diff=-2.9e-14 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+   eps=0.01: c0=1 c1=1.1056e+01 c2=1.1056e+01 support-in-S=True |int phi u|=5.0e-17
+     claim2: int phi Phi_p = -4.280596e-03  (parts c0:-4.082e-03 c1:-9.907e-05 c2:-9.907e-05) -> OK
+     |ghat_1|=3.1e-17  h''+h-g resid=3.6e-15  V(K,G): 1.4701886677e-03 vs 1.4701886677e-03  V(T,G): 2.9065570817e-17 vs 5.2041704279e-17
+     tau=1.705e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=5.5e-12
+       d/dtau[lam V(K,M)]: predicted 1.470189e-03, finite-diff 1.470189e-03
+       s=0.1: gain(mixed-vol)=5.008015e-06 gain(shoelace)=5.008016e-06 diff=-1.1e-12 L in T=5.5e-13 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=5.011871e-07 gain(shoelace)=5.011872e-07 diff=-1.1e-13 L in T=5.5e-14 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+     tau=8.523e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=2.7e-13
+       d/dtau[lam V(K,M)]: predicted 1.470189e-03, finite-diff 1.470189e-03
+       s=0.1: gain(mixed-vol)=2.506043e-07 gain(shoelace)=2.506043e-07 diff=-5.7e-14 L in T=2.7e-14 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.506139e-08 gain(shoelace)=2.506140e-08 diff=-6.8e-15 L in T=2.7e-15 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+   arc J=[74.298,89.828] deg, len 15.530; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -1.269516e-02, max = -1.266624e-05  -> OK
+   eps=0.05: c0=1 c1=1.3724e+00 c2=1.3724e+00 support-in-S=True |int phi u|=2.0e-17
+     claim2: int phi Phi_p = -3.164772e-03  (parts c0:-9.971e-04 c1:-1.731e-04 c2:-1.995e-03) -> OK
+     |ghat_1|=5.4e-17  h''+h-g resid=6.7e-16  V(K,G): 4.6134897187e-04 vs 4.6134897187e-04  V(T,G): -1.5774742010e-03 vs -1.5774743060e-03
+     tau=1.373e-01 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00012509 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 1.086954e-03, finite-diff 1.087090e-03
+       s=0.1: gain(mixed-vol)=2.977861e-05 gain(shoelace)=2.977862e-05 diff=-5.6e-12 L in T=0.0e+00 width(L)=0.94236674 (w=0.94235495) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.984931e-06 gain(shoelace)=2.984931e-06 diff=-5.7e-13 L in T=2.2e-16 width(L)=0.94235613 (w=0.94235495) cw err=1.1e-15 -> OK
+     tau=6.866e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000625 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 1.086954e-03, finite-diff 1.086961e-03
+       s=0.1: gain(mixed-vol)=1.492484e-06 gain(shoelace)=1.492485e-06 diff=-2.8e-13 L in T=1.1e-16 width(L)=0.94235554 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.492661e-07 gain(shoelace)=1.492661e-07 diff=-2.8e-14 L in T=1.1e-16 width(L)=0.94235501 (w=0.94235495) cw err=1.1e-15 -> OK
+   eps=0.01: c0=1 c1=6.8411e+00 c2=6.8411e+00 support-in-S=True |int phi u|=2.1e-17
+     claim2: int phi Phi_p = -1.250655e-03  (parts c0:-9.971e-04 c1:-3.779e-05 c2:-2.157e-04) -> OK
+     |ghat_1|=3.6e-18  h''+h-g resid=2.7e-15  V(K,G): 3.6842497085e-04 vs 3.6842497085e-04  V(T,G): -1.5410949046e-04 vs -1.5412284006e-04
+     tau=2.755e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000245 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.0e-11
+       d/dtau[lam V(K,M)]: predicted 4.295427e-04, finite-diff 4.295491e-04
+       s=0.1: gain(mixed-vol)=2.364050e-06 gain(shoelace)=2.364051e-06 diff=-1.1e-12 L in T=1.0e-12 width(L)=0.94235518 (w=0.94235495) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.366544e-07 gain(shoelace)=2.366545e-07 diff=-1.2e-13 L in T=1.0e-13 width(L)=0.94235497 (w=0.94235495) cw err=1.1e-15 -> OK
+     tau=1.378e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000012 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=5.1e-13
+       d/dtau[lam V(K,M)]: predicted 4.295427e-04, finite-diff 4.295481e-04
+       s=0.1: gain(mixed-vol)=1.183338e-07 gain(shoelace)=1.183339e-07 diff=-5.7e-14 L in T=5.1e-14 width(L)=0.94235496 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.183401e-08 gain(shoelace)=1.183401e-08 diff=-5.2e-15 L in T=5.0e-15 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+   arc [114.59,137.46] contains a side normal: skipped
+   arc J=[155.279,178.809] deg, len 23.531; |Phi_p(a)|,|Phi_p(b)|=1.1e-16,0.0e+00
+   claim1: min Phi_p on (a,b) = -2.944055e-02, max = -2.931514e-05  -> OK
+   eps=0.05: c0=1 c1=2.1075e+00 c2=2.1075e+00 support-in-S=True |int phi u|=1.1e-16
+     claim2: int phi Phi_p = -4.348654e-03  (parts c0:-3.503e-03 c1:-4.226e-04 c2:-4.226e-04) -> OK
+     |ghat_1|=2.3e-17  h''+h-g resid=1.3e-15  V(K,G): 1.4935633516e-03 vs 1.4935633516e-03  V(T,G): 2.9065570817e-17 vs 1.9624059322e-17
+     tau=8.943e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 1.493563e-03, finite-diff 1.493563e-03
+       s=0.1: gain(mixed-vol)=2.660228e-05 gain(shoelace)=2.660228e-05 diff=-5.7e-12 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.670239e-06 gain(shoelace)=2.670240e-06 diff=-5.8e-13 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+     tau=4.471e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 1.493563e-03, finite-diff 1.493563e-03
+       s=0.1: gain(mixed-vol)=1.335398e-06 gain(shoelace)=1.335398e-06 diff=-2.9e-13 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.335648e-07 gain(shoelace)=1.335648e-07 diff=-3.1e-14 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+   eps=0.01: c0=1 c1=1.0490e+01 c2=1.0490e+01 support-in-S=True |int phi u|=4.6e-17
+     claim2: int phi Phi_p = -3.681817e-03  (parts c0:-3.503e-03 c1:-8.918e-05 c2:-8.918e-05) -> OK
+     |ghat_1|=4.1e-17  h''+h-g resid=3.6e-15  V(K,G): 1.2645352509e-03 vs 1.2645352509e-03  V(T,G): 1.7439342490e-16 vs 1.7867651803e-16
+     tau=1.797e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=1.7e-15
+       d/dtau[lam V(K,M)]: predicted 1.264535e-03, finite-diff 1.264535e-03
+       s=0.1: gain(mixed-vol)=4.540342e-06 gain(shoelace)=4.540343e-06 diff=-1.1e-12 L in T=2.2e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=4.544024e-07 gain(shoelace)=4.544025e-07 diff=-1.1e-13 L in T=0.0e+00 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+     tau=8.984e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 1.264535e-03, finite-diff 1.264535e-03
+       s=0.1: gain(mixed-vol)=2.272114e-07 gain(shoelace)=2.272115e-07 diff=-5.7e-14 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.272206e-08 gain(shoelace)=2.272207e-08 diff=-6.2e-15 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+   arc J=[195.742,208.909] deg, len 13.168; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -9.107200e-03, max = -9.090369e-06  -> OK
+   eps=0.05: c0=1 c1=1.1602e+00 c2=1.1602e+00 support-in-S=True |int phi u|=6.4e-17
+     claim2: int phi Phi_p = -8.488541e-04  (parts c0:-6.065e-04 c1:-1.212e-04 c2:-1.212e-04) -> OK
+     |ghat_1|=3.1e-17  h''+h-g resid=6.7e-16  V(K,G): 2.9154246888e-04 vs 2.9154246888e-04  V(T,G): -7.2663927042e-18 vs -1.7509865086e-17
+     tau=1.625e-01 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 2.915425e-04, finite-diff 2.915425e-04
+       s=0.1: gain(mixed-vol)=9.403311e-06 gain(shoelace)=9.403317e-06 diff=-5.7e-12 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=9.465351e-07 gain(shoelace)=9.465357e-07 diff=-5.8e-13 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+     tau=8.123e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 2.915425e-04, finite-diff 2.915425e-04
+       s=0.1: gain(mixed-vol)=4.734399e-07 gain(shoelace)=4.734402e-07 diff=-2.9e-13 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=4.735950e-08 gain(shoelace)=4.735953e-08 diff=-2.9e-14 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+   eps=0.01: c0=1 c1=5.7855e+00 c2=5.7855e+00 support-in-S=True |int phi u|=5.5e-17
+     claim2: int phi Phi_p = -6.604118e-04  (parts c0:-6.065e-04 c1:-2.695e-05 c2:-2.695e-05) -> OK
+     |ghat_1|=1.3e-16  h''+h-g resid=2.7e-15  V(K,G): 2.2682118503e-04 vs 2.2682118503e-04  V(T,G): -5.3407986376e-16 vs -5.6695642105e-16
+     tau=3.258e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=2.7e-14
+       d/dtau[lam V(K,M)]: predicted 2.268212e-04, finite-diff 2.268212e-04
+       s=0.1: gain(mixed-vol)=1.475467e-06 gain(shoelace)=1.475469e-06 diff=-1.2e-12 L in T=2.7e-15 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.477603e-07 gain(shoelace)=1.477604e-07 diff=-1.1e-13 L in T=2.2e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+     tau=1.629e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.4e-15
+       d/dtau[lam V(K,M)]: predicted 2.268212e-04, finite-diff 2.268212e-04
+       s=0.1: gain(mixed-vol)=7.388606e-08 gain(shoelace)=7.388612e-08 diff=-5.6e-14 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=7.389140e-09 gain(shoelace)=7.389145e-09 diff=-4.7e-15 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+   arc J=[233.655,254.298] deg, len 20.643; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -1.085974e-01, max = -5.507277e-05  -> OK
+   eps=0.05: c0=1 c1=1.8389e+00 c2=1.8389e+00 support-in-S=True |int phi u|=9.2e-17
+     claim2: int phi Phi_p = -1.165723e-02  (parts c0:-9.395e-03 c1:-1.441e-03 c2:-8.210e-04) -> OK
+     |ghat_1|=1.2e-17  h''+h-g resid=8.9e-16  V(K,G): 1.0282027825e-03 vs 1.0282027825e-03  V(T,G): -7.5028300772e-03 vs -7.5028297616e-03
+     tau=1.025e-01 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00044416 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=-7.5e-18
+       d/dtau[lam V(K,M)]: predicted 4.003725e-03, finite-diff 4.005504e-03
+       s=0.1: gain(mixed-vol)=8.200697e-05 gain(shoelace)=8.200698e-05 diff=-5.4e-12 L in T=1.1e-16 width(L)=0.94239680 (w=0.94235495) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=8.209474e-06 gain(shoelace)=8.209475e-06 diff=-5.4e-13 L in T=0.0e+00 width(L)=0.94235913 (w=0.94235495) cw err=1.1e-15 -> OK
+     tau=5.124e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00002220 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=0.0e+00
+       d/dtau[lam V(K,M)]: predicted 4.003725e-03, finite-diff 4.003814e-03
+       s=0.1: gain(mixed-vol)=4.103250e-06 gain(shoelace)=4.103250e-06 diff=-2.7e-13 L in T=0.0e+00 width(L)=0.94235704 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=4.103469e-07 gain(shoelace)=4.103469e-07 diff=-2.7e-14 L in T=1.1e-16 width(L)=0.94235516 (w=0.94235495) cw err=1.1e-15 -> OK
+   eps=0.01: c0=1 c1=9.1579e+00 c2=9.1579e+00 support-in-S=True |int phi u|=1.6e-16
+     claim2: int phi Phi_p = -9.854814e-03  (parts c0:-9.395e-03 c1:-2.915e-04 c2:-1.680e-04) -> OK
+     |ghat_1|=2.3e-17  h''+h-g resid=3.6e-15  V(K,G): 8.5576963345e-04 vs 8.5576963345e-04  V(T,G): -6.3766821830e-03 vs -6.3766818674e-03
+     tau=2.058e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00007578 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=3.8e-18
+       d/dtau[lam V(K,M)]: predicted 3.384677e-03, finite-diff 3.384933e-03
+       s=0.1: gain(mixed-vol)=1.392973e-05 gain(shoelace)=1.392973e-05 diff=-1.1e-12 L in T=1.1e-16 width(L)=0.94236209 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.393293e-06 gain(shoelace)=1.393293e-06 diff=-1.1e-13 L in T=1.1e-16 width(L)=0.94235566 (w=0.94235495) cw err=1.1e-15 -> OK
+     tau=1.029e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000379 V(N,T)-A(T)=-2.2e-16 N in T (max h_N(u_i)-h_i)=0.0e+00
+       d/dtau[lam V(K,M)]: predicted 3.384677e-03, finite-diff 3.384690e-03
+       s=0.1: gain(mixed-vol)=6.966053e-07 gain(shoelace)=6.966053e-07 diff=-5.4e-14 L in T=0.0e+00 width(L)=0.94235531 (w=0.94235495) cw err=1.2e-15 -> OK
+       s=0.01: gain(mixed-vol)=6.966133e-08 gain(shoelace)=6.966133e-08 diff=-6.8e-15 L in T=0.0e+00 width(L)=0.94235498 (w=0.94235495) cw err=1.2e-15 -> OK
+   arc [269.83,294.59] contains a side normal: skipped
+   arc J=[317.463,335.279] deg, len 17.816; |Phi_p(a)|,|Phi_p(b)|=1.1e-16,0.0e+00
+   claim1: min Phi_p on (a,b) = -1.674894e-02, max = -1.670269e-05  -> OK
+   eps=0.05: c0=1 c1=1.5797e+00 c2=1.5797e+00 support-in-S=True |int phi u|=1.0e-16
+     claim2: int phi Phi_p = -1.974194e-03  (parts c0:-1.509e-03 c1:-2.325e-04 c2:-2.325e-04) -> OK
+     |ghat_1|=2.1e-17  h''+h-g resid=8.9e-16  V(K,G): 6.7804532340e-04 vs 6.7804532340e-04  V(T,G): -2.6794823097e-17 vs -2.8080836267e-17
+     tau=1.193e-01 (frac 0.2): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 6.780453e-04, finite-diff 6.780453e-04
+       s=0.1: gain(mixed-vol)=1.609092e-05 gain(shoelace)=1.609093e-05 diff=-5.7e-12 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.617033e-06 gain(shoelace)=1.617033e-06 diff=-5.8e-13 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+     tau=5.965e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 6.780453e-04, finite-diff 6.780453e-04
+       s=0.1: gain(mixed-vol)=8.087369e-07 gain(shoelace)=8.087372e-07 diff=-2.9e-13 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=8.089355e-08 gain(shoelace)=8.089358e-08 diff=-3.0e-14 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+   eps=0.01: c0=1 c1=7.8710e+00 c2=7.8710e+00 support-in-S=True |int phi u|=4.7e-17
+     claim2: int phi Phi_p = -1.609398e-03  (parts c0:-1.509e-03 c1:-5.012e-05 c2:-5.012e-05) -> OK
+     |ghat_1|=2.2e-17  h''+h-g resid=3.6e-15  V(K,G): 5.5275446938e-04 vs 5.5275446938e-04  V(T,G): 2.6885653005e-16 vs 2.6367796835e-16
+     tau=2.395e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=1.8e-15
+       d/dtau[lam V(K,M)]: predicted 5.527545e-04, finite-diff 5.527545e-04
+       s=0.1: gain(mixed-vol)=2.644007e-06 gain(shoelace)=2.644008e-06 diff=-1.1e-12 L in T=2.2e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.646846e-07 gain(shoelace)=2.646847e-07 diff=-1.1e-13 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+     tau=1.197e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 5.527545e-04, finite-diff 5.527545e-04
+       s=0.1: gain(mixed-vol)=1.323502e-07 gain(shoelace)=1.323502e-07 diff=-5.9e-14 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.323573e-08 gain(shoelace)=1.323573e-08 diff=-5.7e-15 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+   arc J=[358.809,375.742] deg, len 16.932; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,5.6e-17
+   claim1: min Phi_p on (a,b) = -1.511427e-02, max = -1.507548e-05  -> OK
+   eps=0.05: c0=1 c1=1.4994e+00 c2=1.4994e+00 support-in-S=True |int phi u|=8.0e-17
+     claim2: int phi Phi_p = -1.711261e-03  (parts c0:-1.294e-03 c1:-2.085e-04 c2:-2.085e-04) -> OK
+     |ghat_1|=2.8e-17  h''+h-g resid=8.9e-16  V(K,G): 5.8773979431e-04 vs 5.8773979431e-04  V(T,G): 1.4532785408e-17 vs 8.6736173799e-18
+     tau=1.257e-01 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 5.877398e-04, finite-diff 5.877398e-04
+       s=0.1: gain(mixed-vol)=1.469101e-05 gain(shoelace)=1.469102e-05 diff=-5.7e-12 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.476715e-06 gain(shoelace)=1.476716e-06 diff=-5.8e-13 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+     tau=6.285e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=2.2e-16
+       d/dtau[lam V(K,M)]: predicted 5.877398e-04, finite-diff 5.877398e-04
+       s=0.1: gain(mixed-vol)=7.385691e-07 gain(shoelace)=7.385694e-07 diff=-2.9e-13 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=7.387594e-08 gain(shoelace)=7.387597e-08 diff=-2.9e-14 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+   eps=0.01: c0=1 c1=7.4720e+00 c2=7.4720e+00 support-in-S=True |int phi u|=3.4e-17
+     claim2: int phi Phi_p = -1.384627e-03  (parts c0:-1.294e-03 c1:-4.514e-05 c2:-4.514e-05) -> OK
+     |ghat_1|=4.9e-17  h''+h-g resid=3.6e-15  V(K,G): 4.7555580702e-04 vs 4.7555580702e-04  V(T,G): -1.5986063949e-16 vs -1.6469031000e-16
+     tau=2.523e-02 (frac 0.2): min rho_M=0.000e+00 constwidth err=1.0e-15 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=1.1e-14
+       d/dtau[lam V(K,M)]: predicted 4.755558e-04, finite-diff 4.755558e-04
+       s=0.1: gain(mixed-vol)=2.396210e-06 gain(shoelace)=2.396211e-06 diff=-1.1e-12 L in T=1.2e-15 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=2.398916e-07 gain(shoelace)=2.398918e-07 diff=-1.1e-13 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+     tau=1.261e-03 (frac 0.01): min rho_M=0.000e+00 constwidth err=8.9e-16 lambda=1.00000000 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=6.7e-16
+       d/dtau[lam V(K,M)]: predicted 4.755558e-04, finite-diff 4.755558e-04
+       s=0.1: gain(mixed-vol)=1.199533e-07 gain(shoelace)=1.199534e-07 diff=-5.7e-14 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.1e-15 -> OK
+       s=0.01: gain(mixed-vol)=1.199601e-08 gain(shoelace)=1.199602e-08 diff=-5.2e-15 L in T=1.1e-16 width(L)=0.94235495 (w=0.94235495) cw err=1.2e-15 -> OK
+
+=== Regular Reuleaux pentagon, NOT maximal (V(K,T)=0.9 A(T)) ===  arcs(deg): [0.00,36.00], [72.00,108.00], [144.00,180.00], [216.00,252.00], [288.00,324.00]
+   closure |int_S u| = 1.1e-16
+   width w=0.79683563  const-width err=6.7e-16  A(K)=0.4816054701 (shoelace 0.4816054674)  A'=V(K,T)=1.5588457268  A(T)=1.7320508076
+   h_K(u_i)-h_i = [ 0.00e+00 -1.11e-16 -1.00e-01]; boundary max x.u_i-h_i = 0.0e+00  -> K in T: True
+   arc J=[0.000,36.000] deg, len 36.000; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -8.514632e-02, max = -8.438227e-05  -> OK
+   eps=0.02: c0=1 c1=8.2694e+00 c2=8.2694e+00 support-in-S=True |int phi u|=2.3e-17
+     claim2: int phi Phi_p = -1.655302e-02  (parts c0:-1.550e-02 c1:-5.270e-04 c2:-5.270e-04) -> OK
+     |ghat_1|=1.2e-16  h''+h-g resid=5.3e-15  V(K,G): 3.9860122893e-03 vs 3.9860122893e-03  V(T,G): 2.6159013735e-16 vs 2.6367796835e-16
+     tau=9.636e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.11111111 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=1.2e-14
+       d/dtau[lam V(K,M)]: predicted 4.428903e-03, finite-diff 4.428903e-03
+       s=0.01: gain(mixed-vol)=1.070914e-03 gain(shoelace)=1.070914e-03 diff=6.0e-12 L in T=0.0e+00 width(L)=0.79772101 (w=0.79683563) cw err=7.8e-16 -> OK
+   arc J=[72.000,108.000] deg, len 36.000; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -4.461682e-01, max = -2.678053e-04  -> OK
+   eps=0.02: c0=1 c1=8.2694e+00 c2=8.2694e+00 support-in-S=True |int phi u|=1.3e-16
+     claim2: int phi Phi_p = -7.613940e-02  (parts c0:-7.275e-02 c1:-1.693e-03 c2:-1.693e-03) -> OK
+     |ghat_1|=1.2e-17  h''+h-g resid=3.6e-15  V(K,G): 3.9860122893e-03 vs 3.9860122893e-03  V(T,G): -4.6442985192e-02 vs -4.6442982834e-02
+     tau=9.636e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.11114301 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=9.8e-15
+       d/dtau[lam V(K,M)]: predicted 2.037175e-02, finite-diff 2.037233e-02
+       s=0.01: gain(mixed-vol)=1.071222e-03 gain(shoelace)=1.071222e-03 diff=6.0e-12 L in T=1.1e-16 width(L)=0.79772126 (w=0.79683563) cw err=8.9e-16 -> OK
+   arc J=[144.000,180.000] deg, len 36.000; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -8.514632e-02, max = -8.438227e-05  -> OK
+   eps=0.02: c0=1 c1=8.2694e+00 c2=8.2694e+00 support-in-S=True |int phi u|=5.3e-16
+     claim2: int phi Phi_p = -1.655302e-02  (parts c0:-1.550e-02 c1:-5.270e-04 c2:-5.270e-04) -> OK
+     |ghat_1|=1.2e-16  h''+h-g resid=3.6e-15  V(K,G): 3.9860122893e-03 vs 3.9860122893e-03  V(T,G): -3.1972127898e-16 vs -3.3263322652e-16
+     tau=9.636e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.11111111 V(N,T)-A(T)=2.2e-16 N in T (max h_N(u_i)-h_i)=1.2e-14
+       d/dtau[lam V(K,M)]: predicted 4.428903e-03, finite-diff 4.428903e-03
+       s=0.01: gain(mixed-vol)=1.070914e-03 gain(shoelace)=1.070914e-03 diff=6.0e-12 L in T=0.0e+00 width(L)=0.79772101 (w=0.79683563) cw err=7.8e-16 -> OK
+   arc J=[216.000,252.000] deg, len 36.000; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -2.602028e-01, max = -1.556331e-04  -> OK
+   eps=0.02: c0=1 c1=8.2694e+00 c2=8.2694e+00 support-in-S=True |int phi u|=2.2e-16
+     claim2: int phi Phi_p = -4.430852e-02  (parts c0:-4.192e-02 c1:-9.799e-04 c2:-1.413e-03) -> OK
+     |ghat_1|=1.5e-16  h''+h-g resid=2.7e-15  V(K,G): 3.9860122893e-03 vs 3.9860122893e-03  V(T,G): -2.1633272226e-02 vs -2.1633271614e-02
+     tau=9.636e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.11112597 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.6e-14
+       d/dtau[lam V(K,M)]: predicted 1.185513e-02, finite-diff 1.185528e-02
+       s=0.01: gain(mixed-vol)=1.071058e-03 gain(shoelace)=1.071058e-03 diff=6.0e-12 L in T=0.0e+00 width(L)=0.79772113 (w=0.79683563) cw err=7.8e-16 -> OK
+   arc J=[288.000,324.000] deg, len 36.000; |Phi_p(a)|,|Phi_p(b)|=0.0e+00,0.0e+00
+   claim1: min Phi_p on (a,b) = -2.602028e-01, max = -1.556331e-04  -> OK
+   eps=0.02: c0=1 c1=8.2694e+00 c2=8.2694e+00 support-in-S=True |int phi u|=1.8e-16
+     claim2: int phi Phi_p = -4.430852e-02  (parts c0:-4.192e-02 c1:-1.413e-03 c2:-9.799e-04) -> OK
+     |ghat_1|=7.1e-17  h''+h-g resid=3.6e-15  V(K,G): 3.9860122893e-03 vs 3.9860122893e-03  V(T,G): -2.1633272226e-02 vs -2.1633271614e-02
+     tau=9.636e-04 (frac 0.01): min rho_M=0.000e+00 constwidth err=6.7e-16 lambda=1.11112597 V(N,T)-A(T)=0.0e+00 N in T (max h_N(u_i)-h_i)=1.6e-14
+       d/dtau[lam V(K,M)]: predicted 1.185513e-02, finite-diff 1.185528e-02
+       s=0.01: gain(mixed-vol)=1.071058e-03 gain(shoelace)=1.071058e-03 diff=6.0e-12 L in T=0.0e+00 width(L)=0.79772113 (w=0.79683563) cw err=7.8e-16 -> OK
+
+=== SUMMARY (one row per tested arc; I2 = int phi Phi_p at smallest eps) ===
+   negative control: every arc contains a normal
+   Reuleaux triangle rotated 10 deg: OK  A(K)=0.692568  min Phi_p=-2.2143e-01  int phi Phi_p=-6.8636e-02
+   Regular Reuleaux pentagon (phi0=0): OK  A(K)=0.594575  min Phi_p=-7.6632e-02  int phi Phi_p=-1.4427e-02
+   Regular Reuleaux pentagon (phi0=0): OK  A(K)=0.594575  min Phi_p=-4.0155e-01  int phi Phi_p=-6.7004e-02
+   Regular Reuleaux pentagon (phi0=0): OK  A(K)=0.594575  min Phi_p=-7.6632e-02  int phi Phi_p=-1.4427e-02
+   Regular Reuleaux pentagon (phi0=0): OK  A(K)=0.594575  min Phi_p=-2.3418e-01  int phi Phi_p=-3.8803e-02
+   Regular Reuleaux pentagon (phi0=0): OK  A(K)=0.594575  min Phi_p=-2.3418e-01  int phi Phi_p=-3.8803e-02
+   Regular Reuleaux pentagon rotated 25 deg: OK  A(K)=0.693272  min Phi_p=-7.0968e-02  int phi Phi_p=-1.3361e-02
+   Regular Reuleaux pentagon rotated 25 deg: OK  A(K)=0.693272  min Phi_p=-7.0968e-02  int phi Phi_p=-1.3361e-02
+   Regular Reuleaux heptagon rotated 5 deg: OK  A(K)=0.692900  min Phi_p=-3.5163e-02  int phi Phi_p=-4.7867e-03
+   Regular Reuleaux heptagon rotated 5 deg: OK  A(K)=0.692900  min Phi_p=-3.5163e-02  int phi Phi_p=-4.7867e-03
+   Regular Reuleaux heptagon rotated 5 deg: OK  A(K)=0.692900  min Phi_p=-3.5163e-02  int phi Phi_p=-4.7867e-03
+   Regular Reuleaux heptagon rotated 5 deg: OK  A(K)=0.692900  min Phi_p=-3.5163e-02  int phi Phi_p=-4.7867e-03
+   Irregular Reuleaux pentagon (seed 1): OK  A(K)=0.539736  min Phi_p=-1.8178e-03  int phi Phi_p=-6.0414e-05
+   Irregular Reuleaux pentagon (seed 1): OK  A(K)=0.539736  min Phi_p=-3.8032e-02  int phi Phi_p=-4.9805e-03
+   Irregular Reuleaux pentagon (seed 1): OK  A(K)=0.539736  min Phi_p=-8.3705e-02  int phi Phi_p=-1.5851e-02
+   Irregular Reuleaux pentagon (seed 1): OK  A(K)=0.539736  min Phi_p=-2.6015e-01  int phi Phi_p=-7.6379e-02
+   Irregular Reuleaux heptagon (seed 7): OK  A(K)=0.706408  min Phi_p=-7.0303e-02  int phi Phi_p=-1.3248e-02
+   Irregular Reuleaux heptagon (seed 7): OK  A(K)=0.706408  min Phi_p=-1.6713e-02  int phi Phi_p=-1.6090e-03
+   Irregular Reuleaux heptagon (seed 7): OK  A(K)=0.706408  min Phi_p=-3.8926e-02  int phi Phi_p=-5.5651e-03
+   Irregular Reuleaux heptagon (seed 7): OK  A(K)=0.706408  min Phi_p=-6.1645e-02  int phi Phi_p=-5.3154e-03
+   Irregular Reuleaux heptagon (seed 7): OK  A(K)=0.706408  min Phi_p=-1.3072e-02  int phi Phi_p=-1.1228e-03
+   Irregular Reuleaux 9-gon (seed 3): OK  A(K)=0.686908  min Phi_p=-3.2622e-02  int phi Phi_p=-4.2806e-03
+   Irregular Reuleaux 9-gon (seed 3): OK  A(K)=0.686908  min Phi_p=-1.2695e-02  int phi Phi_p=-1.2507e-03
+   Irregular Reuleaux 9-gon (seed 3): OK  A(K)=0.686908  min Phi_p=-2.9441e-02  int phi Phi_p=-3.6818e-03
+   Irregular Reuleaux 9-gon (seed 3): OK  A(K)=0.686908  min Phi_p=-9.1072e-03  int phi Phi_p=-6.6041e-04
+   Irregular Reuleaux 9-gon (seed 3): OK  A(K)=0.686908  min Phi_p=-1.0860e-01  int phi Phi_p=-9.8548e-03
+   Irregular Reuleaux 9-gon (seed 3): OK  A(K)=0.686908  min Phi_p=-1.6749e-02  int phi Phi_p=-1.6094e-03
+   Irregular Reuleaux 9-gon (seed 3): OK  A(K)=0.686908  min Phi_p=-1.5114e-02  int phi Phi_p=-1.3846e-03
+   Regular Reuleaux pentagon, NOT maximal (V(K,T)=0.9 A(T)): OK  A(K)=0.481605  min Phi_p=-8.5146e-02  int phi Phi_p=-1.6553e-02
+   Regular Reuleaux pentagon, NOT maximal (V(K,T)=0.9 A(T)): OK  A(K)=0.481605  min Phi_p=-4.4617e-01  int phi Phi_p=-7.6139e-02
+   Regular Reuleaux pentagon, NOT maximal (V(K,T)=0.9 A(T)): OK  A(K)=0.481605  min Phi_p=-8.5146e-02  int phi Phi_p=-1.6553e-02
+   Regular Reuleaux pentagon, NOT maximal (V(K,T)=0.9 A(T)): OK  A(K)=0.481605  min Phi_p=-2.6020e-01  int phi Phi_p=-4.4309e-02
+   Regular Reuleaux pentagon, NOT maximal (V(K,T)=0.9 A(T)): OK  A(K)=0.481605  min Phi_p=-2.6020e-01  int phi Phi_p=-4.4309e-02

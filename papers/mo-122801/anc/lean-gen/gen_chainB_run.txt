@@ -1,0 +1,2 @@
+# python3 -I gen_chainB.py  (run 2026-12-15T19:18Z, Python 3.11.2 numpy 2.4.3 scipy 1.17.1; writes MO122801/ChainBData.lean)
+pairs 378 adj 28 V' [0.13400347791957173, 0.2728427479806286, 0.2152543417236792, 0.10334387877329024]

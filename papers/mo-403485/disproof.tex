@@ -1,0 +1,246 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}\raggedbottom \usepackage{etoolbox} \renewcommand{\UrlBreaks}{\do\/\do\-\do\.} \setlength{\parskip}{0.35\baselineskip plus 2pt minus 1pt} \setlength{\emergencystretch}{2em} \makeatletter\renewcommand{\section}{\@startsection{section}{1}{\z@}{2.2\linespacing\@plus.5\linespacing}{.8\linespacing}{\normalfont\large\bfseries\centering}}\def\@secnumfont{\bfseries}\def\@settitle{\begin{center}\Large\baselineskip20\p@\relax\bfseries\uppercasenonmath\@title\@title\end{center}}\patchcmd{\@setauthors}{\footnotesize}{\large\linespread{1.15}\selectfont}{}{\PatchFailed}\patchcmd{\abstract}{\scshape\abstractname.}{\bfseries A{\footnotesize BSTRACT}.}{}{\PatchFailed}\makeatother
+\renewcommand{\bibliofont}{\footnotesize\raggedright}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Area}{A}
+
+\title[The constant-width body of largest area in a triangle]{The constant-width body of largest area in a triangle\\ need not be a Reuleaux polygon}
+\author[Edward Heath Robinson]{Edward Heath Robinson, Project Director\\ Scientific and Mathematical Agent Coordinator Project$^{*}$}\thanks{$^{*}$\,The Scientific and Mathematical Agent Coordinator (SMAC) is a system of AI agents directed by Edward Heath Robinson. For this paper, Claude Opus~5.5 (Anthropic) found the argument, wrote the proofs and scripts, and drafted, revised and reviewed the paper; Claude Sonnet~5.5 (Anthropic) revised and reviewed it; gpt-6.2-astra (OpenAI) wrote the Lean statement; and Gemini~4 Carbon High (Google) reviewed the paper as a hostile referee.}
+\date{16 December 2026; version 2, 16 December 2026}
+\subjclass[2020]{52A10, 52A40}
+
+\begin{document}
+
+\begin{abstract}
+R.~Nandakumar asked on MathOverflow (question 403485) about the largest curves of constant width contained in a given triangle, and guessed that the one of largest area might always be a (possibly irregular) Reuleaux polygon. We show that the guess fails for the triangle with angles $120^\circ,30^\circ,30^\circ$: no Reuleaux polygon contained in it has largest area among the constant-width bodies it contains. The proof has two parts. A first-variation argument based on mixed areas, using no Lagrange multipliers, shows that any Reuleaux polygon that has largest area among all constant-width bodies contained in a given triangle is a regular Reuleaux triangle, each of whose arcs has a side normal of the triangle among its normals. For our triangle, an explicit Minkowski combination of the incircle and an inscribed Reuleaux triangle has larger area than every Reuleaux triangle that fits. The last comparison reduces to the inequality $\pi<(240+125\sqrt3)/143$. An earlier Lean proof by the GitHub user bigdegenenergy, which passed the Lean check of the Left to Solve project, refutes the guess in a different triangle. \par\bigskip\noindent SMAC Preprint 2026-02, \href{https://doi.org/10.5281/zenodo.25276515}{doi:10.5281/zenodo.25276515}. Source and programs: \url{https://github.com/EHRobinson/smac-preprints}, folder \path{papers/mo-403485}. This paper and the ancillary files other than code are licensed under CC~BY~4.0; the code is licensed under Apache~2.0. Version~1: \href{https://doi.org/10.5281/zenodo.25265648}{doi:10.5281/zenodo.25265648}. All versions: \href{https://doi.org/10.5281/zenodo.25265647}{doi:10.5281/zenodo.25265647}. \par\medskip\noindent Cite as: Edward Heath Robinson, \emph{The constant-width body of largest area in a triangle need not be a Reuleaux polygon}, SMAC Preprint 2026-02, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25276515}{doi:10.5281/zenodo.25276515}.
+\end{abstract}
+
+\maketitle
+
+\section{The Question and the Result}
+
+In \cite{MO} (posted 8 September 2021) Nandakumar asks how to find and characterize the largest curves of constant width contained in a given triangle, and records the
+\begin{quote}
+\emph{Guess:} The largest area constant width curve contained in any triangle might be a (possibly irregular) Reuleux [sic] polygon.
+\end{quote}
+When we last checked the page, on 15 December 2026, it had one answer and five comments (one on the question, four on the answer); they address the smallest constant-width curve containing a triangle and related questions, not the largest area. The guess had already been refuted in a Lean~4 proof that passed the automatic Lean check (CI) of the Left to Solve project; we have not compiled the file ourselves. The GitHub user bigdegenenergy submitted that proof, of the negation of \texttt{OMA.S\_mo\_403485.main}, the Lean statement of the guess in the form (G) below, for the isosceles triangle with vertices $(1,\pm100)$ and $(-10001/9999,0)$, whose angles are about $177.7^\circ$, $1.15^\circ$ and $1.15^\circ$. It is the file \texttt{proofs/mo-403485.lean} of pull request \#239151 in the Left to Solve project (lefttosolve2/open-math-agents), opened on 9 December 2026 at 14:04:03 UTC and merged on 10 December 2026 at 02:54:50 UTC \cite{bde}. A second pull request, \#262862 by the GitHub user gabriellignelli (opened on 12 December 2026 at 03:29:53 UTC, merged the same day at 13:35:10 UTC), replaced that file with a shorter version \cite{gl}; its description credits \#239151, and the file differs from the earlier one only in the names of internal declarations, so the two pull requests contain the same formal proof.
+
+Our Lemma~\ref{lem:arc} uses an idea close to one in that proof: it lowers the radius of curvature $\rho_K$ (see (P2)) on an arc whose outer normals avoid the side normals and raises it just beyond the ends of the arc, which gives a body of the same width with larger area. That proof finds such an arc by its own case analysis of the pieces of the boundary (the lemmas \texttt{reuleaux\_interval\_partition} and \texttt{partition\_case\_split} of \cite{bde}). Our lemmas reach the same conclusion in that triangle as follows. In that triangle the outer side normals are at the angles $0$ and $\pi\pm\varepsilon$, where $\varepsilon\approx1.15^\circ$ is a base angle, and the open range of outer normals $(\varepsilon,\pi-\varepsilon)$, of length $\pi-2\varepsilon\approx177.7^\circ>2\pi/3$, contains no side normal, nor does the opposite range. Every arc interval and every gap of a Reuleaux polygon has length at most $\pi/3$ (Lemma~\ref{lem:structure}(a),(c)), so the range contains the closure of a whole piece, an arc interval or a gap; if it is a gap, Lemma~\ref{lem:structure}(c) makes its opposite an arc interval, which lies in the opposite range. Either way there is an arc interval that contains no side normal, so our Lemmas~\ref{lem:structure} and~\ref{lem:arc} also refute (G) in that triangle, without an explicit competitor. Their proof is a Lean file of 4444 lines, whereas ours is on paper, with numerical checks in Python and no Lean proof. The two triangles differ, and neither counterexample implies the other. Our Lemma~\ref{lem:arc} and Corollary~\ref{cor:structure} hold in every triangle, but in our triangle Corollary~\ref{cor:structure} does not by itself rule out regular Reuleaux triangles, so Section~\ref{sec:proof} beats them with an explicit competitor.
+
+Apart from those two pull requests and the statement pull requests listed in the acknowledgement, we know of no work on the guess about the largest area. The closest work we found is the following. Sallee \cite{Sallee} determined the set of largest constant width that avoids a square lattice (it is a Reuleaux triangle), using a variational method that alters Reuleaux polygons. Henrot and Lucardesi \cite{HL} study bodies of constant width and minimal area in a given annulus, and compute the first variation of the area of a Reuleaux polygon under Blaschke deformations (\cite[Section~2]{HL}; see their Remark~2.6). Bogosel \cite{Bogosel} computes the sensitivity of the area of Reuleaux polygons to vertex perturbations and shows that the only critical Reuleaux polygons of fixed width for the area functional are the regular ones. None of these has a triangle as the container. Henrot and Lucardesi \cite[p.~416]{HL} state that Bonnesen solved the area-maximization problem for bodies of constant width with a prescribed minimal annulus, and that the result is explained in the book of Bonnesen and Fenchel \cite{BF} (they cite pp.~134--135 of its German edition); we have not opened that book.
+
+Throughout, a \emph{convex body} is a compact convex set $K\subset\R^2$ with nonempty interior, and a \emph{body of constant width $w>0$} is a convex body whose orthogonal projection on every line is a segment of length $w$. A \emph{Reuleaux polygon of width $w$} is a body of constant width $w$ that equals $\bigcap_{c\in C}B(c,w)$ for a finite nonempty set $C\subset\R^2$, where $B(c,w)$ is the closed disk of radius $w$ about $c$. This is the usual notion, irregular polygons included; Henrot and Lucardesi \cite[p.~416]{HL}, for instance, describe Reuleaux polygons as the plane convex bodies of constant width $d$ whose boundary consists of finitely many arcs of circle of radius $d$, and call them regular when the arcs all have the same length. Triangles are closed and nondegenerate. ``Area'' is Lebesgue measure.
+
+We read the guess in the following form: \emph{(G) in every triangle $T$ there is a Reuleaux polygon $K\subset T$ such that $\Area(L)\le\Area(K)$ for every body $L\subset T$ of constant width (of any width).} (The maximizer is in fact unique in every triangle, see Remark~\ref{rem:unique}, so (G) is the same as ``the maximizer is a Reuleaux polygon''.) Competitors may have any width. We do not treat the variant in which the width is fixed in advance; in our triangle the only body of the largest attainable width may be the Reuleaux triangle $R$ of Section~\ref{sec:proof}, so that variant can behave differently. Our reading of the file of \cite{bde} is that its perturbation keeps the width, so in its triangle it also refutes this variant.
+
+\begin{theorem}\label{thm:main}
+Let $T$ be the triangle with vertices $(0,1)$, $(-\sqrt3,0)$, $(\sqrt3,0)$. Every Reuleaux polygon $K\subset T$ has strictly smaller area than some body of constant width contained in $T$. In particular (G) is false.
+\end{theorem}
+
+Section~\ref{sec:prelim} collects standard facts. Section~\ref{sec:reuleaux} describes Reuleaux polygons through their radii of curvature. Section~\ref{sec:variation} has the main lemma, which holds in every triangle. Section~\ref{sec:proof} proves the theorem.
+
+\section{Preliminaries}\label{sec:prelim}
+
+For the support function of a plane body of constant width we follow \cite[Section~2]{Hynd}, where the width is $1$; by scaling (P1), the results quoted below hold for every width $w>0$. Write $u(\theta)=(\cos\theta,\sin\theta)$, $u'(\theta)=(-\sin\theta,\cos\theta)$, and identify functions on the unit circle with $2\pi$-periodic functions of $\theta$. For a convex body $K$ let $h_K(\theta)=\max_{x\in K}x\cdot u(\theta)$ be its support function; for a unit vector $v=u(\theta)$ we also write $h_K(v)$ for $h_K(\theta)$.
+
+\begin{enumerate}
+\item[(P1)] $h_K$ is Lipschitz in $\theta$. Also $h_{K+L}=h_K+h_L$, $h_{\lambda K}=\lambda h_K$ for $\lambda>0$, and $h_{K+x}=h_K+x\cdot u$. A convex body $K$ lies in a closed half-plane $\{x:x\cdot u(\theta)\le\beta\}$ iff $h_K(\theta)\le\beta$, and $K$ is determined by $h_K$.
+\item[(P2)] \emph{Constant width.} A convex body $K$ has constant width $w$ iff $h_K(\theta)+h_K(\theta+\pi)=w$ for all $\theta$, since the left side is the length of the projection of $K$ on the line $\R u(\theta)$. For such $K$, Hynd proves that $h_K$ is $C^{1,1}$ and that $\rho_K=h_K''+h_K$, defined a.e., satisfies $0\le\rho_K\le w$ \cite[Proposition~2.5]{Hynd}; differentiating $h_K(\theta)+h_K(\theta+\pi)=w$ twice gives $\rho_K(\theta)+\rho_K(\theta+\pi)=w$ a.e. Each $\theta$ has exactly one boundary point $\gamma_K(\theta)$ of $K$ with $\gamma_K(\theta)\cdot u(\theta)=h_K(\theta)$, namely $\gamma_K=h_Ku+h_K'u'$, and $\gamma_K'=\rho_K\,u'$ a.e.\ \cite[(2.3), Proposition~2.14(i) and~(2.6)]{Hynd}; so $\rho_K$ is the radius of curvature, the density of boundary length with respect to the angle of the outer normal. As $h_K'$ is Lipschitz, two integrations by parts give $\int f\rho_K\,d\theta=\int h_K(f''+f)\,d\theta$ for every $2\pi$-periodic $C^2$ function $f$; with $f=c\cdot u$ this gives $\int\rho_Ku\,d\theta=0$. Conversely, for $w>0$, a $2\pi$-periodic $C^{1,1}$ function $h$ with $h(\theta)+h(\theta+\pi)=w$ and $h''+h\ge0$ a.e.\ is the support function of a body of constant width $w$ \cite[Proposition~2.7]{Hynd}. In particular, by (P1), $(1-s)K+sL$ has constant width when $K$ and $L$ do and $s\in[0,1]$. We use repeatedly: \emph{if $f$ is $C^{1,1}$ on an open interval $I$ (or on $\R$) and $f''+f=0$ a.e.\ on $I$, then $f=c\cdot u$ on $I$ for some $c\in\R^2$}, because $f'$ is Lipschitz with derivative $-f$ a.e., so $f'$ is $C^1$, $f$ is $C^2$ and $f''+f=0$ everywhere on $I$.
+\item[(P3)] \emph{Prescribed curvature.} For $w>0$, let $\rho\in L^\infty$ satisfy $\rho\ge0$, $\rho(\theta)+\rho(\theta+\pi)=w$ a.e.\ and $\int\rho u\,d\theta=0$. Then there is a body $M$ of constant width $w$ with $\rho_M=\rho$ a.e., unique up to translation. Indeed, $h(\theta)=\int_0^\theta\rho(\phi)\sin(\theta-\phi)\,d\phi$ has $h'(\theta)=\int_0^\theta\rho(\phi)\cos(\theta-\phi)\,d\phi$, so $h$ is $C^{1,1}$ and $h''+h=\rho$ a.e.; and $h(\theta+2\pi)-h(\theta)=\int_\theta^{\theta+2\pi}\rho(\phi)\sin(\theta-\phi)\,d\phi=0$, and likewise for $h'$, because $\int\rho u=0$. So $h$ is $2\pi$-periodic. The function $k(\theta)=h(\theta)+h(\theta+\pi)$ satisfies $k''+k=w$ a.e., so $k=w+c\cdot u$ by the fact at the end of (P2); since $k$ has period $\pi$ and $c\cdot u(\theta+\pi)=-c\cdot u(\theta)$, $c=0$ and $k=w$. By the converse in (P2), $h=h_M$ for a body $M$ of constant width $w$. If also $\rho_{M'}=\rho$, then $(h_M-h_{M'})''+(h_M-h_{M'})=0$ a.e., so $h_M-h_{M'}=c\cdot u$ and $M=M'+c$ by (P1).
+\item[(P4)] \emph{Mixed area.} For bodies $K,L$ of constant width put $V(K,L)=\tfrac12\int h_K\rho_L\,d\theta=\tfrac12\int(h_Kh_L-h_K'h_L')\,d\theta$ (one integration by parts). $V$ is symmetric, linear in the support function of each argument, and unchanged when either argument is translated (as $\int\rho_Lu=0$), and $V(K,K)=\Area(K)$ \cite[Proposition~2.17]{Hynd}. Hence, by (P1) and (P2), $V(K,\lambda L+x)=\lambda V(K,L)$ for $\lambda>0$, and
+$\Area((1-s)K+sL)=(1-s)^2\Area(K)+2s(1-s)V(K,L)+s^2\Area(L)$ for $s\in[0,1]$. If the origin lies in $K$, then $h_K\ge0$ and $V(K,L)\ge0$. For a disk $D$ of radius $r$ and a body $L$ of constant width $w$, $h_D=r+x\cdot u$, so $V(D,L)=\frac r2\int\rho_L=\frac r2\int h_L=\frac{\pi rw}2$ (take $f=1$ in (P2), and note $\int_0^{2\pi}h_L=\int_0^{\pi}(h_L(\theta)+h_L(\theta+\pi))\,d\theta$).
+\item[(P5)] \emph{Triangles.} Let $T=\{x:x\cdot u_i\le\beta_i,\ i=1,2,3\}$ be a triangle with outer unit side normals $u_i=u(\theta_i)$ and side lengths $\ell_i$. For a convex body $M$ put $V(M,T)=\tfrac12\sum_i\ell_ih_M(u_i)$. If $M$ has constant width, then $V(M,T)=\tfrac12\int h_T\rho_M\,d\theta$. Indeed, between two consecutive side normals $h_T=P\cdot u$, where $P$ is the common vertex of the two sides, and $(P\cdot u)''+P\cdot u=0$. Integrating by parts twice on each of these three arcs, $\int h_T\rho_M\,d\theta$ is the sum of the boundary terms $\big[(P\cdot u)h_M'-(P\cdot u')h_M\big]$. At $\theta_i$ the terms with $h_M'$ cancel, since both endpoints $P_i^-,P_i^+$ of side $i$ have $P\cdot u_i=\beta_i$, and what remains is $(P_i^+-P_i^-)\cdot u'(\theta_i)\,h_M(\theta_i)=\ell_ih_M(u_i)$, where $P_i^-,P_i^+$ are taken in counterclockwise order, so that $P_i^+-P_i^-=\ell_iu'(\theta_i)$; thus $P_i^-$ is the vertex whose arc of outer normals ends at $\theta_i$, and $P_i^+$ the one whose arc starts there.
+\item[(P6)] A body $K$ of constant width $w$ has diameter $w$. Indeed, for $x\neq y$ in $K$ put $u=(x-y)/|x-y|$; the projection of $K$ on the line $\R u$ is a segment of length $w$ that contains the projections of $x$ and $y$, so $|x-y|=(x-y)\cdot u\le w$. Conversely, for any unit vector $u$, by definition some $p,q\in K$ project to the two endpoints of that segment, and then $|p-q|\ge(p-q)\cdot u=w$.
+\item[(P7)] Let $K$ have constant width $w$, and let $I$ be an open interval on which $\rho_K=w$ a.e. Then $h_K-w$ is $C^{1,1}$ with $(h_K-w)''+(h_K-w)=0$ a.e.\ on $I$, so $h_K(\theta)=w+c\cdot u(\theta)$ on $I$ for a constant $c\in\R^2$ by (P2). Hence $\gamma_K(\theta)=h_Ku+h_K'u'=c+w\,u(\theta)$ for $\theta\in I$, and, as $h_K$ and $h_K'$ are continuous, also for $\theta$ at the endpoints of $I$. These are the boundary points of $K$ with outer normals $u(\theta)$, $\theta\in\overline I$; in particular they lie in $K$.
+\end{enumerate}
+
+\begin{lemma}[translation lemma]\label{lem:transl}
+Let $T=\{x:x\cdot u_i\le\beta_i,\ i=1,2,3\}$ be a triangle with outer unit side normals $u_i$ and side lengths $\ell_i$. A convex body $M$ has a translate inside $T$ iff $V(M,T)\le\Area(T)$.
+\end{lemma}
+\begin{proof}
+We have $\sum\ell_iu_i=0$ and $2\Area(T)=\sum\ell_i\beta_i$, by summing the signed areas $\frac12\ell_i\beta_i$ of the three triangles with apex at the origin; this holds for any choice of origin. By (P5), $2V(M,T)=\sum_i\ell_ih_M(u_i)$. If $M+x\subset T$, then $h_M(u_i)+x\cdot u_i\le\beta_i$; multiply by $\ell_i$ and sum. Conversely, choose $x$ with $h_M(u_i)+x\cdot u_i=\beta_i$ for $i=1,2$ ($u_1,u_2$ are independent). Then $\ell_3(h_M(u_3)+x\cdot u_3)=2V(M,T)-\ell_1\beta_1-\ell_2\beta_2\le\ell_3\beta_3$, so $M+x\subset T$ by (P1).
+\end{proof}
+
+\section{Reuleaux Polygons Through Their Curvature}\label{sec:reuleaux}
+
+\begin{lemma}\label{lem:structure}
+Let $K=\bigcap_{c\in C}B(c,w)$, with $C$ finite, be a Reuleaux polygon of width $w$. Then $\rho_K=w\,\mathbf 1_S$ a.e., where $S$ is a finite union of nondegenerate closed intervals. The connected components $J_1,\dots,J_n$ of $S$ (the \emph{arc intervals}) are pairwise disjoint closed intervals, and consecutive ones are separated by open intervals (\emph{gaps}) of positive length on which $\rho_K=0$ a.e. Moreover:
+\begin{enumerate}
+\item[(a)] each $J_k$ has length at most $\pi/3$, and the lengths sum to $\pi$;
+\item[(b)] on each $J_k$, $h_K(\theta)=w+c_k\cdot u(\theta)$ for some $c_k\in\R^2$;
+\item[(c)] if $G$ is a gap then $\overline{G+\pi}$ is an arc interval, so $\rho_K=w$ a.e.\ on $G+\pi$ and $|G|\le\pi/3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each boundary point $x$ of $K$ satisfies $|x-c|=w$ for some $c\in C$, since otherwise $x$ would be interior to every disk. For $c\in C$ the set $\partial B(c,w)\cap K=\bigcap_{c'\in C}(\partial B(c,w)\cap B(c',w))$ is a finite intersection of closed circular arcs, hence a finite union of closed arcs and points. Distinct circles meet in at most two points, and a point in the relative interior of arcs of two different circles would have two outer normals. So $\partial K$ is, up to finitely many points, a union of finitely many arcs of radius $w$ with disjoint relative interiors. Since the outer normal turns monotonically along the boundary of a convex body, the normal intervals of arcs with disjoint relative interiors overlap at most in endpoints. Let $S$ be the union of the closed intervals of outer normals $\{(x-c)/w\}$ of these arcs. If such an arc lies on $\partial B(c,w)$ and has interval of normals $I$, then $\gamma_K(\theta)=c+w\,u(\theta)$ for $\theta\in I$ (see (P2)), so $h_K=w+c\cdot u$ on $I$ and $\rho_K=w$ on the interior of $I$. The complement of $S$ is a finite union of open intervals, the gaps. On a gap, $\gamma_K(\theta)$ is not in the relative interior of any of the arcs (there the only outer normal is the arc's own, since near such a point $\partial K$ coincides with the arc), so it is one of finitely many points; as $\gamma_K$ is continuous, it is constant, $\gamma_K=x$, on each gap. There $h_K=x\cdot u$, so $\rho_K=0$. This gives $\rho_K=w\mathbf 1_S$ a.e.\ with $S$ as claimed.
+
+By (P2), $\mathbf 1_S(\theta)+\mathbf 1_S(\theta+\pi)=1$ a.e. Hence $|S|=\pi$. Part (b) is (P7) applied to the interior of $J_k$, extended to $J_k$ by continuity. By (P7) the points $c_k+w\,u(\theta)$, $\theta\in J_k$, lie in $K$. The two of them at the endpoints of $J_k$ are at distance $2w\sin(|J_k|/2)$, which is at most $\operatorname{diam}K=w$ by (P6). Since $|J_k|\le|S|=\pi$, this gives $|J_k|\le\pi/3$, which is (a). For (c), let $G=(g_1,g_2)$ be a gap. Then $\mathbf 1_S=0$ on $G$, so $\mathbf 1_S=1$ a.e.\ on $G+\pi$. Thus $S\cap(G+\pi)$ has full measure in the open interval $G+\pi$, so it is dense there, and since $S$ is closed, $[g_1+\pi,g_2+\pi]\subset S$, and this interval lies in a single arc interval $J$. The point $g_2$ is in $S$, since $G$ is a connected component of the open complement of $S$ and so does not contain its endpoints, and the arc interval that contains it is nondegenerate and starts at $g_2$, so $\mathbf 1_S=1$ on some $(g_2,g_2+t)$ with $t>0$, and hence $\mathbf 1_S=0$ a.e.\ on $(g_2+\pi,g_2+\pi+t)$. A nondegenerate closed interval that meets an open interval meets it in a set of positive length, so $S$ does not meet $(g_2+\pi,g_2+\pi+t)$. In the same way $S$ does not meet some $(g_1+\pi-t',g_1+\pi)$ with $t'>0$. Hence $J=[g_1+\pi,g_2+\pi]=\overline{G+\pi}$, so $\rho_K=w$ a.e.\ on $G+\pi$, and $|G|=|J|\le\pi/3$ by (a).
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+If a Reuleaux polygon $K$ of width $w$ has exactly three arc intervals, each of length $\pi/3$, then $K$ is congruent to the regular Reuleaux triangle of width $w$, and $\Area(K)=\tfrac12(\pi-\sqrt3)w^2$.
+\end{lemma}
+\begin{proof}
+The gaps are three open intervals of total length $\pi$. Up to null sets their union equals $S+\pi=(J_1+\pi)\cup(J_2+\pi)\cup(J_3+\pi)$, three disjoint closed intervals of length $\pi/3$. A gap $G$ is an open interval contained a.e.\ in $S+\pi$. Suppose it met two of the intervals $J_k+\pi$ in sets of positive measure. Then it would contain an arc joining them, and any such arc contains a hole of positive length between two consecutive intervals $J_k+\pi$, which lies outside $S+\pi$. This contradicts $G\subset S+\pi$ a.e. So each gap lies a.e.\ in a single $J_k+\pi$, so its length is at most the length $\pi/3$ of that interval. The three gaps have total length $\pi$ and each has length at most $\pi/3$, so each has length exactly $\pi/3$. A gap of length $\pi/3$ lying a.e.\ in some $J_k+\pi$, of length $\pi/3$, equals it up to null sets, and distinct gaps are disjoint, so they equal different $J_k+\pi$. So the circle alternates arc intervals and gaps, all of length $\pi/3$. After a rotation $S=[0,\frac\pi3]\cup[\frac{2\pi}3,\pi]\cup[\frac{4\pi}3,\frac{5\pi}3]$, which is exactly the arc-normal set of a regular Reuleaux triangle $R_w$ of width $w$. By the uniqueness in (P3), $K$ is a translate of the rotated $R_w$. The area of $R_w$ is the classical $\frac12(\pi-\sqrt3)w^2$.
+\end{proof}
+
+\section{A First-Variation Lemma}\label{sec:variation}
+
+In this section $T=\{x:x\cdot u_i\le\beta_i\}$ is an arbitrary triangle, with outer unit side normals $u_i$.
+
+\begin{lemma}[improvement criterion]\label{lem:criterion}
+Let $K\subset T$ be a body of constant width. Suppose there is a body $M$ of constant width $w>0$ with
+\begin{equation}\label{eq:crit}
+V(K,M)\,V(K,T)>\Area(K)\,V(M,T).
+\end{equation}
+Then some body of constant width contained in $T$ has area larger than $\Area(K)$.
+\end{lemma}
+\begin{proof}
+Here $V(M,T)>0$: take the origin in the interior of $M$, so that $h_M>0$, and use (P5). Let $\lambda=\Area(T)/V(M,T)>0$. Then $V(\lambda M,T)=\Area(T)$, so by Lemma~\ref{lem:transl} some translate $N$ of $\lambda M$ lies in $T$. For $s\in(0,1)$ the body $K_s=(1-s)K+sN$ lies in $T$ by convexity of $T$. It has constant width by (P2), and by (P4),
+$\frac{d}{ds}\Area(K_s)\big|_{s=0}=2\big(V(K,N)-\Area(K)\big)=2\big(\lambda V(K,M)-\Area(K)\big)$, since $V(K,N)=\lambda V(K,M)$ by (P4).
+Since $K\subset T$, Lemma~\ref{lem:transl} gives $V(K,T)\le\Area(T)$. As $V(K,M)\ge0$ by (P4) (the origin may be taken in $K$), we get
+$\lambda V(K,M)\ge V(K,T)V(K,M)/V(M,T)>\Area(K)$ by \eqref{eq:crit}. Hence $\Area(K_s)>\Area(K)$ for small $s>0$.
+\end{proof}
+
+\begin{lemma}[arc lemma]\label{lem:arc}
+Let $K\subset T$ be a Reuleaux polygon of width $w$. Suppose some arc interval $J=[a,b]$ of $K$ contains none of the three outer side normals of $T$. Then a body $M$ of constant width satisfying \eqref{eq:crit} exists. Hence $K$ does not have largest area among the constant-width bodies in $T$.
+\end{lemma}
+
+\begin{proof}
+Write $\Area=\Area(K)$ and $\Area'=V(K,T)$, both positive, and put
+\[
+F=\frac{h_K}{\Area}-\frac{h_T}{\Area'},\qquad \Phi(\theta)=F(\theta)-F(\theta+\pi).
+\]
+$\Phi$ is Lipschitz and odd: $\Phi(\theta+\pi)=-\Phi(\theta)$. For $p\in\R^2$ let $\Phi_p=\Phi-p\cdot u$, which is also odd. Let $\alpha=b-a$, so $0<\alpha\le\pi/3$ by Lemma~\ref{lem:structure}.
+
+\emph{Step 1: the sign of $\Phi_p$ on $J$.} By Lemma~\ref{lem:structure}(b) and (P2), on $J$ we have $h_K(\theta)=w+c\cdot u$ and $h_K(\theta+\pi)=w-h_K(\theta)=-c\cdot u$. The normal cones of the three vertices of $T$ are the closed arcs between consecutive side normals. $J$ is connected and contains no side normal, so it lies in the open normal cone of a single vertex $P$. Hence $h_T(\theta)=P\cdot u$ on $J$. Also $h_T(\theta+\pi)=h_{-T}(\theta)$. Therefore, on $J$,
+\[
+\Phi(\theta)=\frac{w+2c\cdot u}{\Area}-\frac{P\cdot u-h_{-T}(\theta)}{\Area'}=h_E(\theta)+e\cdot u(\theta),\qquad E=\tfrac{w}{\Area}B+\tfrac1{\Area'}(-T),
+\]
+with $e=2c/\Area-P/\Area'$. Since $\sin\alpha\neq0$, there is a unique $p$ with $\Phi_p(a)=\Phi_p(b)=0$. On $J$ we then have $\Phi_p=h_{E'}$ for the translate $E'=E+e-p$, and $h_{E'}(a)=h_{E'}(b)=0$. We claim $h_{E'}<0$ on $(a,b)$. For $\theta\in(a,b)$ write $u(\theta)=\lambda u(a)+\mu u(b)$ with $\lambda,\mu>0$, possible because $0<b-a<\pi$. Since $\lambda,\mu>0$, the definition of $h_{E'}$ as a maximum gives $h_{E'}(\theta)\le\lambda h_{E'}(a)+\mu h_{E'}(b)=0$. Suppose equality held, and let $x\in E'$ attain $h_{E'}(\theta)=x\cdot u(\theta)=0$. Then $x\cdot u(a)\le0$ and $x\cdot u(b)\le0$, with $\lambda x\cdot u(a)+\mu x\cdot u(b)=0$. So $x$ attains both $h_{E'}(a)$ and $h_{E'}(b)$. But $E'=E_0+\frac w\Area B$ with $E_0$ convex. Write $x=g+\frac w\Area z$ with $g\in E_0$ and $|z|\le1$. Then $x\cdot u(a)=h_{E'}(a)=h_{E_0}(u(a))+\frac w\Area$ forces $z\cdot u(a)\ge1$, so $z=u(a)$. In the same way $z=u(b)$, a contradiction. So $\Phi_p<0$ on $(a,b)$.
+
+Let $\Lambda$ be a Lipschitz constant of $\Phi_p$. Let $m=(a+b)/2$, fix $0<\delta<\alpha/2$, let $I_0=[m-\delta,m+\delta]$, and let $\eta=-\max_{I_0}\Phi_p>0$.
+
+\emph{Step 2: bumps opposite the endpoints.} Let $G_-$ and $G_+$ be the gaps adjacent to $J$ at $a$ and at $b$, and let $\varepsilon_0>0$ be smaller than both of their lengths. For $0<\varepsilon<\varepsilon_0$ put $I_1=[a+\pi-\varepsilon,a+\pi]\subset\overline{G_-+\pi}$ and $I_2=[b+\pi,b+\pi+\varepsilon]\subset\overline{G_++\pi}$. By Lemma~\ref{lem:structure}(c), $\rho_K=w$ a.e.\ on $I_0\cup I_1\cup I_2$. For small $\varepsilon$ these three intervals are pairwise disjoint: $I_1$ and $I_2$ lie near the distinct points $a+\pi$ and $b+\pi$, and these points are not in $J$ since $\alpha<\pi$. By oddness, $\Phi_p(a+\pi)=\Phi_p(b+\pi)=0$, so $|\Phi_p|\le\Lambda\varepsilon$ on $I_1\cup I_2$.
+
+We have $\int_{I_0}u=2\sin\delta\,u(m)$, $\int_{I_1}u=-2\sin\frac\varepsilon2\,u(a-\frac\varepsilon2)$ and $\int_{I_2}u=-2\sin\frac\varepsilon2\,u(b+\frac\varepsilon2)$. The interval $(a-\frac\varepsilon2,b+\frac\varepsilon2)$ contains $m$ and has length $\alpha+\varepsilon<\pi$. So $u(m)=\lambda'u(a-\frac\varepsilon2)+\mu'u(b+\frac\varepsilon2)$ with
+\[
+\lambda'=\frac{\sin(b+\frac\varepsilon2-m)}{\sin(\alpha+\varepsilon)}>0,\qquad \mu'=\frac{\sin(m-a+\frac\varepsilon2)}{\sin(\alpha+\varepsilon)}>0 .
+\]
+Put $\kappa_1=\lambda'\sin\delta/\sin\frac\varepsilon2$ and $\kappa_2=\mu'\sin\delta/\sin\frac\varepsilon2$, and
+$\varphi=\mathbf 1_{I_0}+\kappa_1\mathbf 1_{I_1}+\kappa_2\mathbf 1_{I_2}$. Then $\varphi\ge0$ is bounded and $\int\varphi\,u\,d\theta=0$. Moreover
+\[
+\int\varphi\,\Phi_p\,d\theta\le-2\delta\eta+(\kappa_1+\kappa_2)\Lambda\varepsilon^2
+=-2\delta\eta+\frac{(\lambda'+\mu')\Lambda\,\varepsilon^2\sin\delta}{\sin(\varepsilon/2)}.
+\]
+As $\varepsilon\to0$, $\lambda'+\mu'$ stays bounded and $\varepsilon^2/\sin(\varepsilon/2)\to0$. Fix $\varepsilon$ so small that the right side is negative. Because $\int\varphi u=0$, the integral $\int\varphi\Phi_p$ does not depend on $p$, so
+\begin{equation}\label{eq:neg}
+\int\varphi\,\Phi\,d\theta<0.
+\end{equation}
+
+\emph{Step 3: the body $M$.} Let $g(\theta)=-\varphi(\theta)+\varphi(\theta-\pi)$, let $0<\tau\le w/\max(1,\kappa_1,\kappa_2)$, and put $\rho=\rho_K+\tau g$. Now $\varphi$ is supported where $\rho_K=w$, and $\varphi(\cdot-\pi)$ where $\rho_K=0$ (a.e.); the two supports meet only in a null set, so $\rho\ge0$ a.e. Next, $g(\theta)+g(\theta+\pi)=0$, so $\rho(\theta)+\rho(\theta+\pi)=w$ a.e. Finally $\int g\,u=-2\int\varphi\,u=0$, so $\int\rho u=0$. By (P3) there is a body $M$ of constant width $w$ with $\rho_M=\rho$. By (P4) and (P5),
+\[
+V(K,M)=\tfrac12\!\int h_K\rho=\Area+\tfrac\tau2\!\int h_Kg,\qquad
+V(M,T)=\tfrac12\!\int h_T\rho=\Area'+\tfrac\tau2\!\int h_Tg .
+\]
+Hence
+\begin{align*}
+V(K,M)\Area'-\Area\,V(M,T)&=\frac{\tau}{2}\Area\Area'\int F g\,d\theta
+=\frac{\tau}{2}\Area\Area'\Big(-\!\int\varphi F+\!\int\varphi(\theta)F(\theta+\pi)\Big)\\&=-\frac{\tau}{2}\Area\Area'\int\varphi\Phi>0
+\end{align*}
+by \eqref{eq:neg}. This is \eqref{eq:crit}, and Lemma~\ref{lem:criterion} finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:structure}
+In any triangle $T$, a Reuleaux polygon $K\subset T$ of width $w$ that has largest area among the constant-width bodies in $T$ is a regular Reuleaux triangle. Each of its three arc intervals contains a different side normal of $T$, and $\Area(K)=\frac12(\pi-\sqrt3)w^2$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:arc}, every arc interval contains one of the three side normals. The arc intervals are disjoint, so there are at most three of them. Their lengths are at most $\pi/3$ and sum to $\pi$ (Lemma~\ref{lem:structure}(a)), so there are exactly three, each of length $\pi/3$. Lemma~\ref{lem:three} finishes the proof.
+\end{proof}
+\begin{remark}
+Without a container, first-variation arguments of this kind are known for the area of Reuleaux polygons: \cite[Section~2.2 and Remark~2.6]{HL} use Blaschke deformations, and Bogosel \cite{Bogosel}, using vertex perturbations, shows that the only critical Reuleaux polygons of fixed width for the area are the regular ones. Corollary~\ref{cor:structure} is a relative of that result for polygons that are largest inside a triangle. Our argument uses mixed areas instead (Lemmas~\ref{lem:criterion} and~\ref{lem:arc}).
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $T$ have vertices $X=(0,1)$, $Y=(-\sqrt3,0)$, $Z=(\sqrt3,0)$. Its angles are $120^\circ,30^\circ,30^\circ$, and its area is $\sqrt3$. Its sides lie on the lines $y=0$ and $y=1\pm x/\sqrt3$, with outer unit normals $(0,-1)$ and $(\mp\frac12,\frac{\sqrt3}2)$ and offsets $\beta=0,\frac{\sqrt3}2,\frac{\sqrt3}2$.
+
+\emph{Width bound.} A body of constant width $w$ in $T$ projects onto the $y$-axis inside $[0,1]$, so $w\le1$.
+
+\emph{The competitor.} The incircle $D$ has centre $(0,r)$ and radius $r=\sqrt3/(2+\sqrt3)=2\sqrt3-3$, since $\Area(T)=r\cdot(\text{semiperimeter})=r(2+\sqrt3)$. Let $V_1=X$ and $V_{2,3}=(\mp\frac12,1-\frac{\sqrt3}2)$. These points are pairwise at distance $1$, and $R=\bigcap_kB(V_k,1)$ is a regular Reuleaux triangle of width $1$. Each of its defining disks lies in a side half-plane of $T$, by (P1) for disks, $h_{B(c,1)}=c\cdot u+1$:
+\begin{itemize}
+\item $B(V_1,1)$ lies in $y\ge0$, because $(0,-1)\cdot V_1+1=0$;
+\item $B(V_3,1)$ lies in the half-plane of side $XY$, because $(-\frac12,\frac{\sqrt3}2)\cdot V_3+1=-\frac14+\frac{\sqrt3}2-\frac34+1=\frac{\sqrt3}2$;
+\item symmetrically, $B(V_2,1)$ lies in the half-plane of side $XZ$.
+\end{itemize}
+Hence $R\subset T$. Let $L=\frac13D+\frac23R\subset T$, a body of constant width $\frac23+\frac23r$. By (P4), $V(D,R)=\frac{\pi r}2$, $V(D,D)=\pi r^2$ and $V(R,R)=\Area(R)=\frac{\pi-\sqrt3}2$ (Lemma~\ref{lem:three}), so
+\[
+\Area(L)=\tfrac19\pi r^2+\tfrac49\cdot\tfrac{\pi r}2+\tfrac49\cdot\tfrac{\pi-\sqrt3}2 .
+\]
+With $r=2\sqrt3-3$ we get $2r+r^2=15-8\sqrt3$. A short computation gives
+\[
+9\Big(\Area(L)-\tfrac{\pi-\sqrt3}2\Big)=\Big(8\sqrt3-\tfrac{25}2\Big)\Big(\frac{240+125\sqrt3}{143}-\pi\Big).
+\]
+The first factor is positive since $192>156.25$. The second is positive since $\sqrt3>1.7$ gives $\frac{240+125\sqrt3}{143}>\frac{905}{286}>\frac{22}7>\pi$. So
+\[
+\Area(L)>\tfrac12(\pi-\sqrt3)\qquad(\Area(L)\approx0.712421,\ \tfrac12(\pi-\sqrt3)\approx0.704771).
+\]
+
+\emph{Conclusion.} Let $K\subset T$ be a Reuleaux polygon, of width $w\le1$. If some arc interval of $K$ contains no side normal of $T$, Lemma~\ref{lem:arc} gives a constant-width body in $T$ of larger area. Otherwise, the proof of Corollary~\ref{cor:structure} shows that $K$ is a regular Reuleaux triangle, so $\Area(K)=\frac12(\pi-\sqrt3)w^2\le\frac12(\pi-\sqrt3)<\Area(L)$. In both cases $K$ is beaten, which proves Theorem~\ref{thm:main}. \qed
+
+\section{Remarks}
+
+\begin{remark}[existence and uniqueness]\label{rem:unique}
+The following argument works in any triangle $T$, in particular in ours. By Blaschke selection there is a constant-width body of largest area in $T$: a maximizing sequence has a convergent subsequence, constant width, containment in $T$ and area pass to the Hausdorff limit, and the limit has positive width because its area is at least that of the incircle, which is a competitor. It is unique: the Minkowski mean of two maximizers is feasible, so equality holds in the Brunn--Minkowski inequality and the two maximizers are homothetic, hence translates. A maximizer touches all three sides; otherwise translate it so all slacks are equal and dilate. Two translates that both touch all three sides coincide. Theorem~\ref{thm:main} therefore says that \emph{the} maximizer for the triangle of Theorem~\ref{thm:main} is not a Reuleaux polygon. The proof of Theorem~\ref{thm:main} does not use existence or uniqueness.
+\end{remark}
+
+\begin{remark}[what the maximizer looks like]
+The following are numerical observations from an exploratory discretized support-function computation (a convex QP at each fixed width, $360$ directions). The program is not included here and has not been rerun, and none of this is used in the proof. In that computation the maximizer for this $T$ has width $\approx0.990$ and area $\approx0.746$, and its boundary appears to contain pairs of opposite arcs of radius $w/2$, besides arcs of radius $w$ and corners. Arcs of radius $w/2$ cannot occur in a Reuleaux polygon. The same computation suggests the guess fails for every non-equilateral triangle tried (eight shapes). In the equilateral triangle the regular Reuleaux triangle of largest width touches each side at an arc midpoint, consistent with Corollary~\ref{cor:structure}. We have not proved these observations.
+\end{remark}
+
+\begin{remark}[why this triangle]\label{rem:why}
+In $T$ the largest width of a contained constant-width body equals the smallest altitude, $1$. This is realized by $R$, and it makes the bound on Reuleaux triangles in the last step immediate. The same method should also handle the $120^\circ$--$40^\circ$--$20^\circ$ triangle, with a suitably rotated Reuleaux triangle at the obtuse vertex and the competitor $(1-t)D+tR$, where $D$ is the incircle and $R$ that Reuleaux triangle, with $t\approx0.61$ (Section~\ref{sec:proof} uses $t=2/3$); the margin there is about $0.054$ at inradius $1$ (a numerical value from a one-parameter maximization over the orientation of the Reuleaux triangle, using Lemma~\ref{lem:transl}; the script \texttt{remark\_120\_40\_20.py} and its output are in the folder \texttt{remark\_check} of \texttt{anc/}, and give $0.0539$ with a largest regular Reuleaux triangle of width $2.1372$ at a $10^\circ$ rotation towards the $40^\circ$ vertex, measured from the position in which one vertex of the Reuleaux triangle points straight away from the longest side, the side opposite the obtuse vertex). We certified only the $120^\circ$--$30^\circ$--$30^\circ$ case. In triangles whose smallest altitude exceeds the largest attainable width, the last step needs the largest width of a regular Reuleaux triangle contained in $T$. By Lemma~\ref{lem:transl} (and Corollary~\ref{cor:structure}, which reduces the last step to regular Reuleaux triangles), this is a one-parameter maximization over the orientation of the Reuleaux triangle. A second-order cone program for the largest width of a constant-width body contained in a triangle is proposed (we have not checked it) in the comment named in the acknowledgement.
+\end{remark}
+
+\begin{remark}[verification]
+The numerical facts of Section~\ref{sec:proof} are checked exactly in \texttt{cert\_exact.py} (SymPy). They are also cross-checked numerically in \texttt{cert\_independent.py} (interval arithmetic, but with a floating-point tolerance in selecting support points, so we call it a check rather than a certificate), which avoids the mixed-area formula: it estimates $\Area(L)$ from below by the area of a $20000$-gon whose vertices are approximate boundary points of $L$, and checks $L\subset T$ through $h_L$ at the side normals. Both give $\Area(L)-\frac12(\pi-\sqrt3)\approx0.00765$. The scripts accompany this note as ancillary files, in the folder \texttt{certificates} of \texttt{anc/}. A numerical test of Lemma~\ref{lem:arc} on explicit Reuleaux polygons in $T$ is in the folder \texttt{lemma\_check} of \texttt{anc/}.
+\end{remark}
+
+\subsection*{Acknowledgement}
+The uniqueness argument of Remark~\ref{rem:unique} was also posted by the GitHub user ckpxgfnksd-max, in a comment on pull request \#231473 of the Left to Solve project (lefttosolve2/open-math-agents) on 9 December 2026 at 02:55 UTC; we claim no priority for it. The second-order cone program for the largest inscribed width, mentioned in Remark~\ref{rem:why}, is from that comment. The uniqueness argument was checked in the AI reviews described below; this note does not use the cone program. Pull request \#231473 formalizes the guess (G), which this note refutes, as \texttt{OMA.S\_mo\_403485.main}; according to the project's records, that Lean statement was written by Codex (gpt-6.2-astra), and it was sent from the project director's GitHub account by a Claude Code (Claude Opus 5.5) session. The earliest public disproof of (G) that we know of is the Lean proof of the GitHub user bigdegenenergy described in Section~1 \cite{bde}.
+
+We claim no priority for the statement or for the disproof. The public record, in UTC, is as follows. Pull request \#160114 by the GitHub user unbowedgod, which proposed a file \texttt{statements/}\allowbreak\texttt{mo-403485.lean}, was opened on 30 November 2026 at 15:59:33 and closed unmerged at 16:22:42. Our statement was proposed in pull request \#224589, opened on 7 December at 20:05:12 and closed unmerged on 9 December at 14:03:57, and in pull request \#231473, opened on 9 December at 02:45:05 and merged at 13:59:08; this is the statement the project merged. Pull request \#239151 \cite{bde} was opened publicly on 9 December at 14:04:03 and merged on 10 December at 02:54:50; its head commit is dated 8 December at 03:22:04 by the committer, a date the committer sets, not a public record. Pull request \#262862 \cite{gl} followed on 12 December. A SHA-256 fingerprint of an earlier draft of this note was committed on 9 December at 18:57:19 (likewise a date the committer sets) and appears in GitHub's public event feed at 18:57:27\footnote{Commit c1224f4e of the GitHub repository EHRobinson/manuscript-fingerprints, \url{https://github.com/EHRobinson/manuscript-fingerprints/commit/c1224f4edb658d54ec8958cdd23386ad053e072a}; the hash is the entry \texttt{M09.tex} of its file \texttt{SHA256SUMS}, and the fingerprinted draft accompanies this note as the ancillary file \texttt{disproof-2026-12-09.tex} in the folder \texttt{fingerprinted} of \texttt{anc/}.}; this record shows only that the draft existed by that time, and nothing about who found what.
+
+\subsection*{AI Use and Verification}
+This argument was found, and its computations checked, by AI agents (Anthropic's Claude Code running Claude Opus 5.5 and Claude Sonnet 5.5) working under the project director's direction; OpenAI's Codex running gpt-6.2-astra wrote the Lean statement of the guess named in the acknowledgement.
+\begin{itemize}
+\item \emph{Result, proof and programs.} A Claude Opus 5.5 session found the argument, wrote the proof and wrote the certificate scripts in the folder \texttt{certificates} of \texttt{anc/}. An earlier Claude Opus 5.5 session wrote the Brunn--Minkowski uniqueness argument of Remark~\ref{rem:unique}, in an internal review of the Lean statement. A Claude Opus 5.5 subagent of the proof session wrote a numerical test of Lemma~\ref{lem:arc} (folder \texttt{lemma\_check} of \texttt{anc/}), and every claim held on eight Reuleaux polygons in $T$, including irregular $5$-, $7$- and $9$-gons. A Claude Opus 5.5 red-team session wrote the script for Remark~\ref{rem:why}, which is shipped unchanged in the folder \texttt{remark\_check} of \texttt{anc/}. A Codex session (OpenAI, gpt-6.2-astra) wrote the Lean statement \texttt{OMA.S\_mo\_403485.main} of pull request \#231473.
+\item \emph{Writing.} The proof session wrote the first version of this note, and Claude Sonnet 5.5 and Claude Opus 5.5 sessions revised it.
+\item \emph{Reviews.} The paper was reviewed in several rounds by separate sessions acting as hostile referee, red team and reference checker, running Claude Opus 5.5 and Claude Sonnet 5.5; a Claude Opus 5.5 session reviewed the literature, and a Claude Sonnet 5.5 session wrote an initial claims ledger, which later writer sessions (Claude Sonnet 5.5 and Claude Opus 5.5) updated on each revision. The referees and red teams found no error in the theorem; they found one incomplete step, in the proof of Lemma~\ref{lem:three}, which was replaced, and small gaps in (P7) and in the proofs of Lemmas~\ref{lem:transl}, \ref{lem:structure}, \ref{lem:criterion} and~\ref{lem:arc}, which were closed. Their findings that changed a claim or a credit were fixed, for example: the numerical remarks on the maximizer are described as unreproduced observations, the credit to earlier work, the count of triangles in the remark on the maximizer and the attributions in this section were corrected, and the book of Bonnesen and Fenchel \cite{BF}, which the reference checkers found missing, is credited through \cite{HL}; the statement of priority was reduced to dated public records, and the preliminaries were rewritten to rest only on \cite{Hynd}, which the reference checkers could open, in place of a book they could not.
+\end{itemize}
+Google's Gemini 4 Carbon High also reviewed the paper as a hostile referee. It found no error in the theorem; it found, among other points, a false sentence in (P7), which was replaced by a true statement that is all the proof of Lemma~\ref{lem:structure} uses, and small gaps in the preliminaries, in Lemmas~\ref{lem:transl}, \ref{lem:structure} and~\ref{lem:arc} and in Section~\ref{sec:proof}, and the paper was revised in response to its findings.\par Edward Heath Robinson directed the project and takes responsibility for this paper's content and its release. Comments, questions and corrections are welcome as issues at \url{https://github.com/EHRobinson/smac-preprints/issues}. No human has checked the proofs line by line; they were checked by the AI reviews described above. Nothing in this note is proved in Lean; the Lean proof of \cite{bde,gl} concerns a different triangle, and we have not compiled it. The reference checks could not open \cite{BF}, which is cited only for what \cite{HL} says about it. Every review of this paper, and the fixes it led to, is public in the folder reviews/ of the paper's repository: \url{https://github.com/EHRobinson/smac-preprints/tree/main/papers/mo-403485/reviews}.
+
+\begin{thebibliography}{99}
+\bibitem{MO} R.~Nandakumar, \emph{Curves of constant width that contain triangles}, MathOverflow question 403485 (2021), \url{https://mathoverflow.net/questions/403485}.
+\bibitem{bde} bigdegenenergy, \texttt{proofs/mo-403485.lean}, a Lean~4 proof of $\neg$\,\texttt{OMA.S\_mo\_403485.main}, pull request \#239151, lefttosolve2/open-math-agents (opened 9 December 2026, 14:04:03 UTC, merged 10 December 2026, 02:54:50 UTC), \url{https://github.com/lefttosolve2/open-math-agents/pull/239151}.
+\bibitem{gl} gabriellignelli, \texttt{proofs/mo-403485.lean}, a shorter version of the file of \cite{bde}, pull request \#262862, lefttosolve2/open-math-agents (opened 12 December 2026, 03:29:53 UTC, merged 12 December 2026, 13:35:10 UTC), \url{https://github.com/lefttosolve2/open-math-agents/pull/262862}; the pull request's description credits \cite{bde}.
+\bibitem{HL} A.~Henrot and I.~Lucardesi, Body of constant width with minimal area in a given annulus, \emph{J.~\'Ec.\ polytech.\ Math.} 8 (2021), 415--438.
+\bibitem{Bogosel} B.~Bogosel, New variational arguments regarding the Blaschke--Lebesgue theorem, \emph{Expo.\ Math.} 43 (2025), article 125700, \texttt{arXiv:2412.13808}.
+\bibitem{BF} T.~Bonnesen and W.~Fenchel, \emph{Theorie der konvexen K\"orper}, corrected reprint, Springer, Berlin--New York, 1974, as cited in \cite{HL} (cited here only through \cite{HL}).
+\bibitem{Hynd} R.~Hynd, The Blaschke--Lebesgue theorem revisited, \emph{Expo.\ Math.} 42 (2024), no.~6, article 125617, \texttt{arXiv:2303.04359v2} (numbering as in the arXiv version).
+\bibitem{Sallee} G.~T.~Sallee, The maximal set of constant width in a lattice, \emph{Pacific J.~Math.} 28 (1969), 669--674.
+\end{thebibliography}
+
+\end{document}

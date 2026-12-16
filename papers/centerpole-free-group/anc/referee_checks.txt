@@ -1,0 +1,10 @@
+Noncommuting ordered pairs u,v, lengths <= 2: 208
+Abstract nonempty reduced W, length <= 5: 484
+Cases: 100672; h=1: 14144; h!=1: 86528
+Nontrivial squares among h=iota(W)W: 0
+Normalization identities checked: 4913
+Cyclic sign-colouring bounds checked for centres -4,...,4.
+Exponent warning: r=abAB, r^2=abABabAB in H'=F(a,b)'.
+Zero edge-chain: {1: 0, 2: 0}; unoriented edge uses: {1: 4, 2: 4}.
+Exponent d=2, but -chi(rose)=1 and elevation degree e=1.
+This refutes d<=1 for arbitrary powers, not the root-closure lemma.

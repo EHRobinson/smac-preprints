@@ -1,0 +1,2 @@
+# python3 -I gen_chainA.py  (run 2026-12-15T19:18Z, Python 3.11.2 numpy 2.4.3 scipy 1.17.1; writes MO122801/ChainAData.lean)
+pairs 378 adj 28

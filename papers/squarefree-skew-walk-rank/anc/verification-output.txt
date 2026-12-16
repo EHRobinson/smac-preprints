@@ -1,0 +1,12 @@
+Seed: 260903428. Exact arithmetic; no network.
+Smith criterion and independent mod-4 elimination: {'smith_primitive_equivalences': 1224, 'mod4_elimination_vs_smith': 612}
+Binary moment/rank lemmas: all 1099 labelled simple graphs of orders 1..5.
+Cyclic isotropy lemma: 6169 qualifying vector-orbits (including zero).
+First deficient exact example:
+ S = [[0, -1, -1], [1, 0, -1], [1, 1, 0]]
+ det(W) = 8 ; Smith factors = [1, 2, 4] ; rank2 = 1
+ primitive u mod 4 = [3, 0, 1] ; W^T u = [4, -4, -8]
+Exhaustive oriented graphs, orders 1..4: {'smith_primitive_equivalences': 1224, 'mod4_elimination_vs_smith': 612, 'exhaustive_oriented_total': 760, 'exhaustive_oriented_nonsingular': 453, 'minor_gcd_definition': 453, 'dual_cyclic_basis': 453, 'kernel_cyclic_when_no4': 297, 'deficient_nonsingular_with_witness': 54}
+Exact oriented and integer-skew checks: {'smith_primitive_equivalences': 1224, 'mod4_elimination_vs_smith': 612, 'exhaustive_oriented_total': 760, 'exhaustive_oriented_nonsingular': 453, 'minor_gcd_definition': 478, 'dual_cyclic_basis': 773, 'kernel_cyclic_when_no4': 370, 'deficient_nonsingular_with_witness': 174, 'random_oriented_total': 280, 'random_oriented_nonsingular': 246, 'random_integer_skew_total': 80, 'random_integer_skew_nonsingular': 74}
+Additional mod-4 checks: 90 random orientations, orders 16,32,64,128; 32 rank-deficient. No nonsingularity claim for this batch.
+ALL CHECKS PASSED. These finite checks are not a substitute for the proof.

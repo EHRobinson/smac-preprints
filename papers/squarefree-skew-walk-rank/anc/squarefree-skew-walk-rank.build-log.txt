@@ -1,0 +1,11 @@
+# 2026-12-09T05:18:44Z: lake env lean squarefree-skew-walk-rank.lean (sha256 7d5f45baf19ade6514fbfb45b8db4e97b1486eab4eda1e9b38d8b7c4d04877dc); the file ends with #print axioms
+# project: a local checkout of formal-conjectures, toolchain leanprover/lean4:v4.33.1, Mathlib v4.33.1
+[local path removed]/squarefree-skew-walk-rank.lean:347:16: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OMA.S_squarefree_skew_walk_rank.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+# exit code 0

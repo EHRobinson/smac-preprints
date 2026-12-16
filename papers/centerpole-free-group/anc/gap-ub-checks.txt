@@ -1,0 +1,14 @@
+PASS: four macro identities on all 1457 words of length <= 6
+PASS: centre counts 17 and 13; both source passages in 11656 cases
+PASS: reduced-length formula for -12 <= i <= 12 and 0 <= j <= 12
+BFS ('', 'a', 'b', 'ab'): 9-cycle; 190 vertices discovered
+  vertices: ['abAB', 'baBA', 'babA', 'aBAB', 'abab', '1', 'bb', 'BB', 'abba', 'abAB']
+  centres:  ['1', 'b', '1', 'a', 'ab', 'b', '1', 'a', 'ab']
+BFS ('', 'a', 'b', 'bA'): 9-cycle; 206 vertices discovered
+BFS ('', 'a', 'b', 'aB'): 9-cycle; 195 vertices discovered
+BFS ('', 'a', 'b', 'aa'): no odd cycle detected; 8095 vertices discovered
+PASS n=10: walk=201 edges; lengths=40..80; extracted simple odd cycle=165 edges; disjoint from earlier walks
+PASS n=30: walk=601 edges; lengths=120..240; extracted simple odd cycle=485 edges; disjoint from earlier walks
+PASS n=90: walk=1801 edges; lengths=360..720; extracted simple odd cycle=1445 edges; disjoint from earlier walks
+PASS n=270: walk=5401 edges; lengths=1080..2160; extracted simple odd cycle=4325 edges; disjoint from earlier walks
+All finite checks passed. The infinite family is proved in Section 3 of the note centerpole-free-group.tex.

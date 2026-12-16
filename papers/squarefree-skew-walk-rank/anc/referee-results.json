@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "counts": {
+    "binary_graphs": 1099,
+    "isotropic_hypothesis_cases": 6169,
+    "binary_start_vectors": 33866,
+    "deep_nonsingular": 817,
+    "deep_no_four": 366,
+    "orientations_total": 59809,
+    "orientations_nonsingular": 44853,
+    "deep_deficient": 264,
+    "orientations_deficient": 18774,
+    "primitive_equivalence_cases": 108,
+    "general_smith_image_cases": 38,
+    "random_exact_inputs": 400,
+    "large_modular_inputs": 800,
+    "large_certified_nonsingular": 788,
+    "large_deficient": 405
+  },
+  "examples": {
+    "exhaustive_deficient": {
+      "S": [
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "rank2": 1,
+      "det": 8
+    },
+    "deficient_exact": {
+      "S": [
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "rank2": 1,
+      "smith": [
+        1,
+        2,
+        4
+      ],
+      "det": 8
+    }
+  },
+  "elapsed_seconds": 36.36
+}

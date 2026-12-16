@@ -1,0 +1,3 @@
+# python3 -I gen_sep.py  (run 2026-12-15 about 19:20Z, Python 3.11.2 numpy 2.4.3 scipy 1.17.1; writes MO122801/SepData.lean)
+certs 821 bad [] min LP margin 0.13020105439127067
+min z_A -4.049332598493018 max z_B 3.079553648497624

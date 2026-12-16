@@ -1,0 +1,82 @@
+Binary exhaustive: {'binary_graphs': 1099, 'isotropic_hypothesis_cases': 6169, 'binary_start_vectors': 33866}
+Orientations n = 1 {'total': 1, 'nonsingular': 1}
+Orientations n = 2 {'total': 3, 'nonsingular': 2}
+Orientations n = 3 {'total': 27, 'nonsingular': 18, 'deficient': 6}
+Orientations n = 4 {'total': 729, 'nonsingular': 432, 'deficient': 48}
+Orientations n = 5 {'total': 59049, 'nonsingular': 44400, 'deficient': 18720}
+Primitive and general Smith checks complete
+Random exact family complete: oriented
+Random exact family complete: integral
+Random exact family complete: parity_sparse
+Random exact family complete: even
+Large modular checks complete
+{
+  "status": "PASS",
+  "counts": {
+    "binary_graphs": 1099,
+    "isotropic_hypothesis_cases": 6169,
+    "binary_start_vectors": 33866,
+    "deep_nonsingular": 817,
+    "deep_no_four": 366,
+    "orientations_total": 59809,
+    "orientations_nonsingular": 44853,
+    "deep_deficient": 264,
+    "orientations_deficient": 18774,
+    "primitive_equivalence_cases": 108,
+    "general_smith_image_cases": 38,
+    "random_exact_inputs": 400,
+    "large_modular_inputs": 800,
+    "large_certified_nonsingular": 788,
+    "large_deficient": 405
+  },
+  "examples": {
+    "exhaustive_deficient": {
+      "S": [
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "rank2": 1,
+      "det": 8
+    },
+    "deficient_exact": {
+      "S": [
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "rank2": 1,
+      "smith": [
+        1,
+        2,
+        4
+      ],
+      "det": 8
+    }
+  },
+  "elapsed_seconds": 37.31
+}

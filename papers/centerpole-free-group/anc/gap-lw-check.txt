@@ -1,0 +1,13 @@
+seed=20261208; exponents=1..6; standard-library Stallings folding
+candidate_exponent_pairs=216360
+constructed_commutators_with_proper_ambient_root=0
+distinct_x_with_nontrivial_hypothesis=5899
+hypothesis_holds=46356
+nontrivial_constructed_commutators=5831
+nontrivial_hypothesis_holds=35628
+powers_entering_H_from_outside=418
+rank_two_subgroup_samples=300
+rejected_rank_below_two=2
+samples_with_basepoint_valence_one=175
+support_and_total_degree_checks=5938
+counterexamples=0; all assertions passed

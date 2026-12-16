@@ -1,0 +1,34 @@
+input sha256 aa629c45ee5ab7ba73002fd1020a331a302411c92b96f387ca1cc22d2b293eaa
+validation: flow, closure and brute force agree on 80 random nonsingular 0/1 matrices, 65 of them reducible
+== control [F J; O Fbar], Fano plane  v = 14
+det N = 768  nonsingular: True
+N N^T = 2 I + a a^T with a > 0: True; a^2 multiset [(2, 7), (8, 7)]
+N^T N = 2 I + b b^T with b > 0: True; b^2 multiset [(1, 7), (9, 7)]
+sigma1^2 = 2  sigma0^2 = 72
+incidence graph connected: True  edges: 98
+repeated points: False  repeated blocks: False
+replications (row sums): [(4, 7), (10, 7)]  distinct: 2
+block sizes (column sums): [(3, 7), (11, 7)]  distinct: 2
+replication multiset == block-size multiset (necessary for normal): False
+a^2 multiset == b^2 multiset (necessary for normal): False
+normal: False
+at most two replications and two block sizes (necessary for reducible, vDS Prop. 7): True
+closure test: smallest closed block set 7 / 14  smallest closed point set 7 / 14  reducible: True
+flow test: reducing pair on blocks (0, 7)  on points (7, 0)  reducible: True
+brute force: reducing block set 127
+== witness46.txt  v = 46
+det N = 59086254131016673972860  nonsingular: True
+N N^T = 9 I + a a^T with a > 0: True; a^2 multiset [(1, 1), (4, 35), (25, 10)]
+N^T N = 9 I + b b^T with b > 0: True; b^2 multiset [(4, 10), (9, 35), (36, 1)]
+sigma1^2 = 9  sigma0^2 = 400
+(N^T a)_j^2 == sigma0^2 b_j^2 for all j: True
+incidence graph connected: True  edges: 805
+repeated points: False  repeated blocks: False
+replications (row sums): [(10, 1), (13, 35), (34, 10)]  distinct: 3
+block sizes (column sums): [(13, 10), (18, 35), (45, 1)]  distinct: 3
+replication multiset == block-size multiset (necessary for normal): False
+a^2 multiset == b^2 multiset (necessary for normal): False
+normal: False
+at most two replications and two block sizes (necessary for reducible, vDS Prop. 7): False
+closure test: smallest closed block set 46 / 46  smallest closed point set 46 / 46  reducible: False
+flow test: reducing pair on blocks None  on points None  reducible: False

@@ -1,0 +1,95 @@
+cff-version: 1.2.0
+message: "Each article in this repository has its own Zenodo DOI. Please cite the article you use (see references)."
+title: "SMAC Preprints"
+authors:
+  - family-names: Robinson
+    given-names: Edward Heath
+    orcid: "https://orcid.org/0009-0006-3189-837X"
+repository-code: "https://github.com/EHRobinson/smac-preprints"
+references:
+  - type: article
+    title: "A square-free last invariant factor forces maximal binary rank of the skew-walk matrix"
+    authors:
+      - family-names: Robinson
+        given-names: Edward Heath
+        orcid: "https://orcid.org/0009-0006-3189-837X"
+    collection-title: "SMAC Preprints"
+    number: "2026-01"
+    publisher:
+      name: Zenodo
+    year: 2026
+    version: "2"
+    doi: "10.5281/zenodo.25276490"
+    license: CC-BY-4.0
+    url: "https://github.com/EHRobinson/smac-preprints/tree/main/papers/squarefree-skew-walk-rank"
+  - type: article
+    title: "The constant-width body of largest area in a triangle need not be a Reuleaux polygon"
+    authors:
+      - family-names: Robinson
+        given-names: Edward Heath
+        orcid: "https://orcid.org/0009-0006-3189-837X"
+    collection-title: "SMAC Preprints"
+    number: "2026-02"
+    publisher:
+      name: Zenodo
+    year: 2026
+    doi: "10.5281/zenodo.25276515"
+    version: "2"
+    license: CC-BY-4.0
+    url: "https://github.com/EHRobinson/smac-preprints/tree/main/papers/mo-403485"
+  - type: article
+    title: "The two-colour centerpole number c^0_2 of the free group of rank two is four"
+    authors:
+      - family-names: Robinson
+        given-names: Edward Heath
+        orcid: "https://orcid.org/0009-0006-3189-837X"
+    collection-title: "SMAC Preprints"
+    number: "2026-03"
+    publisher:
+      name: Zenodo
+    year: 2026
+    doi: "10.5281/zenodo.25265666"
+    license: CC-BY-4.0
+    url: "https://github.com/EHRobinson/smac-preprints/tree/main/papers/centerpole-free-group"
+  - type: article
+    title: "Separating rigid chains by rotations and translations can need unboundedly many moves"
+    authors:
+      - family-names: Robinson
+        given-names: Edward Heath
+        orcid: "https://orcid.org/0009-0006-3189-837X"
+    collection-title: "SMAC Preprints"
+    number: "2026-04"
+    publisher:
+      name: Zenodo
+    year: 2026
+    doi: "10.5281/zenodo.25265623"
+    license: CC-BY-4.0
+    url: "https://github.com/EHRobinson/smac-preprints/tree/main/papers/mo-122801"
+  - type: article
+    title: "A connected bipartite graph with four distinct eigenvalues and five distinct valencies"
+    authors:
+      - family-names: Robinson
+        given-names: Edward Heath
+        orcid: "https://orcid.org/0009-0006-3189-837X"
+    collection-title: "SMAC Preprints"
+    number: "2026-05"
+    publisher:
+      name: Zenodo
+    year: 2026
+    doi: "10.5281/zenodo.25265694"
+    license: CC-BY-4.0
+    url: "https://github.com/EHRobinson/smac-preprints/tree/main/papers/four-eigenvalues-five-valencies"
+  - type: article
+    title: "Tangential fixed points of embedded odd spheres"
+    authors:
+      - family-names: Robinson
+        given-names: Edward Heath
+        orcid: "https://orcid.org/0009-0006-3189-837X"
+    collection-title: "SMAC Preprints"
+    number: "2026-06"
+    publisher:
+      name: Zenodo
+    year: 2026
+    doi: "10.5281/zenodo.25265741"
+    license: CC-BY-4.0
+    url: "https://github.com/EHRobinson/smac-preprints/tree/main/papers/mo-220619"

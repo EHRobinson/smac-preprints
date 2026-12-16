@@ -1,0 +1,5 @@
+input sha256: aa629c45ee5ab7ba73002fd1020a331a302411c92b96f387ca1cc22d2b293eaa
+order: 46  ones: 805
+control (reducible design on 14 points): submatrices N(i|j) without a perfect matching: 49 of 196
+submatrices N(i|j) checked: 2116  without a perfect matching: 0
+PASS: each of the 2116 submatrices N(i|j) of order 45 has a perfect matching, so the design has no reducing set.

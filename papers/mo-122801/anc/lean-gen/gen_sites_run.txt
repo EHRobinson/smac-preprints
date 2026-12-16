@@ -1,0 +1,2 @@
+# python3 -I gen_sites.py  (run 2026-12-15 about 19:20Z, Python 3.11.2 numpy 2.4.3 scipy 1.17.1; writes MO122801/Sites.lean)
+lowFirst [True, False, True, False] lam [0.021312722503940427, 0.09520828093045637, 0.035392378870773795, 0.01886320931537466]

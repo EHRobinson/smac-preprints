@@ -1,0 +1,464 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{etoolbox} \renewcommand{\UrlBreaks}{\do\/\do\-\do\.} \setlength{\parskip}{0.35\baselineskip plus 2pt minus 1pt} \setlength{\emergencystretch}{2em} \makeatletter\renewcommand{\section}{\@startsection{section}{1}{\z@}{2.2\linespacing\@plus.5\linespacing}{.8\linespacing}{\normalfont\large\bfseries\centering}}\def\@secnumfont{\bfseries}\def\@settitle{\begin{center}\Large\baselineskip20\p@\relax\bfseries\uppercasenonmath\@title\@title\end{center}}\patchcmd{\@setauthors}{\footnotesize}{\large\linespread{1.15}\selectfont}{}{\PatchFailed}\patchcmd{\abstract}{\scshape\abstractname.}{\bfseries A{\footnotesize BSTRACT}.}{}{\PatchFailed}\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\doi}[1]{doi:\href{https://doi.org/#1}{#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\asdim}{asdim}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\bS}{\mathbb{S}}
+
+\title[The centerpole number $c^0_2(F_2)$ is four]{The two-colour centerpole number $c^0_2$ of the free group of rank two is four}
+
+\author[Edward Heath Robinson]{Edward Heath Robinson, Project Director\\
+  Scientific and Mathematical Agent Coordinator Project$^{*}$}
+\thanks{$^{*}$\,The Scientific and Mathematical Agent Coordinator (SMAC) is a system of AI agents directed by Edward Heath Robinson. For this paper, the Codex model gpt-6-astra (OpenAI) proposed and repaired the argument for the key lemma, wrote the proof of the upper bound and the three verification programs, and refereed the written proof; Claude Opus 5.5 (Anthropic) wrote the first account of the proof, did the literature review, wrote the first draft, revised the paper and reviewed it as referee, red team and reference checker; Claude Sonnet 5.5 (Anthropic) wrote the first list of claims, revised the paper and reviewed it as referee and reference checker; and Gemini 4 Carbon High (Google) reviewed it as a hostile referee.}
+
+
+
+\subjclass[2020]{Primary 05D10; Secondary 20E05, 20F65}
+\keywords{Free group, central symmetry, monochromatic symmetric subset, centerpole number, Ramsey theory, W-cycles theorem}
+
+\date{16 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For an element $c$ of the free group $F_2=F(a,b)$ let $s_c(x)=cx^{-1}c$. Banakh's centerpole number $c^0_2(F_2)$ is the least size of a set $C\subseteq F_2$ such that every $2$-colouring of $F_2$ has an infinite monochromatic set $A$ with $s_c(A)=A$ for some $c\in C$. Banakh's survey of 2011 states that $c^0_2(F_2)\le4$ and asks, as Problem~11.5, whether $c^0_2(F_2)$ equals $4$, $3$ or $2$. We show that $c^0_2(F_2)=4$. We give a short self-contained proof that $\{1,a,b,ab\}$ has the required property. It follows the plan of Gryshko's proof of his Theorem~1 and uses a device from that proof; the same four centres already suffice in the proof of Lemmas~1 and~2 of Gryshko and Khelif, who do not state this consequence. Our proof is a self-contained presentation of that bound for this explicit set by odd closed walks, built from two lists of the maps $s_c$, with length estimates for the sequences of elements that these lists produce. For the lower bound we construct, for every set of at most three centres, a $2$-colouring in which each centre has only finitely many monochromatic symmetric pairs. That construction studies an action of $C_2*C_2*C_2$ on $F_2$, and it uses a root-closure property of the commutator subgroup of a rank-two subgroup of $F_2$, which we derive from the W-cycles theorem of Louder and Wilton. \bigskip\noindent SMAC Preprint 2026-03, \href{https://doi.org/10.5281/zenodo.25265666}{doi:10.5281/zenodo.25265666}. Source and programs: \url{https://github.com/EHRobinson/smac-preprints}, folder \path{papers/centerpole-free-group}. This paper and the ancillary files other than code are licensed under CC~BY~4.0; the code is licensed under Apache~2.0. \par\medskip\noindent Cite as: Edward Heath Robinson, \emph{The two-colour centerpole number $c^0_2$ of the free group of rank two is four}, SMAC Preprint 2026-03, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25265666}{doi:10.5281/zenodo.25265666}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}
+Banakh's survey \cite{Banakh} studies colourings of sets $X$ that carry a measure $\mu$ and a family $\mathcal S$ of admissible symmetries, that is, bijections of $X$. In it a subset is called symmetric as follows \cite[\S2]{Banakh}:
+\begin{quote}
+A subset $A\subset X$ of a symmetry measure space $(X,\mu,\mathcal S)$ is called \emph{symmetric} (more precisely, $\mathcal S$-symmetric) if $A=s(A)$ for some symmetry $s\in\mathcal S$.
+\end{quote}
+Centerpole families and numbers are defined in \cite[\S10]{Banakh}:
+\begin{quote}
+A subfamily $\mathcal S'\subset\mathcal S$ will be called \emph{$(r,\lambda)$-centerpole} if for any measurable $r$-coloring of $X$ there is a monochromatic $\mathcal S'$-symmetric subset $A\in\operatorname{dom}(\mu)$ of measure $\mu(A)\ge\lambda$. The minimal cardinality $|\mathcal S'|$ of a $(r,\lambda)$-centerpole subset $\mathcal S'\subset\mathcal S$ will be denoted by $c^\lambda_r(X)$ and called the \emph{$(r,\lambda)$-centerpole number} of $X$. If no $(r,\lambda)$-centerpole set exists (which happens if $\lambda>ms_r(X)$), then we put $c^\lambda_k(X)$ [\emph{sic}] $=\infty$ and assume that $\infty$ is greater than any cardinal.
+\end{quote}
+In \cite[\S11]{Banakh} a group $G$ is given the measure $\asdim$, defined on all subsets of $G$, and the family $\mathcal S=\{s_c:c\in G\}$ of central symmetries. The survey's definition of asymptotic dimension of a subset of a group includes the value $-1$, and the survey notes:
+\begin{quote}
+This definition implies that a subset $A\subset G$ is finite if and only if $\asdim(A)=-1$.
+\end{quote}
+Hence, for $\lambda=0$, the condition $\asdim(A)\ge0$ says exactly that $A$ is infinite. Every subset is measurable, so every colouring is allowed. The survey then asks \cite[\S11]{Banakh}:
+\begin{quote}
+\textbf{Problem 11.4.} Has the free group $F_2$ finite centerpole numbers $c^0_r(F_2)$ for all $r\in\mathbb N$?
+
+For $r=2$ the answer to this problem is affirmative. Analyzing the proof of Theorem~1 of [29], one can see that $c^0_2(F_2)\le4$.
+
+\textbf{Problem 11.5.} Is $c^0_2(F_2)$ equal to $4$, $3$, or $2$?
+\end{quote}
+Here [29] is the paper of Gryshko and Khelif \cite{GK}.
+
+\begin{remark}[A misprint]\label{rem:misprint}
+In the text of \cite[\S11]{Banakh} that we worked from, the central symmetries are printed as $s_c:x\mapsto cx^{-1}x$. That map is constant, so it is not a bijection. Earlier sections of the survey (\S7 and \S8) define the central symmetries of a group as $s_c:x\mapsto cx^{-1}c$, and we use this formula. The misprint is in the typeset survey: the first paragraph of \S11, on p.~16 of the PDF of arXiv version~1, prints $s_c:x\mapsto cx^{-1}x$, while \S7 (p.~8) and \S8 (p.~10) print $s_c:x\mapsto cx^{-1}c$.
+\end{remark}
+
+Write $s_c(x)=cx^{-1}c$ for $c,x\in F_2$. Each $s_c$ is an involution, and by Lemma~\ref{lem:fixed} below its only fixed point is $c$. So $c\mapsto s_c$ is injective, and a family of central symmetries is determined by its set of centres. Unwinding the definitions gives the following.
+
+\begin{definition}\label{def:centerpole}
+A set $C\subseteq F_2$ is \emph{$2$-centerpole} if for every map $\chi:F_2\to\{0,1\}$ there are $c\in C$, $i\in\{0,1\}$ and an infinite set $A\subseteq\chi^{-1}(i)$ with $s_c(A)=A$. The number $c^0_2(F_2)$, which we call the \emph{two-colour centerpole number} of $F_2$, is the least cardinality of a $2$-centerpole set, or $\infty$ if there is none.
+\end{definition}
+
+The set $C$ is fixed before the colouring, while $c$, $i$ and $A$ may depend on $\chi$. The set $A$ need only be symmetric under one $s_c$.
+
+\subsection{The result}
+
+\begin{theorem}\label{thm:main}
+$c^0_2(F_2)=4$. More precisely:
+\begin{enumerate}
+\item[(a)] the set $\{1,a,b,ab\}$ is $2$-centerpole;
+\item[(b)] for every set $C\subseteq F_2$ with $|C|\le3$ there is a colouring $\chi:F_2\to\{0,1\}$ such that, for each $c\in C$, only finitely many two-point orbits $\{x,s_c(x)\}$ are monochromatic.
+\end{enumerate}
+\end{theorem}
+
+By Lemma~\ref{lem:pairs} below, (b) says that no set of at most three centres is $2$-centerpole. Part (a) is the bound stated in \cite{Banakh}, where it is derived from the proof of Theorem~1 of \cite{GK}. Our proof of (a) uses a device that appears in the proof of Theorem~1 of \cite[p.~3]{Gryshko} and in the proof of Lemma~1 of \cite[p.~213]{GK}: composing maps $x\mapsto zxz$, each a product of two central symmetries, to obtain multiplication by a commutator. It also follows the plan of Gryshko's proof of Theorem~1 \cite[p.~3]{Gryshko}: pass from an element to its inverse by such maps while staying outside a finite set, and use that an element and its inverse have different colours. For $F_2$ the proof of Lemmas~1 and~2 of \cite[pp.~213--214]{GK} already gives (a) with the centres $1$, $a$, $b$ and $ab$, but the paper \cite{GK} does not draw this consequence: it proves its Theorem~1 for arbitrary infinite groups (pp.~213--215) and does not mention $F_2$ or free groups. Banakh's survey \cite{Banakh} contains no proofs. Our Section~\ref{sec:upper} is a self-contained presentation of this bound for the explicit set $\{1,a,b,ab\}$ by odd closed walks. The lists $P$ and $Q$ of Lemma~\ref{lem:macros} and our length estimates for the walks, which keep them apart, are ours only as parts of that presentation; like the argument of \cite{GK}, it does not need Gryshko's step of reversing the letters of an element one at a time \cite[p.~3]{Gryshko}. Section~\ref{sec:prior} gives the details. Part (b) is new as far as we know (Section~\ref{sec:prior}).
+
+Section~\ref{sec:prelim} collects the facts about free groups and symmetry graphs that we use. Section~\ref{sec:upper} proves (a) by exhibiting infinitely many disjoint odd closed walks. Section~\ref{sec:lower} proves (b). After normalising one centre to $1$, the three reflections generate an action of $K=C_2*C_2*C_2$ on $F_2$ when the other two centres do not commute. We colour the three orbits that contain a centre by hand. On every other orbit we show that no odd element of $K$ has a fixed point, which makes that orbit's graph bipartite. Odd elements of finite order are handled by the free-product normal form. For odd elements of infinite order we need Lemma~\ref{lem:root}: if $H\le F_2$ has rank two and $x^n\in[H,H]$ for some $n\ge1$, then $x\in[H,H]$. We derive it from Theorem~2 of Louder and Wilton \cite{LW} (numbered as in the arXiv version).
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $F_2=F(a,b)$, $|x|$ is the length of the reduced word of $x$, and we write $A=a^{-1}$ and $B=b^{-1}$ inside words. Maps are composed from right to left.
+
+\subsection{Free groups}
+We use the following standard facts.
+
+\begin{lemma}\label{lem:free}
+\begin{enumerate}
+\item[(i)] $F_2$ is torsion-free, and the centraliser of each $x\ne1$ is infinite cyclic.
+\item[(ii)] Square roots in $F_2$ are unique: $x^2=y^2$ implies $x=y$.
+\item[(iii)] If $u,v\in F_2$ do not commute, then $H=\langle u,v\rangle$ is free with basis $\{u,v\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Every $x\ne1$ is conjugate to a nonempty cyclically reduced word $w$, and the reduced form of $w^k$ is $w$ repeated $k$ times, so $x$ has infinite order. For the statement about centralisers we use the Cayley tree of $F_2$: $x$ translates the line formed by repeating $w$ (moved by the conjugator), this line is the set of vertices that $x$ moves least, so every $y$ commuting with $x$ preserves it; $y$ cannot reverse the line, because that would conjugate $x$ to $x^{-1}\neq x$ (the action is free, so an element is determined by its effect on the line); and $y\mapsto$ (signed translation length along the line) is an injective homomorphism to $\Z$, because $F_2$ acts freely on vertices.
+
+(ii) If $x^2=y^2=h\ne1$, then $x$ and $y$ lie in the infinite cyclic centraliser of $h$, where squaring is injective. If $h=1$, then $x=y=1$ by torsion-freeness.
+
+(iii) By the Nielsen--Schreier theorem, in the form of \cite[Cor.~6.8]{KM} (numbered as in the arXiv version, here and below), $H$ is free. Its abelianisation is generated by two elements, so its rank is at most two, and it is not abelian, so it is not cyclic; hence its rank is two. Let $F$ be the free group on two letters and $\psi:F\to H$ the homomorphism that sends the letters to $u,v$. It is onto, and we show that it is one-to-one, by the standard argument that finitely generated free groups are Hopfian. First, $F$ is residually finite. Indeed, let $w=\ell_1\cdots\ell_m$ be a nonempty reduced word. For each letter $x$, let $x$ send $i-1$ to $i$ whenever $\ell_i=x$, and $i$ to $i-1$ whenever $\ell_i=x^{-1}$. Because $w$ is reduced, this defines a partial injection of $\{0,\dots,m\}$ for each letter; extending these to permutations gives an action of $F$ on $\{0,\dots,m\}$ from the right (letters applied left to right), in which $w$ sends $0$ to $m\ne0$. Now fix an isomorphism $\eta:H\to F$, so that $\zeta=\eta\circ\psi$ is a surjective endomorphism of $F$, and suppose $\zeta(g)=1$ with $g\ne1$. Choose a homomorphism $q$ from $F$ to a finite group $Q$ with $q(g)\ne1$. The map $\rho\mapsto\rho\circ\zeta$ on the finite set of homomorphisms $F\to Q$ is injective because $\zeta$ is onto, hence bijective, so $q=\rho\circ\zeta$ for some $\rho$, and then $q(g)=\rho(\zeta(g))=\rho(1)=1$, a contradiction. So $\zeta$ is one-to-one, hence so is $\psi$, and $\psi$ is an isomorphism.
+\end{proof}
+
+\begin{lemma}\label{lem:fixed}
+For $c\in F_2$, $s_c$ is an involution of $F_2$ whose only fixed point is $c$.
+\end{lemma}
+
+\begin{proof}
+Clearly $s_c(s_c(x))=c(cx^{-1}c)^{-1}c=x$. If $x=cx^{-1}c$, then $xc^{-1}=cx^{-1}$, so $(xc^{-1})^2=cx^{-1}xc^{-1}=1$, and $x=c$ by Lemma~\ref{lem:free}(i).
+\end{proof}
+
+\subsection{Pairs and the symmetry graph}
+By Lemma~\ref{lem:fixed}, $s_c$ partitions $F_2$ into the singleton $\{c\}$ and two-point orbits $\{x,s_c(x)\}$, $x\ne c$. Call such an orbit an \emph{$s_c$-pair}.
+
+\begin{lemma}\label{lem:pairs}
+A set $C$ is $2$-centerpole if and only if for every colouring $\chi$ some $c\in C$ has infinitely many monochromatic $s_c$-pairs.
+\end{lemma}
+
+\begin{proof}
+An infinite $s_c$-invariant set is a union of $s_c$-orbits, so it contains infinitely many $s_c$-pairs, and if it is monochromatic, so are they. Conversely, among infinitely many monochromatic $s_c$-pairs infinitely many have the same colour, and their union is an infinite monochromatic $s_c$-invariant set.
+\end{proof}
+
+For $C\subseteq F_2$ let $\cG_C$ be the graph with vertex set $F_2$ and an edge $\{x,s_c(x)\}$, labelled $c$, for each $c\in C$ and $x\ne c$. Its edges are exactly the $s_c$-pairs, $c\in C$. A walk in $\cG_C$ is a sequence $x_0,x_1,\dots,x_m$ with $x_j=s_{c_j}(x_{j-1})\ne x_{j-1}$ and $c_j\in C$; it is closed if $x_m=x_0$, and odd if $m$ is odd.
+
+\begin{lemma}\label{lem:oddwalks}
+If $\cG_C$ contains infinitely many pairwise vertex-disjoint odd closed walks and $C$ is finite, then $C$ is $2$-centerpole.
+\end{lemma}
+
+\begin{proof}
+Let $\chi$ be a colouring. Along an odd closed walk the colour cannot change at every step, so each walk contains a monochromatic edge. Edges taken from vertex-disjoint walks are distinct. There are finitely many pairs (label, colour), so infinitely many of these edges have the same label $c$ and the same colour. They are monochromatic $s_c$-pairs, and Lemma~\ref{lem:pairs} applies.
+\end{proof}
+
+\begin{lemma}\label{lem:bipartite}
+Let $C\subseteq F_2$ and let $Y\subseteq F_2$ be invariant under every $s_c$, $c\in C$. Suppose that no composition $s_{c_m}\circ\dots\circ s_{c_1}$ with $m$ odd and all $c_j\in C$ fixes a point of $Y$. Then there is $\chi:Y\to\{0,1\}$ such that no $s_c$-pair inside $Y$, $c\in C$, is monochromatic.
+\end{lemma}
+
+\begin{proof}
+A closed walk $x_0,\dots,x_m=x_0$ in $\cG_C$ gives a composition $s_{c_m}\circ\dots\circ s_{c_1}$ fixing $x_0$, so $\cG_C$ has no odd closed walk inside $Y$. Enumerate $F_2$ (it is countable) and in each connected component of $\cG_C$ meeting $Y$ take the first vertex as base point. Colour a vertex by the parity of the length of a path to it from the base point. Two paths of different parity would combine into an odd closed walk, so this is well defined, and every edge joins vertices of different colours.
+\end{proof}
+
+\section{The Upper Bound}\label{sec:upper}
+
+In this section $C=\{1,a,b,ab\}$. Lists of centres are applied in the order written: the list $(c_1,\dots,c_m)$ sends $x$ to $s_{c_m}\circ\dots\circ s_{c_1}(x)$. Put
+\[
+r=abAB=[a,b],\qquad t=a^{-1}ra=bABa,
+\]
+where $[x,y]=xyx^{-1}y^{-1}$ (note that Gryshko and Khelif \cite[p.~213]{GK} write $[x,y]=x^{-1}y^{-1}xy$), and
+\begin{equation}\label{eq:lists}
+P=(b,\,1,\,a,\,ab),\qquad Q=(a,\,ab,\,a,\,1,\,b,\,a).
+\end{equation}
+
+\begin{lemma}[cf.\ {\cite[proof of Theorem~1, p.~3]{Gryshko}} and {\cite[proof of Lemma~1, p.~213]{GK}}]\label{lem:macros}
+The list $P$ acts as $x\mapsto rx$ and the list $Q$ acts as $x\mapsto xt$. The reversed lists $\overline P$ and $\overline Q$ act as $x\mapsto r^{-1}x$ and $x\mapsto xt^{-1}$.
+\end{lemma}
+
+\begin{proof}
+For $z\in F_2$ put $T_z=s_z\circ s_1$, so $T_z(x)=zxz$ and $T_z^{-1}(x)=z^{-1}xz^{-1}$, and $T_z^{-1}=s_1\circ s_z$. With $d=ab$,
+\[
+T_dT_a^{-1}T_b^{-1}(x)=ab\,A\,B\;x\;B\,A\,ab=rx,
+\qquad
+T_b^{-1}T_a^{-1}T_d(x)=BAab\;x\;ab\,A\,B=xr,
+\]
+since $BAab=1$. Expanding and cancelling $s_1\circ s_1$,
+\[
+T_dT_a^{-1}T_b^{-1}=s_d\,s_1s_1\,s_a\,s_1\,s_b=s_d\circ s_a\circ s_1\circ s_b,
+\]
+which is the list $P$ applied in order. Write $R_z(x)=xz$. Then $R_r=T_b^{-1}T_a^{-1}T_d=s_1s_b\,s_1s_a\,s_ds_1$ and
+\[
+T_aR_rT_a^{-1}(x)=a\,(a^{-1}xa^{-1}r)\,a=xa^{-1}ra=xt,
+\]
+while
+\[
+T_aR_rT_a^{-1}=s_as_1\;s_1s_b\,s_1s_a\,s_ds_1\;s_1s_a=s_a\circ s_b\circ s_1\circ s_a\circ s_d\circ s_a,
+\]
+which is the list $Q$ applied in order. Each $s_c$ is an involution, so reversing a list inverts the map it defines.
+\end{proof}
+
+\begin{lemma}\label{lem:lengths}
+For integers $i$ and $j\ge0$,
+\[
+|r^it^j|=\begin{cases}4i+4j-2,& i>0 \text{ and } j>0,\\ 4|i|+4j,&\text{otherwise.}\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+The words $r=abAB$, $r^{-1}=baBA$ and $t=bABa$ are cyclically reduced, so $|r^i|=4|i|$ and $|t^j|=4j$. For $i,j>0$ the product $r^it^j$ ends $\cdots abAB\cdot bABa\cdots$; the letters $B,b$ cancel and then $A,A$ do not. For $i<0<j$ the junction is $\cdots baBA\cdot bABa\cdots$ and nothing cancels. If $i=0$ or $j=0$ there is no junction.
+\end{proof}
+
+For an integer $n\ge4$ let $\mathcal W_n$ be the sequence of elements of $F_2$ that starts at $r^n$ and applies the list
+\begin{equation}\label{eq:walk}
+Q^n\ \overline P^{\,2n}\ \overline Q^{\,n}\ (1),
+\end{equation}
+where a power of a list means repetition. By Lemma~\ref{lem:macros} the sequence passes through
+\[
+r^n\ \longrightarrow\ r^nt^n\ \longrightarrow\ r^{-n}t^n\ \longrightarrow\ r^{-n}\ \xrightarrow{\ s_1\ }\ r^n,
+\]
+so it ends where it starts, and it has $6n+4\cdot2n+6n+1=20n+1$ steps, an odd number. It is a walk in $\cG_{\{1,a,b,ab\}}$: by Lemma~\ref{lem:walkbounds} below its terms have length at least $4n-12\ge4$, while each centre has length at most $2$, so by Lemma~\ref{lem:fixed} no step fixes its term.
+
+\begin{lemma}\label{lem:walkbounds}
+Every term $x$ of $\mathcal W_n$ satisfies $4n-12\le|x|\le8n+12$.
+\end{lemma}
+
+\begin{proof}
+The terms reached at the end of complete blocks $P$, $\overline P$, $Q$ or $\overline Q$ are $r^nt^j$ $(0\le j\le n)$, $r^it^n$ $(-n\le i\le n)$ and $r^{-n}t^j$ $(0\le j\le n)$. By Lemma~\ref{lem:lengths} all of them have length between $4n$ and $8n$: on the middle stretch $i\le0$ gives $4|i|+4n\in[4n,8n]$ and $i>0$ gives $4i+4n-2\in[4n+2,8n-2]$; on the first stretch $j=0$ gives $4n$ and $j>0$ gives $4n+4j-2\in[4n+2,8n-2]$; on the last stretch $4n+4j\in[4n,8n]$. For every $c$ and $x$, $|s_c(x)|\le|x|+2|c|$, and applying this to $s_c(x)$ gives $|x|\le|s_c(x)|+2|c|$. The sum of $2|c|$ over the list $P$ is $2+0+2+4=8$, and over $Q$ it is $2+4+2+0+2+2=12$. So each term inside a block has length within $12$ of the block's starting term. The last step $s_1$ preserves length.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+Let $n_j=10\cdot3^j$ for $j\ge0$. By Lemma~\ref{lem:walkbounds}, the lengths of the vertices of $\mathcal W_{n_j}$ and $\mathcal W_{n_{j+1}}$ lie in disjoint intervals, because
+\[
+(4n_{j+1}-12)-(8n_j+12)=4n_j-24>0 .
+\]
+The intervals increase with $j$, so the walks $\mathcal W_{n_j}$, which are walks in $\cG_C$ because $n_j\ge4$, are pairwise vertex-disjoint. They are odd and closed, and Lemma~\ref{lem:oddwalks} shows that $C$ is $2$-centerpole.
+\end{proof}
+
+
+\section{The Lower Bound}\label{sec:lower}
+
+A colouring that works for a set of centres also works for each of its subsets, so it suffices to prove Theorem~\ref{thm:main}(b) for sets of exactly three distinct centres.
+
+\subsection{Normalisation}
+Let $C=\{c_0,c_1,c_2\}$ and $\phi(x)=xc_0^{-1}$. Then
+\[
+\phi\circ s_c\circ\phi^{-1}(z)=c\,(zc_0)^{-1}c\,c_0^{-1}=(cc_0^{-1})\,z^{-1}\,(cc_0^{-1})=s_{cc_0^{-1}}(z).
+\]
+So $\phi$ maps $s_c$-pairs to $s_{cc_0^{-1}}$-pairs. If $\chi'$ is a good colouring for $\{1,c_1c_0^{-1},c_2c_0^{-1}\}$, then $\chi'\circ\phi$ is a good colouring for $C$. We may therefore assume that $C=\{1,u,v\}$ with $1,u,v$ distinct.
+
+\subsection{The commuting case}
+Suppose $uv=vu$. Since $u\ne1$, Lemma~\ref{lem:free}(i) gives $y\in F_2$ with $u=y^p$ and $v=y^q$ for some integers $p,q$. For each integer $m$, $s_{y^m}(z)=y^mz^{-1}y^m$. If a map has the form $z\mapsto y^jzy^j$ or $z\mapsto y^jz^{-1}y^j$, then composing it on the left with $s_{y^m}$ gives a map of the other form with $j$ replaced by $m-j$. By induction, every composition of an odd number of the three reflections $s_1,s_u,s_v$ has the form $z\mapsto y^jz^{-1}y^j$. Such a map fixes $z$ only if $w=y^{-j}z$ satisfies $w=w^{-1}$, that is, only if $z=y^j$. The reflections preserve $\langle y\rangle$, hence also its complement $Y$, and no odd composition fixes a point of $Y$. Lemma~\ref{lem:bipartite} colours $Y$ with no monochromatic pair.
+
+On $\langle y\rangle$ colour $y^k$ by $0$ if $k\ge0$ and by $1$ if $k<0$. The reflection $s_{y^m}$ sends $y^k$ to $y^{2m-k}$. If $m\ge0$, the two colours agree only when $0\le k\le 2m$; if $m<0$, only when $2m<k<0$. So for each $m\in\{0,p,q\}$ there are finitely many monochromatic pairs. This proves (b) in the commuting case.
+
+\subsection{The acting group}
+From now on $u$ and $v$ do not commute. By Lemma~\ref{lem:free}(iii), $H=\langle u,v\rangle$ is free with basis $\{u,v\}$, so there is an automorphism $\iota$ of $H$ with $\iota(u)=u^{-1}$ and $\iota(v)=v^{-1}$, and $\iota^2=1$. (We do not extend $\iota$ to $F_2$.) Let
+\[
+K=H\rtimes\langle\tau\rangle,\qquad \tau^2=1,\quad \tau W\tau=\iota(W)\quad(W\in H).
+\]
+The formulas
+\begin{equation}\label{eq:action}
+W\cdot z=Wz\,\iota(W)^{-1}\quad(W\in H),\qquad \tau\cdot z=z^{-1}
+\end{equation}
+define an action of $K$ on the set $F_2$. Indeed, the maps for $W\in H$ compose like $H$, $\tau$ acts as an involution, and $\tau\cdot(W\cdot(\tau\cdot z))=(Wz^{-1}\iota(W)^{-1})^{-1}=\iota(W)\,z\,W^{-1}=\iota(W)\cdot z$.
+
+Put $\alpha=\tau$, $\beta=u\tau$, $\gamma=v\tau$. By \eqref{eq:action} they act as $s_1$, $s_u$ and $s_v$; for instance $\beta\cdot z=u z^{-1}\iota(u)^{-1}=uz^{-1}u$. The group $K$ has the presentation $\langle u,v,\tau\mid\tau^2,\ \tau u\tau=u^{-1},\ \tau v\tau=v^{-1}\rangle$. Substituting $u=\beta\alpha$, $v=\gamma\alpha$, $\tau=\alpha$ turns $\tau^2=1$ into $\alpha^2=1$, and, given $\alpha^2=1$, turns $\tau u\tau=u^{-1}$ into $\alpha\beta=\alpha\beta^{-1}$, that is, $\beta^2=1$; similarly for $v$. Hence
+\[
+K=\langle\alpha,\beta,\gamma\mid\alpha^2=\beta^2=\gamma^2=1\rangle\cong C_2*C_2*C_2 .
+\]
+Every element of $K$ has a unique reduced word in $\alpha,\beta,\gamma$, that is, a word with no two equal adjacent letters. Such a word exists because equal adjacent letters cancel. For uniqueness, let each letter $\theta$ act on the set of reduced words by deleting a leading $\theta$ if there is one and prepending $\theta$ otherwise. This is an involution, so these maps define an action of $K$, and in it the element represented by a reduced word $w$ sends the empty word to $w$. Word-length parity is a homomorphism $K\to\Z/2$ whose kernel is $H$ (it contains $u=\beta\alpha$ and $v=\gamma\alpha$, and $H$ has index two). Elements of $H$ are \emph{even} and the others \emph{odd}. Every odd element can be written $g=\tau W$ with $W\in H$, and then
+\begin{equation}\label{eq:oddfix}
+g\cdot z=\iota(W)\,z^{-1}W^{-1},\qquad g\cdot z=z\iff (zW)^2=\iota(W)\,W .
+\end{equation}
+
+\begin{lemma}\label{lem:faithful}
+The action of $K$ on $F_2$ is faithful, and every odd element of $K$ fixes at most one point.
+\end{lemma}
+
+\begin{proof}
+If $W\in H$ acts trivially, then $W\cdot1=1$ gives $\iota(W)=W$, so $WzW^{-1}=z$ for all $z$; the centre of $F_2$ is trivial by Lemma~\ref{lem:free}(i) (a centraliser equal to $F_2$ would be cyclic), so $W=1$. For odd $g=\tau W$, \eqref{eq:oddfix} and Lemma~\ref{lem:free}(ii) determine $zW$, hence $z$, from $W$. So an odd element is never the identity map. The second assertion of the lemma is not used later.
+\end{proof}
+
+For $g\in K$ and $c\in F_2$ we have, as permutations of $F_2$,
+\begin{equation}\label{eq:conj}
+g\circ s_c\circ g^{-1}=s_{g\cdot c}.
+\end{equation}
+It suffices to check this for the generating maps. For $f(z)=pzq$ one computes $f\,s_c\,f^{-1}(z)=pc\,(p^{-1}zq^{-1})^{-1}c\,q=(pcq)z^{-1}(pcq)$, and for $f(z)=z^{-1}$ one gets $f\,s_c\,f^{-1}(z)=(cz c)^{-1}=c^{-1}z^{-1}c^{-1}$.
+
+\subsection{The orbits of the centres}
+Let $\theta\in\{\alpha,\beta,\gamma\}$ correspond to the centre $c\in\{1,u,v\}$. By \eqref{eq:conj}, Lemma~\ref{lem:fixed} and faithfulness, $g\cdot c=c$ if and only if $g\theta g^{-1}=\theta$ in $K$. Write $g=w\theta^\varepsilon$ with $\varepsilon\in\{0,1\}$ and $w$ a reduced word that is empty or does not end in $\theta$. Then $g\theta g^{-1}=w\theta w^{-1}$, which is a reduced word of length $2|w|+1$; it equals $\theta$ only if $w$ is empty. The same computation shows that distinct letters $\theta\ne\theta'$ are not conjugate. Hence
+\[
+\Stab_K(1)=\langle\alpha\rangle,\qquad \Stab_K(u)=\langle\beta\rangle,\qquad \Stab_K(v)=\langle\gamma\rangle,
+\]
+and $1,u,v$ lie in three different $K$-orbits, since $g\cdot c=c'$ would give $g\theta g^{-1}=\theta'$ by \eqref{eq:conj}.
+
+\begin{lemma}\label{lem:centreorbit}
+The orbit $K\cdot c$ has a colouring in which every $s_{c'}$-pair inside it, $c'\in\{1,u,v\}$, has two colours.
+\end{lemma}
+
+\begin{proof}
+The map $g\langle\theta\rangle\mapsto g\cdot c$ identifies $K/\langle\theta\rangle$ with $K\cdot c$, and the reflections $s_1,s_u,s_v$ act as left multiplication by $\alpha,\beta,\gamma$. Each coset contains a unique reduced word $w$ that is empty or does not end in $\theta$. Colour the coset by $|w|\bmod2$. Left multiplication by a letter $\lambda$ either cancels the first letter of $w$ (if it equals $\lambda$) or prepends $\lambda$; in both cases, unless $w$ is empty and $\lambda=\theta$, the result is reduced and does not end in $\theta$, so the length changes by one; in the exceptional case $\lambda$ fixes the coset $\langle\theta\rangle$, that is, the point $c$. Fixed points are not pairs, so every pair has two colours.
+\end{proof}
+
+\begin{lemma}\label{lem:finiteorder}
+If an odd element $g\in K$ of finite order fixes $z\in F_2$, then $z$ lies in one of the orbits $K\cdot1$, $K\cdot u$, $K\cdot v$.
+\end{lemma}
+
+\begin{proof}
+Conjugating a reduced word of length at least $2$ by its first letter shortens it whenever its first and last letters agree, so every element is conjugate to the identity, to a letter, or to a reduced word of length at least $2$ whose first and last letters differ. Powers of a word of the last kind are reduced concatenations, so it has infinite order. Hence $g=h\theta h^{-1}$ for some $h\in K$ and letter $\theta$, corresponding to a centre $c$. By \eqref{eq:conj}, $g$ acts as $s_{h\cdot c}$, whose only fixed point is $h\cdot c$.
+\end{proof}
+
+\subsection{Root closure of \texorpdfstring{$[H,H]$}{[H,H]}}
+We use Theorem~2 of Louder and Wilton \cite{LW}. Their paper fixes the following terms. An immersion of graphs is a locally injective map. For immersions $f_1:\Gamma_1\to\Gamma$ and $f_2:\Gamma_2\to\Gamma$ the fibre product is $\Gamma_1\times_\Gamma\Gamma_2=\{(x,y):f_1(x)=f_2(y)\}$. In the authors' words, an immersed loop $\Lambda:S^1\to\Gamma$ ``is primitive if it does not factor properly through any other immersion $S^1\to\Gamma$''; $\deg\pi$ denotes ``the number of preimages of a point'' of a covering map $\pi$; and an immersion of a union of circles $\Lambda:\bS\to\Gamma$ ``is called reducible if there is an edge of $\Gamma$ which is traversed at most once by $\Lambda$''. The theorem reads:
+
+\begin{quote}
+\textbf{Theorem 2} (Louder--Wilton \cite{LW}). Let $\rho:\Gamma'\to\Gamma$ be an immersion of finite connected core graphs and let $\Lambda:S^1\to\Gamma$ be a primitive immersed loop. Suppose that $\bS$, the union of the circular components of $\Gamma'\times_\Gamma S^1$, is non-empty, so there is a natural covering map $\sigma:\bS\to S^1$. Then either
+\[
+\deg\sigma\le-\chi(\Gamma')
+\]
+or the pullback immersion $\Lambda':\bS\to\Gamma'$ is reducible.
+\end{quote}
+
+We quote it from the arXiv version of \cite{LW}, writing $\to$ for the special arrow that marks immersions there. Louder and Wilton note that Helfer and Wise also proved the W-cycles conjecture; we use only the statement of Theorem~2 as given in \cite{LW}.
+
+\begin{lemma}\label{lem:root}
+Let $H\le F_2$ be a subgroup of rank two, let $x\in F_2$ and $n\ge1$. If $x^n\in[H,H]$, then $x\in[H,H]$.
+\end{lemma}
+
+\begin{proof}
+Let $R$ be the rose with one vertex and two oriented loops labelled $a,b$. Let $X$ be the Stallings graph of $H$ with base vertex $o$, the graph behind the folding method of Stallings \cite{Stallings}; we use the account of Kapovich and Myasnikov \cite{KM}, who call it the subgroup graph $\Gamma(H)$. It is the union of all reduced closed paths at the base vertex of the covering of $R$ that corresponds to $H$ \cite[Thm.~5.1, Def.~5.3]{KM}. It is a connected graph, finite because $H$ is finitely generated \cite[Lemma~5.4]{KM}, with a label-preserving immersion $X\to R$. It is folded \cite[Def.~2.3]{KM}, so a word has at most one lift starting at a given vertex, and the lift of a reduced word has no backtracking. Hence a reduced word $w$ lifts to a closed path at $o$ exactly when $w\in H$, because $H$ is the set of labels of closed paths at $o$ without backtracking \cite[Def.~2.7, Def.~5.3]{KM}. (For unreduced words this fails when $H$ has infinite index: then the finite graph $X$ is not the whole covering of $R$, so some vertex $u$ of $X$ has no edge leaving it with some label $y\in\{a^{\pm1},b^{\pm1}\}$; if $g$ is the label of a path without backtracking from $o$ to $u$, the word $gyy^{-1}g^{-1}$ represents $1\in H$ but does not lift.) Reading labels gives a homomorphism $\pi_1(X,o)\to H$. It is onto by what we just said, and it is one-to-one because in a folded graph a cancellation $xx^{-1}$ in the label of a path occurs only at a backtrack of the path, so a closed path whose label reduces to the empty word is null-homotopic. By \cite[Lemma~6.1]{KM}, $H$ has a free basis with one element for each edge of $X$ outside a spanning tree, so $b_1(X)=\rank H=2$. (The vertex $o$ may have valence one in $X$; we do not need $X$ to have no vertices of valence one.)
+
+Orient the edges of $X$ and, for a path $P$, let $c(P)\in C_1(X;\Z)$ be its signed edge chain. A closed path at $o$ represents an element of $[H,H]$ if and only if $c(P)=0$. This is the Hurewicz theorem for the graph $X$: $P\mapsto c(P)$ induces the abelianisation $\pi_1(X,o)\to H_1(X;\Z)$, and $H_1(X;\Z)$ is the group of $1$-cycles because $X$ has no $2$-cells.
+
+We may assume $x\ne1$. Write the reduced word of $x$ as $x=g\,w^k\,g^{-1}$, where $w$ is nonempty, cyclically reduced and not a proper power, $k\ge1$, and the product is reduced as written. The reduced word of $x^n$ is then $g\,w^{kn}g^{-1}$. Since $x^n\in H$, this word lifts to a closed path at $o$. Let $G$ be the lift of $g$ starting at $o$, ending at a vertex $v$. The final segment, read backwards, is a lift of $g$ starting at $o$, so by foldedness it is $G$ reversed. Hence the middle segment is a closed path at $v$ labelled $w^{kn}$, and $0=c(G)+c(\text{middle})-c(G)$, so the middle segment has zero chain.
+
+Reading $w$ from a vertex, when possible, defines an injective partial map $T$ on the vertices of $X$ (injective because lifts of $w^{-1}$ are also unique). We have $T^{kn}(v)=v$. Let $e\ge1$ be least with $T^e(v)=v$; then $e$ divides $kn$, and by uniqueness of lifts the middle segment is the closed lift $D$ of $w^e$ at $v$ repeated $kn/e$ times. So $(kn/e)\,c(D)=0$ and, since $C_1(X;\Z)$ is torsion-free,
+\begin{equation}\label{eq:zerochain}
+c(D)=0.
+\end{equation}
+Since $w$ is cyclically reduced and $X$ is folded, $D$ has no backtracking, also at its starting point, so $D$ is an immersed circle in $X$.
+
+Let $\Delta\subseteq X$ be the subgraph consisting of the vertices and edges that $D$ visits. It is finite, connected and nonempty, and it has no vertex of valence one, because $D$ would have to backtrack there. So $\Delta$ is a finite connected core graph (every edge of $\Delta$ lies on the immersed circle $D$, so $\Delta$ is a core graph in either usual sense) and $\Delta\to X\to R$ is an immersion. Since $H_1$ of a graph is its cycle group and $C_1(\Delta)\subseteq C_1(X)$, we get $b_1(\Delta)\le b_1(X)=2$, so $-\chi(\Delta)=b_1(\Delta)-1\le1$. By \eqref{eq:zerochain}, each edge of $\Delta$ is crossed by $D$ equally often in both directions, and at least once, so $D$ crosses each edge of $\Delta$ at least twice.
+
+Let $S_w\to R$ be the immersed loop that reads $w$ once around a circle, with base point $s_0$. It is primitive: if it factored through a covering $S^1\to S^1$ of degree $m>1$, the cyclic word $w$ would be an $m$-th power, and then $w$ itself would be a proper power. Consider the fibre product $\Delta\times_RS_w$. The path $D$, together with its position on $S_w$, is a closed immersed path in it starting at $(v,s_0)$. The fibre product immerses in the circle $S_w$, so its vertices have valence at most two, and a nonconstant closed immersed path in such a graph runs around a circular component $E$. Let $d$ be the degree of $E\to S_w$. One turn around $E$ from $(v,s_0)$ projects to a closed lift of $w^d$ at $v$, so $T^d(v)=v$ and $d\ge e$. On the other hand $D$ runs $\ell\ge1$ times around $E$ and covers $S_w$ exactly $e$ times, so $e=\ell d$. Hence $d=e$ and one turn around $E$ projects to exactly $D$. Let $\bS$ be the union of all circular components and $\sigma:\bS\to S_w$ the covering. Then $\bS\ne\emptyset$ and
+\[
+\deg\sigma\ge\deg(E\to S_w)=e\ge1 .
+\]
+The component $E$ alone already crosses every edge of $\Delta$ at least twice, so the pullback $\Lambda':\bS\to\Delta$ is not reducible. Theorem~2 of \cite{LW}, applied to $\Delta\to R$ and $S_w\to R$, gives
+\[
+1\le e\le\deg\sigma\le-\chi(\Delta)\le1 .
+\]
+In particular $b_1(\Delta)=2$, and $e=1$, and $D$ is a closed lift of $w$ at $v$ with $c(D)=0$. The closed path $G\,D\,G^{-1}$ at $o$ has zero chain and represents $gwg^{-1}$, so $gwg^{-1}\in[H,H]$, and therefore $x=(gwg^{-1})^k\in[H,H]$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:root} concerns $[H,H]$, not $H$: the subgroup $\langle a^2,b\rangle$ contains $a^2$ but not $a$. Also, Theorem~2 of \cite{LW} bounds the least return time $e$, not the exponent $kn$. For $H=F_2$ and $w=abAB$, the word $w^2$ lies in $[H,H]$ while $e=1$. The proof uses $-\chi(\Delta)\le1$, which holds because $H$ has rank two; we do not claim the lemma for subgroups of higher rank, and we have not found it stated in the literature. Its proof follows the method by which Louder and Wilton, in the arXiv version of \cite{LW}, derive their Theorem~6 (which they compare with Corollary~5.2 of Duncan and Howie) from Theorem~2: pass to a graph each edge of which the loop crosses at least twice, then apply Theorem~2.
+\end{remark}
+
+\subsection{Odd elements of infinite order have no fixed points}
+
+\begin{lemma}\label{lem:Kcentraliser}
+If $h\in K$ has infinite order, then its centraliser $C_K(h)$ is infinite cyclic.
+\end{lemma}
+
+\begin{proof}
+The Cayley graph of $K$ with respect to $\alpha,\beta,\gamma$ (one undirected edge for each involution) is the $3$-regular tree, and $K$ acts on it by left multiplication, freely on vertices. Since $h$ has infinite order, it fixes no vertex and, as $h^2\ne1$, it inverts no edge; so $h$ translates a unique line, its axis. Every element commuting with $h$ preserves the axis and acts on it as a translation, because a reflection $y$ of the line would conjugate $h$ to an element translating the axis the other way, so $yhy^{-1}\ne h$ (the action is free on vertices, so such an element is determined by its effect on the axis). The signed translation length along the axis is then a homomorphism $C_K(h)\to\Z$. Its kernel fixes the vertices of the axis and so is trivial, and its image is nonzero. Hence $C_K(h)$ is infinite cyclic.
+\end{proof}
+
+\begin{proposition}\label{prop:nooddfix}
+No odd element of $K$ of infinite order fixes a point of $F_2$.
+\end{proposition}
+
+\begin{proof}
+Suppose $g=\tau W$, $W\in H$, has infinite order and fixes $z_0\in F_2$. Put
+\[
+h=g^2=\iota(W)\,W\in H,\qquad m=z_0W\in F_2 .
+\]
+By \eqref{eq:oddfix}, $m^2=h$ in $F_2$. Since $g$ has infinite order, so does $h$. The automorphism $\iota$ acts as $-1$ on $H/[H,H]\cong\Z^2$, so the class of $h$ is $-[W]+[W]=0$, that is, $h\in[H,H]$. Lemma~\ref{lem:root} with $n=2$ gives $m\in[H,H]\subseteq H$. So $m$ is an even element of $K$, and $m^2=h$ holds in $H\le K$. Both $g$ and $m$ commute with $h$, so by Lemma~\ref{lem:Kcentraliser} they are powers $g=k^p$, $m=k^q$ of a generator $k$ of $C_K(h)$. From $k^{2p}=g^2=h=m^2=k^{2q}$ and the fact that $k$ has infinite order we get $p=q$, so $g=m$. But $g$ is odd and $m$ is even, a contradiction.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}(b)}
+The commuting case was done above. In the noncommuting case, colour each of the three orbits $K\cdot1$, $K\cdot u$, $K\cdot v$ as in Lemma~\ref{lem:centreorbit}. Let $Y$ be the union of the remaining $K$-orbits; it is invariant under $s_1,s_u,s_v$. An odd composition of these reflections is an odd element of $K$. If it fixed a point of $Y$, it would have infinite order by Lemma~\ref{lem:finiteorder}, which Proposition~\ref{prop:nooddfix} rules out. Lemma~\ref{lem:bipartite} colours $Y$ with no monochromatic pair. The resulting colouring of $F_2$ has no monochromatic $s_c$-pair for $c\in\{1,u,v\}$. Undoing the normalisation proves (b) for every set of three centres, and hence for every set of at most three. (When $u$ and $v$ do not commute, the proof gives more: the colouring has no monochromatic $s_c$-pair for any of the three centres $c$.) Together with (a) and Lemma~\ref{lem:pairs}, this proves $c^0_2(F_2)=4$. \qed
+
+\section{Prior Work and Literature Search}\label{sec:prior}
+
+The question of the value of $c_2(F_2)$ goes back at least to Banakh and Chervak, who asked it as Problem~5 of \cite[\S13]{BC}; Banakh's survey repeats it, in the sharper form quoted in the introduction, as Problem~11.5 of \cite{Banakh}. Related questions are older. In the survey of Banakh, Verbitsky and Vorobets \cite{BVV}, for the central symmetries of a group, Problem~11 (attributed there to R.~I. Grigorchuk) asks for the invariant $\nu(F_2)$. Its Problem~12 defines, for an abelian group $G$, \emph{essential} sets and the least size $\rho(G)$ of one, in our reading a forerunner of the centerpole number. The follow-up survey of Banakh and Protasov \cite{BP} (posted to arXiv in 2009; the arXiv record gives a journal reference of 2001), in its Problem~1.2 (again attributed to Grigorchuk), asks whether $\nu(F_2)$ is finite. \par Earlier results yield three upper bounds for $c^0_2(F_2)$, two of them stated explicitly. The statement of Theorem~1 of Gryshko \cite{Gryshko}, with $X=\{1,a^{\pm1},b^{\pm1}\}$, gives a $2$-centerpole set of $17$ elements, so $c^0_2(F_2)\le17$; Gryshko states the theorem for general groups, and this instance is ours. In \cite[\S13]{BC} (p.~20 of arXiv version~3), just before their Problem~5, Banakh and Chervak write that it follows from the proof of Theorem~1 of Gryshko \cite{Gryshko} that $F_2$ with the discrete topology has $c_2(F_2)\le13$; for a discrete group their $c_2$ is the same invariant as $c^0_2$ here, since a subset of a discrete group is bounded in their sense exactly when it is finite. Banakh's survey \cite[\S11]{Banakh}, quoted in the introduction, improves this to $c^0_2(F_2)\le4$ by analysing the proof of Theorem~1 of Gryshko and Khelif \cite{GK}. The survey gives no proof of this bound. Theorem~1 of \cite{GK} (p.~213) says that if an infinite group has a $2$-colouring with no infinite monochromatic symmetric subset, then the group is either countable locally finite or almost cyclic. It is stated, and proved through Lemmas~1--5 (pp.~213--215), for arbitrary infinite groups. Free groups, and $F_2$ in particular, are not mentioned anywhere in \cite{GK}, and none of the statements of its Theorems~1--5 (pp.~213--219; the last proof ends on p.~220) restricts the centres to a given set: each concerns subsets symmetric with respect to some element (p.~212). \par The device behind our Lemma~\ref{lem:macros}, and the plan of our Section~\ref{sec:upper}, go back to the proof of Theorem~1 of Gryshko \cite[p.~3]{Gryshko}. There the maps $g\mapsto zgz$ with $z\in X^2$, which Gryshko calls elementary passages, keep the colour outside a finite set $F$; the chain $g\to xgx\to yxgxy\to g[x,y]$ gives multiplication by a commutator; and the proof passes from an element $g_0$ to $g_0^{-1}$ by elementary passages outside $F$, which is impossible because $g_0$ and $g_0^{-1}=s_1(g_0)$ have different colours (the case $z=1$ of \cite[p.~2]{Gryshko}). Our odd closed walks carry out this plan in $F_2$. \par The device reappears in the proof of Lemma~1 of Gryshko and Khelif \cite[p.~213]{GK}, who compose the maps $x\mapsto gxg$, $x\mapsto hxh$ and $x\mapsto(hg)^{-1}x(hg)^{-1}$, each of the form $s_z\circ s_1$ (the third also equals $s_1\circ s_{hg}$, since $x\mapsto w^{-1}xw^{-1}$ is $s_1\circ s_w$), to obtain $x\mapsto xghg^{-1}h^{-1}$; the same maps in reverse order give left multiplication by $ghg^{-1}h^{-1}$. This factorisation is ours: Gryshko and Khelif apply their Lemma~1(1) to $g$, $h$ and $(hg)^{-1}$, and to get the centre $ab$ rather than $b^{-1}a^{-1}$ one applies it to $hg$ and inverts the resulting map. So with $g=b$ and $h=a$ these maps use exactly the centres $1$, $a$, $b$ and $ab$. For $F_2$ the proof of Lemma~2 of \cite[pp.~213--214]{GK} already gives (a) with these centres. Take for the $a$ of that lemma our generator $a$, and for its element $b$ of $[G,G]$ the commutator $bab^{-1}a^{-1}=r^{-1}$, which is $ghg^{-1}h^{-1}$ for $g=b$, $h=a$. The set $\{a^{-n}r^{-1}a^n:n\in\Z\}$ is infinite, so the proof of Lemma~2 becomes a proof by contradiction for $F_2$, once a two-colour pigeonhole step, which \cite[p.~214]{GK} leave implicit, passes from their cofinite set $I$ to an infinite subset on which the colour of $a^{2n}$ is constant. It uses sets symmetric with respect to $1$ and $a$ (for $a$, the inverses $\{u:c(u)=c(au^{-1}a)=i\}$ of the sets printed in Lemma~1(1)) and, through Lemma~1(2), right and left multiplication by $r^{-1}$, given by the maps above, whose centres are $1$, $a$, $b$ and $ab$; Lemma~3 of \cite{GK}, where a centre depending on the colouring appears, is not needed. Gryshko and Khelif do not state this consequence. We take this to be the analysis behind the bound of \cite{Banakh}; that is our reading, as \cite{Banakh} gives no details. \par The upper bound in Theorem~\ref{thm:main}(a) is thus not new: it is the bound stated in \cite{Banakh}, and the argument of \cite[Lemmas~1--2]{GK} gives it with the centres $1$, $a$, $b$ and $ab$. Banakh's survey \cite{Banakh} names no set of centres, the paper \cite{GK} does not mention $F_2$ or draw this consequence, and Gryshko's proof uses centres from $X^2$. Our Section~\ref{sec:upper} is a self-contained presentation of this bound for the explicit set $\{1,a,b,ab\}$ by odd closed walks: the lists $P$ and $Q$ of Lemma~\ref{lem:macros} give left multiplication by $r$ and right multiplication by $t$ using only these centres ($\overline P$ is the left multiplication by $r^{-1}$ of \cite{GK} above, and $Q$ is their right multiplication by $r^{-1}$, inverted and conjugated by $T_a$), and our length estimates, Lemmas~\ref{lem:lengths} and~\ref{lem:walkbounds}, keep the walks apart. These are ours only as parts of that presentation; like the argument of \cite{GK}, it needs none of Gryshko's passages that reverse the letters of an element one at a time \cite[p.~3]{Gryshko}. Beyond that presentation, this note adds the matching lower bound of Section~\ref{sec:lower}. \par The phrasing of Problem~11.5 leaves open the values $2$, $3$ and $4$. The value $1$ is excluded trivially: for a single centre $c$, colour the two points of each pair $\{x,s_c(x)\}$ with $x\ne s_c(x)$ differently, so that no infinite $s_c$-invariant set is monochromatic. Theorem~\ref{thm:main}(b), which excludes $2$ and $3$, is, as far as we know, new.
+
+We looked for later work on the question in December 2026. A search of arXiv (all fields) for ``centerpole'' returned only the 2010 preprint of \cite{BC}. On 15 December 2026 OpenAlex listed two works citing \cite{Banakh}: the 2016 paper \cite{PRZ}, which we read in full and which counts symmetric colourings of the finite dihedral groups $D_p$, and a 2016 dissertation. It listed four works citing \cite{GK}, among them the 2007 problem list of the Lviv topological seminar, and six citing \cite{Gryshko}, the latest from 2023, on symmetric perfect colourings. We also searched the web for ``centerpole'' together with ``free group'' and $F_2$, and for the paper of Banakh and Chervak on monochromatic symmetric subsets of large asymptotic dimension that \cite{Banakh} lists as in preparation, and we searched zbMATH Open by title and for papers citing \cite{BC}, \cite{GK} and \cite{Gryshko}. As far as we found, no paper determines $c^0_2(F_2)$, and we found no published version of the announced Banakh--Chervak paper. The search has limits: we did not search MathSciNet or Ukrainian- or Russian-language journals, we did not check the works that Google Scholar lists as citing \cite{Banakh}, and we did not open the 2016 dissertation, the 2007 Lviv problem list, or \cite{Stallings}, which we cite only for the credit that \cite[\S1]{KM} gives it. We cite \cite{GK} from the published version, which we read in full (pp.~212--221). We would be glad to hear of any earlier solution.
+
+\section{Computational Checks}\label{sec:computation}
+
+The proof does not depend on computation. Three Python programs that use only the standard library test finite instances of its steps; they are included as ancillary files together with their outputs, and each was rerun with \texttt{python3 -I} on 9 December 2026 with output identical to the included file (see \texttt{rerun-python3-I-2026-12-09.txt}; that day \texttt{gap-lw-check.py} gained one printed line, the count of distinct elements described below, and its output file was regenerated). They check finite cases only and do not test Theorem~2 of \cite{LW} itself.
+
+The program \texttt{gap\_ub\_check.py} (output \texttt{gap-ub-checks.txt}) checks Section~\ref{sec:upper}. It verifies Lemma~\ref{lem:macros} for $P,\overline P,Q,\overline Q$ on all $1{,}457$ reduced words of length at most $6$ and Lemma~\ref{lem:lengths} for $-12\le i\le12$, $0\le j\le12$. For $n=10,30,90,270$ it builds $\mathcal W_n$ and checks its endpoints, closure, length $20n+1$, absence of loops, the bounds of Lemma~\ref{lem:walkbounds}, and disjointness from the earlier walks; it also extracts simple odd cycles of lengths $165$, $485$, $1{,}445$ and $4{,}325$. A breadth-first search finds a $9$-cycle in $\cG_{\{1,a,b,ab\}}$. The program also counts the $17$ elements of $X^2=\{xy:x,y\in X\}$ for $X=\{1,a^{\pm1},b^{\pm1}\}$, the set of centres that Theorem~1 of \cite{Gryshko} provides for $F_2$ with this $X$, and the $13$ of them other than $a^{\pm2}$ and $b^{\pm2}$ (this choice of $13$ elements is ours; the sources give only the number), the size in the bound $c_2(F_2)\le13$ that \cite{BC} derive from Gryshko's proof (they do not list a set of centres); using only these $13$ centres, it checks left and right multiplication by each of the $8$ nontrivial commutators $[x,y]$ with $x,y\in X$ on all $1{,}457$ words above ($11{,}656$ cases); it also runs exploratory searches for other centre sets. The proof does not use these parts.
+
+The program \texttt{gap-lw-check.py} (output \texttt{gap-lw-check.txt}) tests Lemma~\ref{lem:root} on random instances. With seed $20261208$ it takes $300$ subgroups $H$ of rank two: $240$ generated by two random words conjugated by a common random word (accepted after rejecting two subgroups of lower rank), and $60$ of the form $\langle qa^dq^{-1},qbq^{-1}\rangle$ with $2\le d\le6$. In $175$ of them the base vertex has valence one. It builds their Stallings graphs by folding. For each $H$ it draws $120$ candidates $x$: $80$ random reduced words of $F_2$ of length at most $14$, $20$ random elements of $H$, and $20$ commutators of random elements of $H$ (a commutator that is a proper power in $F_2$ would be replaced by its root; the output shows that this never happened); for the $60$ subgroups of the second kind it adds $qaq^{-1}$, which lies outside $H$ while its $d$-th power lies in $H$. For each of these $36{,}060$ candidates and each $n\in\{1,\dots,6\}$ ($216{,}360$ pairs) it tests whether $x^n\in[H,H]$ and, if so, asserts that $x\in[H,H]$, so a counterexample to the lemma among these pairs would have stopped the program. None occurred. The test is weak: $x\ne1$ and $x^n\in[H,H]$ hold for $35{,}628$ pairs, and in each of them $x$ itself lies in $[H,H]$, so each such $x$ is counted for all six exponents. These pairs come from $5{,}938$ candidates, which are $5{,}899$ distinct words of $F_2$ over the whole run (printed as \texttt{distinct\_x\_with\_nontrivial\_hypothesis}). Elements outside $H$ with a power in $H$ do occur among the candidates: for $418$ pairs, $x\notin H$ and $x^n\in H$, and none of these has $x^n\in[H,H]$. For each of the $5{,}938$ candidates the program also checks the inequalities $1\le e\le\deg\sigma\le-\chi(\Delta)\le1$ from the proof of Lemma~\ref{lem:root} (always with $n=1$, the least exponent for which the hypothesis holds, since each of these candidates lies in $[H,H]$).
+
+The program \texttt{referee\_checks.py} (output \texttt{referee\_checks.txt}) was written by the first Codex referee (see the section on AI use). For the $208$ ordered noncommuting pairs $(u,v)$ of nonempty reduced words of length at most $2$ and the $484$ nonempty reduced words $W$ in $u,v$ of length at most $5$ ($100{,}672$ cases), it confirms that in none of the $86{,}528$ cases where $\iota(W)W$ is nontrivial is it a square in $F_2$, as Proposition~\ref{prop:nooddfix} predicts. It also checks $4{,}913$ instances of the normalisation identity, the sign colouring of the commuting case in a finite window, and the example in the remark after Lemma~\ref{lem:root}.
+
+\section{Formal Verification}\label{sec:lean}
+
+There is no Lean proof of Theorem~\ref{thm:main}. Our proof of the lower bound uses Theorem~2 of Louder and Wilton \cite{LW}, which to our knowledge is not in Mathlib; formalising the proof as written together with \cite{LW} would require Stallings graphs, fibre products and the stacking argument of \cite{LW}. The result therefore rests on the written proof above. The upper bound uses only word combinatorics in $F_2$ and could be formalised with Mathlib's free groups, but we have not done so.
+
+\section*{AI Use and Verification}
+
+A Claude Code session running Claude Opus 5.5 (Anthropic; model as recorded in its transcript) wrote the first account of the proof on 8 December 2026 and set out the lower-bound argument. OpenAI's Codex, running the model gpt-6-astra (as recorded in the job logs), proposed an argument for its key lemma, the root-closure property of Lemma~\ref{lem:root}, from \cite{LW}, and in further jobs the same day checked the definition against the sources, repaired that argument, wrote the proof of the upper bound in Section~\ref{sec:upper}, and assembled the repaired proof from which the proof given here is taken. Codex jobs running gpt-6-astra wrote the three programs of Section~\ref{sec:computation}: the job that wrote the proof of the upper bound wrote \texttt{gap\_ub\_check.py}, the job that repaired the argument for Lemma~\ref{lem:root} wrote \texttt{gap-lw-check.py}, and the first Codex referee wrote \texttt{referee\_checks.py}.
+
+Another Claude Code session running Claude Opus 5.5 (as recorded in its transcript) wrote the first draft of this note on 8 December 2026 (US Central time), copied the three programs into the ancillary files and changed the two lines of \texttt{gap\_ub\_check.py} that say where the proof is. Claude Sonnet 5.5 (Anthropic) wrote the first list of the note's claims and their support and revised the draft on 9 December 2026, and sessions running Claude Opus 5.5 made the later revisions, among them adding the count of distinct elements to \texttt{gap-lw-check.py}. A second Codex referee, running gpt-6-astra, reran the three programs, and a session running Claude Sonnet 5.5 and, after that addition, a session running Claude Opus 5.5 reran them with \texttt{python3 -I} (ancillary file \texttt{rerun-python3-I-2026-12-09.txt}).
+
+Before the note was drafted, two Codex jobs running gpt-6-astra refereed the written proof. The note was then reviewed in several rounds by separate sessions acting as hostile referee, red team and reference checker, running Claude Opus 5.5 and Claude Sonnet 5.5, and a novelty check and literature review by Claude Opus 5.5 found no earlier determination of $c^0_2(F_2)$. Google's Gemini 4 Carbon High then reviewed the paper as a hostile referee and gave the verdict FAIL. Further rounds of sessions running Claude Opus 5.5 and Claude Sonnet 5.5 then reviewed, reference-checked and proof-audited the revised text, including the proofs added after that review. Gemini 4 Carbon High then reviewed two revised versions; the second review, of the text given here apart from release details, gave the verdict PASS. \par The most important findings were an incorrect exponent inequality in the application of \cite{LW} in the first account of the proof, fixed by the repaired proof of Lemma~\ref{lem:root} given here; the credit for the question, which now goes to \cite{BC}; the credit for the device and the plan of the proof of the upper bound, which moved first to \cite{GK} and then to the earlier proof of Gryshko \cite{Gryshko}, with the note's own part of that proof restated to match; the finding, by a red team running Claude Opus 5.5 after the full text of \cite{GK} had been read, that for $F_2$ the proof of Lemmas~1 and~2 of \cite{GK} already gives the upper bound with the centres $1$, $a$, $b$ and $ab$, after which Section~\ref{sec:upper} is described as a self-contained presentation of that bound; and, from the Gemini 4 Carbon High review, a statement about lifts in the proof of Lemma~\ref{lem:root} that holds only for reduced words and is now restricted to them, an inexact description of the sampling in \texttt{gap-lw-check.py}, now corrected, and citations of sources that no check could open, which are now replaced by short proofs and by the open account \cite{KM}, except that \cite{Stallings} is cited for credit only.
+
+Edward Heath Robinson directed the project and takes responsibility for this paper's content and its release. No human has checked the proofs line by line; they were checked by the AI reviews described above. Comments, questions and corrections are welcome as issues at \url{https://github.com/EHRobinson/smac-preprints/issues}.
+
+Every review of this paper, and the fixes it led to, is public in the folder reviews/ of the paper's repository: \url{https://github.com/EHRobinson/smac-preprints/tree/main/papers/centerpole-free-group/reviews}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BVV}
+T.~Banakh, O.~Verbitsky and Ya.~Vorobets,
+\emph{A Ramsey treatment of symmetry},
+Electron. J. Combin. \textbf{7} (2000), R52, \doi{10.37236/1530}.
+
+\bibitem{BP}
+T.~Banakh and I.~Protasov,
+\emph{Symmetry and colorings: some results and open problems},
+arXiv:0901.3356v2, 2009; the arXiv record gives the journal reference Izv. Gomel Univ. Voprosy Algebry 2001, no.~4(17), 5--16.
+
+\bibitem{Banakh}
+T.~Banakh,
+\emph{Symmetry and colorings: some results and open problems, II},
+arXiv:1111.1015v1, 2011.
+
+\bibitem{BC}
+T.~Banakh and O.~Chervak,
+\emph{Centerpole sets for colorings of abelian groups},
+J. Algebraic Combin. \textbf{34} (2011), no.~2, 267--300, \doi{10.1007/s10801-010-0271-3}; arXiv:1003.2588v3.
+
+\bibitem{Gryshko}
+Yu.~Gryshko,
+\emph{Monochrome symmetric subsets in 2-colorings of groups},
+Electron. J. Combin. \textbf{10} (2003), R28, \doi{10.37236/1721}.
+
+\bibitem{GK}
+Yu.~Gryshko and A.~Khelif,
+\emph{Monochrome symmetric subsets of colored groups},
+J. Combin. Theory Ser. A \textbf{112} (2005), no.~2, 212--221, \doi{10.1016/j.jcta.2005.02.002}.
+
+\bibitem{LW}
+L.~Louder and H.~Wilton,
+\emph{Stackings and the W-cycles conjecture},
+Canad.\ Math.\ Bull.\ \textbf{60} (2017), no.~3, 604--612, \doi{10.4153/CMB-2016-078-3}; arXiv:1410.2540v1.
+
+\bibitem{KM}
+I.~Kapovich and A.~Myasnikov,
+\emph{Stallings foldings and subgroups of free groups},
+J. Algebra \textbf{248} (2002), no.~2, 608--668, \doi{10.1006/jabr.2001.9033}; arXiv:math/0202285v1.
+
+\bibitem{Stallings}
+J.~R. Stallings,
+\emph{Topology of finite graphs},
+Invent. Math. \textbf{71} (1983), no.~3, 551--565, \doi{10.1007/BF02095993}.
+
+\bibitem{PRZ}
+J.~Phakathi, D.~Radnell and Yu.~Zelenyuk,
+\emph{The number of symmetric colorings of the dihedral group $D_p$},
+Appl. Math. Inf. Sci. \textbf{10} (2016), no.~6, 2373--2376, \doi{10.18576/amis/100641}.
+
+\end{thebibliography}
+
+\end{document}

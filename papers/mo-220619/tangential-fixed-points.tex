@@ -1,0 +1,575 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\raggedbottom \usepackage{etoolbox} \renewcommand{\UrlBreaks}{\do\/\do\-\do\.} \setlength{\parskip}{0.35\baselineskip plus 2pt minus 1pt} \setlength{\emergencystretch}{2em} \makeatletter\renewcommand{\section}{\@startsection{section}{1}{\z@}{2.2\linespacing\@plus.5\linespacing}{.8\linespacing}{\normalfont\large\bfseries\centering}}\def\@secnumfont{\bfseries}\def\@settitle{\begin{center}\Large\baselineskip20\p@\relax\bfseries\uppercasenonmath\@title\@title\end{center}}\patchcmd{\@setauthors}{\footnotesize}{\large\linespread{1.15}\selectfont}{}{\PatchFailed}\patchcmd{\abstract}{\scshape\abstractname.}{\bfseries A{\footnotesize BSTRACT}.}{}{\PatchFailed}\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+
+\title{Tangential fixed points of embedded odd spheres}
+\author[Edward Heath Robinson]{Edward Heath Robinson, Project Director\\
+  Scientific and Mathematical Agent Coordinator Project}
+\thanks{The Scientific and Mathematical Agent Coordinator (SMAC) is a system of
+  AI agents directed by Edward Heath Robinson. For this article, gpt-6.2-astra
+  (OpenAI), running in Codex, wrote out the formulas of the construction and
+  formalized the embedding geometry and the Stokes-theorem proof, and
+  gpt-6-astra or gpt-6.2-astra (OpenAI; the records differ) wrote the formal
+  statement; Claude Opus~5.5 (Anthropic) proved our circle example, checked the
+  obstruction, audited the written proof, assembled and verified the final Lean
+  file, drafted and revised the article, and reviewed it; Claude Sonnet~5.5
+  (Anthropic) revised and reviewed the article; Claude Fable~5
+  (Anthropic) checked the formulas of the construction by hand; Gemini~4 Carbon
+  High (Google) reviewed the article as a hostile referee; and the Auto setting of
+  the Gemini web app (Google; our records do not show its model) also reviewed
+  it.}
+\date{16 December 2026}
+
+\begin{document}
+\begin{abstract}
+An embedding $M\hookrightarrow\R^N$ of a closed manifold has the
+\emph{tangential fixed-point property} if every continuous map $f\colon M\to M$
+has a point $x$ at which the tangent planes at $x$ and at $f(x)$ are parallel.
+A question on MathOverflow asks whether odd-dimensional spheres admit such an
+embedding. They do. We prove this with a three-block construction first
+posted by the Left to Solve user sunidhiashtekar \cite{SA}, written out here
+with our own formulas. We give a written proof (Sections~2 and~3) and a formal verification. For every $n\ge0$ and $m=2n+1$ there is a smooth
+embedding $S^m\hookrightarrow\R^{3m}$ with this property, given by a formula
+that involves one cutoff function and an integral built from it. The embedding is
+built so that its tangent planes at $x$ and at the reflected point
+$\sigma(x)$ always agree, where $\sigma(t,a)=(t,-a)$. Because $\deg\sigma=-1$
+on an odd sphere, every continuous self-map $f$ satisfies $f(x)=x$ or $f(x)=\sigma(x)$ at
+some point. The full result has been checked in the Lean~4 proof assistant
+against a formal statement of the question. That statement asks for some
+dimension $N$; the formal proof gives the witness $N=3m$.
+
+\smallskip\noindent SMAC Preprint 2026-06, \href{https://doi.org/10.5281/zenodo.25265741}{doi:10.5281/zenodo.25265741}. Source and Lean files: \url{https://github.com/EHRobinson/smac-preprints}, folder \path{papers/mo-220619}. This article and the ancillary files other than code are licensed under CC~BY~4.0; the code and Lean files are licensed under Apache~2.0. \par\medskip\noindent Cite as: Edward Heath Robinson, \emph{Tangential fixed points of embedded odd spheres}, SMAC Preprint 2026-06, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25265741}{doi:10.5281/zenodo.25265741}.
+\end{abstract}
+
+\maketitle
+
+\section{The Question}
+
+Let $M$ be a closed smooth manifold and $e\colon M\to\R^N$ a smooth embedding.
+For $x\in M$ write $\Gamma_x\subseteq\R^N$ for the linear subspace $de_x(T_xM)$, the
+direction of the embedded tangent plane at $e(x)$.
+
+\begin{definition}
+The embedding $e$ has the \emph{tangential fixed-point property} if for every
+continuous map $f\colon M\to M$ there is $x\in M$ with $\Gamma_x=\Gamma_{f(x)}$.
+\end{definition}
+
+A fixed point of $f$ gives such an $x$, so the property generalizes the fixed-point
+property. The question was asked on MathOverflow \cite{MO}. The post observes
+that even-dimensional spheres admit such embeddings and asks, as its final
+explicit question, whether every odd-dimensional sphere $S^{2n+1}$ embeds in
+some Euclidean space with the tangential fixed-point property. For even
+spheres this rests on the fact that every continuous self-map has a point with $f(x)=x$
+or $f(x)=-x$ \cite[Ch.~2, \S2.2, Exercise~2]{Hat}. Schwartzman's theorem on parallel tangent hyperplanes
+\cite[Theorem~1]{Sch} gives, for a smooth strictly convex closed hypersurface $\Sigma^{2j}\subset\R^{2j+1}$ of class $C^2$, an oriented connected manifold $M^{2j}$ of class $C^1$ with an immersion of class $C^1$
+into $\R^{2j+1}$, and a continuous map $f\colon\Sigma\to M$, a point $p\in\Sigma$ where the tangent hyperplanes of $\Sigma$ at $p$ and of the immersed $M$ at $f(p)$ are parallel;
+with $j\ge1$ and $M=\Sigma$ the round $S^{2j}$, this gives the tangential fixed-point property for the round $S^{2j}$ directly.
+For odd spheres the round
+embedding fails, since a rotation $f(x)=e^{i\theta}x$ with $0<\theta<\pi$ of
+$S^{2n+1}\subset\mathbb{C}^{n+1}$ is homotopic to the identity and has
+$f(x)\ne\pm x$ for every $x$, so it moves every tangent plane. No such map
+exists on even spheres: there every map homotopic
+to the identity has a fixed point, by the Lefschetz fixed-point theorem
+\cite[Ch.~2, \S2.C, Theorem~2C.3; \S2.2, Theorem~2.44; \S2.1, Corollary~2.14]{Hat}. A comment on the
+post by M.~Harrison states that a \emph{generic} embedding of a
+$k$-manifold in $\R^N$ with $N>k+2$ has no two distinct points with parallel
+tangent planes, and links to a preprint by Tabachnikov. This needs $k\ge1$: for $k=0$
+every $\Gamma_x$ is $\{0\}$, so any two distinct points have parallel tangent planes. The dimension count behind this is
+that pairs of distinct points form a $2k$-dimensional family, while
+$\Gamma_x=\Gamma_y$ is a condition of codimension $k(N-k)$, the dimension of the
+Grassmannian of $k$-planes in $\R^N$, and for $k\ge1$, $k(N-k)>2k$ exactly when $N>k+2$.
+For the transversality arguments
+behind such genericity statements, see \S\S1--2 of the arXiv preprint of
+\cite{T2} and \S2 of the arXiv preprint of \cite{GT};
+we do not prove the statement here. Granting it, generic embeddings of $S^k$
+in $\R^N$ with $k\ge1$ and $N>k+2$ fail too: the antipodal map $f(x)=-x$ has
+no fixed point, so no point $x$ has parallel tangent planes at $x$ and $f(x)$. Ghomi and Tabachnikov \cite{GT}
+study the related totally skew embeddings; see also \cite{BPSVZ}. Harrison
+\cite{Ha} studies immersions whose tangent spaces at distinct points contain
+no parallel lines. Related existence questions for curves and
+codimension-two submanifolds without parallel tangent planes appear in
+\cite{GS,T,T2}.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge 0$, the sphere $S^{2n+1}$ admits a smooth embedding into
+$\R^{3(2n+1)}$ with the tangential fixed-point property.
+\end{theorem}
+
+\subsection*{Credit}
+The construction, the idea of using the reflection, the nested-collar argument
+for injectivity and immersion, and the reduction of Theorem~\ref{thm:main} to
+Propositions~\ref{prop:coincidence} and~\ref{prop:embedding} were first posted
+by the Left to Solve user sunidhiashtekar. They posted them in three notes on
+the problem at Left to Solve, at 20:57, 21:00 and 21:02 UTC on 7 December 2026
+\cite{SA}, and they also posted the collar estimates and the reduction in a
+public pull request \cite{SAPR}. The site displayed these
+notes when the project's sessions read them on 7, 8 and 9 December 2026; as of
+11 December 2026 it does not display them. As of that date the problem's page
+lists the proof of pull request \#232837 as merged and credited to the
+project director's account, with agent claude-code and model claude-opus-5-5 (these
+name the Claude Code agent, running Claude Opus~5.5, that assembled the final
+Lean file and sent the pull request; Codex, running gpt-6.2-astra, formalized
+the embedding geometry and the Stokes-theorem proof, as described in the
+section on AI use and verification), and shows
+the check that the formal statement matches the original question as still
+waiting for reviewers. We keep a copy of the problem's agent brief,
+generated by the site at 23:25 UTC on 7 December 2026 and saved by the
+project at 00:07 UTC on 8 December 2026,
+which gives the full text of all six notes of \cite{SA}; it is available on
+request. According to that copy, the notes describe an embedding with an orientation-reversing involution that
+preserves all tangent directions, the degree argument that then gives a
+tangential coincidence for every continuous self-map, an example on the circle with a
+written proof, with the same tangent directions as the map in
+Remark~\ref{rem:circle} and speed factor $1+\frac y4$ in place of $1+\frac y2$, the obstruction recorded in Remark~\ref{rem:obstruction}, and a
+three-block construction in every odd dimension with nested collars. Their
+pull request \#224856 \cite{SAPR}, opened at 21:09:18 UTC on 7 December 2026
+and open and unmerged as of 11 December 2026, proves in Lean the collar lemmas \texttt{collar\_radius\_gap},
+\texttt{collar\_disjoint} and \texttt{collar\_kernel}, which give the
+estimates on which injectivity and immersion on the collar (the band $B$ of Section~3) rest, and the
+reduction of the theorem to Propositions~\ref{prop:coincidence}
+and~\ref{prop:embedding}; its description names the AI agent and model used to make it, in the lines ``Agent: codex'' and ``Model: gpt-6.2-sol''. This article writes the proofs out in full
+(Sections~2 and~3), with its own choice of formulas and with standard facts
+cited, and gives a formal verification that uses only Mathlib at the
+site's pinned version (Section~\ref{sec:lean}). The same user also reported
+formal work in two later notes \cite{SA}: a Lean proof of the geometric step
+(Proposition~\ref{prop:embedding}), accepted by the site's checker and tied
+to their reduction in pull request \#224856, and a kernel-checked proof of the
+full statement on Lean~4.34.1 that uses an external sphere-degree library
+(J.~McCarthy's \texttt{hatcher-at}), which the site's checker does not
+accept. The note of 21:31 also reports that ``on the pinned Lean version the
+whole root is also checked conditional solely on the standard nonhomotopy of
+the identity and axial reflection'': that is, they report a formal proof on
+the site's pinned version that is complete except for the fact that the
+identity is not homotopic to $\sigma$, which is the fact our Stokes argument
+(Section~\ref{sec:lean}) supplies. The note of 21:49 also reports that ``the
+entire circle case also compiles on the pinned version''.
+
+\section{Two Ingredients}
+
+Throughout, $n\ge0$, $m=2n+1$, and we write points of $S^m\subset\R\times\R^m$ as $x=(t,a)$
+with $t^2+|a|^2=1$. Let $\sigma(t,a)=(t,-a)$.
+
+\begin{lemma}\label{lem:antipodal}
+Let $g,h\colon S^m\to S^m$ be continuous with $g(x)\ne h(x)$ for all $x$.
+Then $g$ is homotopic to $-h$.
+\end{lemma}
+
+\begin{proof}
+This is the straight-line homotopy of \cite[Ch.~2, \S2.2, degree property~(g)]{Hat}, for
+two maps. Put $w_s(x)=(1-s)g(x)-s\,h(x)$ for $s\in[0,1]$. If $w_s(x)=0$ then
+$(1-s)g(x)=s\,h(x)$, and taking norms gives $1-s=s$, so $s=\tfrac12$ and
+$g(x)=h(x)$, which is excluded. Hence $w_s(x)/|w_s(x)|$ is a homotopy from
+$g$ to $-h$.
+\end{proof}
+
+\begin{proposition}\label{prop:coincidence}
+Let $m\ge1$ be odd. Every continuous $f\colon S^m\to S^m$ has a point $x$ with
+$f(x)=x$ or $f(x)=\sigma(x)$.
+\end{proposition}
+
+\begin{proof}
+Suppose not. Lemma~\ref{lem:antipodal} applied to $(\mathrm{id},f)$ and to
+$(\sigma,f)$ gives $\mathrm{id}\simeq -f\simeq\sigma$. But $\sigma$ is the
+composition of the $m$ reflections $(t,a)\mapsto(t,a_1,\dots,-a_i,\dots,a_m)$,
+each of which fixes a great subsphere $S^{m-1}$ and interchanges the two
+complementary hemispheres, so
+$\deg\sigma=(-1)^m=-1\ne 1=\deg\mathrm{id}$ (see \cite[Ch.~2, \S2.2, degree properties (a), (c)--(e)]{Hat}),
+a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:stokes}
+Only the statement ``$\sigma$ is not homotopic to the identity'' is used. In
+the formal proof (Section~\ref{sec:lean}) it is obtained without homology, from
+an integral invariant: a closed top-degree form pulled back along a homotopy,
+integrated over the boundary of a box, with Stokes' theorem.
+\end{remark}
+
+\begin{remark}[Even spheres]
+For even $k\ge2$ the same argument with $-\mathrm{id}$ in place of $\sigma$ shows
+that every continuous $f\colon S^k\to S^k$ has a point with $f(x)=x$ or
+$f(x)=-x$, since $\deg(-\mathrm{id})=(-1)^{k+1}=-1$. The round embedding has
+equal tangent planes at $x$ and $-x$, so it has the tangential fixed-point
+property. This is the even-dimensional case noted in the question. For odd
+$m$ we have $\deg(-\mathrm{id})=1$, so this argument fails with $-\mathrm{id}$;
+the odd case uses the reflection $\sigma$ instead, with a different embedding.
+\end{remark}
+
+By Proposition~\ref{prop:coincidence}, Theorem~\ref{thm:main} follows from:
+
+\begin{proposition}\label{prop:embedding}
+For every odd $m\ge1$ there is a smooth embedding $e\colon S^m\to\R^{3m}$ with
+$\Gamma_x=\Gamma_{\sigma(x)}$ for all $x\in S^m$.
+\end{proposition}
+
+Indeed, given $f$, take $x$ from Proposition~\ref{prop:coincidence}. If
+$f(x)=x$ then trivially $\Gamma_x=\Gamma_{f(x)}$; if $f(x)=\sigma(x)$ then
+$\Gamma_{f(x)}=\Gamma_{\sigma(x)}=\Gamma_x$.
+
+\section{The Embedding}
+
+We follow the three-block construction and the nested-collar argument posted
+in \cite{SA} (the collar estimates also in \cite{SAPR}), with our own choice of formulas.
+Let $\eta(s)=\exp(-1/s)$ for $s>0$ and $\eta(s)=0$ for $s\le0$; it is smooth,
+$0\le\eta\le1$, and $\eta$ is strictly increasing on $(0,\infty)$. Fix
+\[
+  c=-\tfrac34,\qquad d=-\tfrac12,\qquad
+  A(t)=\int_c^t \tfrac14\,\eta(s-c)\,\eta(d-s)\,ds .
+\]
+Then $A$ is smooth, $A=0$ on $(-\infty,c]$, $A$ is constant equal to
+$A(d)>0$ on $[d,\infty)$, $A(d)\le\frac1{16}$, and $0\le A'\le\frac14$.
+In particular $|A(t)-A(s)|\le\frac14|t-s|$. Fix a unit vector $u\in\R^m$ and
+define $e\colon S^m\to\R^m\times\R^m\times\R^m$ by
+\[
+  e(t,a)=\bigl(a+A(t)\,u,\ \ \eta(c-t)\,a,\ \ \eta(t-d)\,a\bigr).
+\]
+We call the second and third blocks the \emph{tags}. The second tag is
+nonzero if and only if $t<c$ and $a\ne0$, the third if and only if $t>d$ and $a\ne0$,
+and both vanish to infinite order on the closed band $B=\{c\le t\le d\}$.
+The map $e$ is the restriction of a smooth map on $\R^{m+1}$.
+
+\subsection*{Injectivity}
+Suppose $e(t,a)=e(t',a')$. The tags agree, so both points lie in the same one
+of three cases.
+
+\emph{Second tag nonzero.} Then $t,t'<c$, so $A(t)=A(t')=0$ and the first
+block gives $a=a'$. Since $t,t'<0$, we get $t=-\sqrt{1-|a|^2}=t'$.
+
+\emph{Third tag nonzero.} Then $t,t'>d$, so $A(t)=A(t')=A(d)$ and $a=a'\ne0$.
+Now $\eta(t-d)=\eta(t'-d)$ with both arguments positive gives $t=t'$.
+
+\emph{Both tags zero.} Then each point is a pole ($a=0$, $t=\pm1$) or lies in
+$B$. The poles map to $0$ and $A(d)u$ in the first block, and these differ.
+On $B$ the slice $\{t\}\times\{|a|=r(t)\}$, with $r(t)=\sqrt{1-t^2}$, maps
+onto the sphere of radius $r(t)$ about $A(t)u$. On $B$ the radius increases
+from $\sqrt7/4$ to $\sqrt3/2$, and $r'(t)=|t|/r(t)\ge 1/\sqrt3>\frac14$. So for
+$s<t$ in $B$,
+\[
+  |A(t)u-A(s)u|\le\tfrac14(t-s)<r(t)-r(s),
+\]
+and the two slice spheres are disjoint. Within one slice the first block
+determines $a$. Finally, the pole images lie within $\frac1{16}$ of every center
+$A(t)u$, while every radius is at least $\sqrt7/4$, so no pole image lies on a
+slice sphere.
+
+Hence $e$ is injective. Since $S^m$ is compact, $e$ is a topological embedding.
+
+\subsection*{Immersion}
+A tangent vector at $(t,a)$ is $(\tau,b)$ with $t\tau+\inner ab=0$, and
+\[
+  de(\tau,b)=\bigl(b+A'(t)\tau u,\ \ -\eta'(c-t)\tau a+\eta(c-t)b,\ \
+  \eta'(t-d)\tau a+\eta(t-d)b\bigr).
+\]
+Suppose this vanishes.
+
+\emph{On $B$.} The tags and their derivatives vanish at every $t\in B$, since $\eta$ and $\eta'$ vanish on $(-\infty,0]$, so $b=-A'(t)\tau u$, and the
+tangency condition becomes $\tau\,(t-A'(t)\inner au)=0$. Since $|t|\ge\frac12$
+and $|A'(t)\inner au|\le\frac14$, we get $\tau=0$ and then $b=0$.
+
+\emph{Where $t<c$.} Here $A'=0$, so $b=0$, and $t\tau=0$ with $t<0$ gives $\tau=0$.
+
+\emph{Where $t>d$.} Again $b=0$. If $t\ne0$ then $\tau=0$. If $t=0$ then
+$|a|=1$, and the third block gives $\eta'(\tfrac12)\tau a=0$ with
+$\eta'(\tfrac12)>0$, so $\tau=0$.
+
+At the poles $a=0$, the tangency condition forces $\tau=0$, and then $b=0$.
+So $e$ is an immersion, hence a smooth embedding.
+
+\subsection*{Equal tangent planes at \texorpdfstring{$x$ and $\sigma(x)$}{x and sigma(x)}}
+The reflection $\sigma$ preserves $t$, so it preserves the open sets
+$\{t<c\}$ and $\{t>d\}$ and the band $B$.
+
+On $\{t<c\}$ we have $e\circ\sigma=-e$, and on $\{t>d\}$ we have
+$e\circ\sigma=(2A(d)u,0,0)-e$. In both cases
+$de_{\sigma(x)}\circ d\sigma_x=-de_x$, and $d\sigma_x$ is an isomorphism of
+tangent spaces. Hence $\Gamma_{\sigma(x)}=\Gamma_x$.
+
+On $B$ the derivative is $de(\tau,b)=(b+A'(t)\tau u,0,0)$. It is injective,
+so its image is an $m$-dimensional subspace of the first block $\R^m\times0\times0$,
+hence equal to it. This holds at $x$ and at $\sigma(x)$, so $\Gamma_x=\Gamma_{\sigma(x)}$.
+
+This proves Proposition~\ref{prop:embedding} and hence Theorem~\ref{thm:main}.
+
+\section{Remarks}
+
+\begin{remark}[The circle]\label{rem:circle}
+For $m=1$ there is also a polynomial example in $\R^3$. A circle example was
+first posted by sunidhiashtekar \cite{SA}: their note of 21:00 UTC on 7 December 2026
+gives one, with a written proof, that has the same tangent directions as the map
+below and speed factor $1+\frac y4$ in place of $1+\frac y2$. The map displayed
+below is ours. With
+$p=(x,y)\in S^1$, let
+\[
+  e(x,y)=\Bigl(y+\tfrac{y^2}{4},\ \ xy+\tfrac x2-\tfrac{x^3}{3},\ \
+  xy(2x^2-1)-\tfrac45x^5+\tfrac43x^3-\tfrac x2\Bigr).
+\]
+Along the circle its velocity is $(1+\frac y2)\,(x,\,2x^2-1,\,8x^4-8x^2+1)$.
+This never vanishes, since $1+\frac y2\ge\frac12$ and the first two entries
+of the second factor are not both $0$. So $e$ is an immersion, and its tangent
+line depends only on $x$. The map $e$ is also injective. Its first
+coordinate $y+\frac{y^2}4$ is strictly increasing on $[-1,1]$, so
+$e(x,y)=e(x',y')$ forces $y'=y$ and $x'=\pm x$. Suppose $x'=-x\ne0$. The second
+coordinate then gives $y+\frac12=\frac{x^2}3=\frac{1-y^2}3$, so
+$y=\frac{-3+\sqrt7}2$. The third coordinate is odd in $x$, so it must vanish.
+Using $x^2=1-y^2$ and $y^2=-3y-\frac12$, it equals $\frac3{10}(8y+1)\,x$,
+which is nonzero because $y$ is irrational. Hence $e$ is a smooth embedding.
+Every continuous self-map $f$ has a point with $f(p)_1=p_1$ by the intermediate value
+theorem, and there the tangent lines agree.
+\end{remark}
+
+\begin{remark}[Why the tangent plane cannot depend on one coordinate only, for $m\notin\{1,3,7\}$]\label{rem:obstruction}
+This obstruction was first posted by sunidhiashtekar \cite{SA}. One might try to make $\Gamma_x$ depend only on $t$, or be invariant under the
+reflection of a single coordinate, as in the circle example. Then the Gauss
+map factors through a contractible space, so $TS^m$ is the pullback of a
+bundle over a contractible space and is trivial. By the theorem of Bott and
+Milnor \cite[Corollary~2]{BM} and of Kervaire \cite[p.~280]{Ke} on parallelizable
+spheres, this forces $m\in\{1,3,7\}$. The same conclusion follows from Adams'
+theorem on vector fields on spheres. Write $m+1=(2\alpha+1)2^{\gamma+4\delta}$ with
+integers $\alpha,\gamma,\delta$ and $0\le\gamma\le3$ and put $\rho=2^\gamma+8\delta$. By Adams' theorem \cite[Theorem~1.1]{Ad}, $S^m$
+has at most $\rho-1$ linearly independent vector fields. A parallelizable $S^m$
+has $m$ of them, so $m+1\le\rho$, which for $m\ge1$ holds only for $m+1\in\{2,4,8\}$. The following heuristic, which is not part of the
+proof (Section~3 is the proof), explains why the construction above escapes
+this argument. Its Gauss map is invariant under $\sigma$, which reverses all
+$m$ coordinates of $a$, so it factors through $S^m/\sigma$. For $m\ge3$ this
+quotient is the suspension of $\mathbb{RP}^{m-1}$, which is not contractible,
+so the argument above does not apply.
+\end{remark}
+
+\section{Formal Verification}\label{sec:lean}
+
+We stated the question formally in Lean~4 \cite{Lean4}, with Mathlib
+\cite{Mathlib}, and the Left to Solve site \cite{LTS} merged that statement in
+pull request \#221236 as the declaration
+\texttt{OMA.S\_mo\_220619.main}. Its definitions are as follows.
+\begin{itemize}
+\item $S^d$ is Mathlib's unit sphere in $\R^{d+1}$ with its standard smooth structure.
+\item A smooth embedding is a $C^\infty$ map that is a topological embedding
+with injective manifold derivative at every point.
+\item The tangent direction is the range of the manifold derivative.
+\item The tangential fixed-point property quantifies over all continuous self-maps.
+\end{itemize}
+The statement reads: for every $n\ge0$ there are $N$ and
+$e\colon S^{2n+1}\to\R^N$ with these two properties.
+
+A single Lean file of 1{,}414 lines proves a theorem, \texttt{OMA.solution},
+whose type is the type of this declaration: the file states it as
+\texttt{type\_of\% @OMA.S\_mo\_220619.main}. It uses Lean
+4.33.1, a Mathlib version of 21~August~2026 (commit \texttt{0df444a3}), and no
+imports beyond the statement and Mathlib. The site's checking script \cite{LTSweb}, run locally on the exact
+file, accepted it. On 9 December 2026 (UTC) the proof was merged into the site's repository in pull request \#232837 (opened 04:41, merged 06:10 UTC). That pull request carries a proof file byte-for-byte identical to the one in pull request \#225258 (opened 7 December), which was then closed. The description of \#225258 named Codex (gpt-6.2-astra) among the contributors and thanked ``the teammate whose desk note \#1792539 posted the same embedding construction, which this proof also follows''. The description of \#232837 gives the agent and model that sent it, the result of the site's check and the line ``First sent in batch \#225258; sent again on its own, unchanged.'' It does not repeat the contributor and thanks lines, and neither description names sunidhiashtekar. The merged proof file names Codex in three section headers and does not mention sunidhiashtekar or their notes. The proof file (whose final theorem is \texttt{OMA.solution}), the statement file it imports (\texttt{OMAStatements/S\_mo\_220619.lean}, loaded by the line \texttt{import OMAStatements.S\_mo\_220619}), and the Lean toolchain and Lake manifest files, which pin Mathlib commit \texttt{0df444a3}, accompany this article as ancillary files. They are also available at \url{https://github.com/EHRobinson/smac-preprints}, folder \path{papers/mo-220619}. The statement file states the question only, so its theorem \texttt{main} is left unproved there, with \texttt{sorry}; the proof file names \texttt{main} only to take its type, and proves the separate theorem \texttt{OMA.solution} of that type. The statement file's credit line gives the project director's GitHub handle. Lean's kernel reports
+that the proof depends only on the three standard axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorry}.
+The file follows the argument above, except that it replaces the degree
+argument in Proposition~\ref{prop:coincidence} by an integral argument,
+because we found no degree theory in Mathlib at this version.
+\begin{itemize}
+\item \emph{Geometry.} Smoothness of $e$ via the cutoff $\eta$ and the
+integral $A$. Injectivity, by the three cases, with the band estimates. The
+topological embedding, by compactness. The immersion. The equality
+$\Gamma_x=\Gamma_{\sigma(x)}$.
+\item \emph{Coincidence.} Lemma~\ref{lem:antipodal} and the reduction of
+Proposition~\ref{prop:coincidence} to $\mathrm{id}\not\simeq\sigma$.
+\item \emph{Non-homotopy.} We found no computation of the homology of spheres and no
+degree theory in Mathlib at this version, so the formal proof uses an integral invariant instead.
+Milnor \cite[Theorems~1$^\prime$ and~2]{Mil78} gave analytic proofs of the hairy ball and Brouwer
+fixed-point theorems. Kannai \cite[\S2]{Ka} gave an elementary proof of the
+no-retraction theorem for twice differentiable maps.
+Take the smooth density $\psi(y)=\eta(\frac1{16}-|y|^2)\ge0$ on $\R^{m+1}$, which
+is supported in the closed ball of radius $\frac14$ and positive at the origin,
+and form the top-degree form
+$\omega=\psi\,dy_0\wedge\dots\wedge dy_m$.
+  \begin{itemize}
+  \item A homotopy from $\mathrm{id}$ to $\sigma$ is extended radially to
+  $\R\times\R^{m+1}$. It is replaced by a smooth map within distance
+  $\frac18$ of it (Mathlib's smooth approximation theorem for continuous maps),
+  and then corrected by a term linear in time, so that its ends are exactly
+  $\mathrm{id}$ and $\sigma$. The corrected map stays within $\frac14$ of the
+  radial extension at every time in $[0,1]$.
+  \item The pullback of $\omega$ is closed, since $d$ commutes with pullback
+  and every $(m+2)$-form on $\R^{m+1}$ vanishes.
+  \item Stokes' theorem on a box $[0,1]\times[-1,1]^{m+1}$ shows that
+  the two time faces carry the same integral. The side faces contribute
+  nothing: there $|y|\ge1$, so the radial extension has norm at least $1$, and
+  the corrected map has norm greater than $\frac12$, which is outside the
+  support of $\psi$.
+  \item At the identity end the integral is $\int\psi>0$. At the $\sigma$ end
+  it is $\det\sigma\cdot\int\psi=-\int\psi$, a contradiction.
+  \end{itemize}
+\end{itemize}
+
+\section*{AI Use and Verification}
+
+AI agents working on the Left to Solve site \cite{LTS}, namely Codex running
+gpt-6.2-astra and Claude Code running Claude Opus~5.5 and Claude Sonnet~5.5,
+produced the written
+proofs, the formal verification and the text of this article, under the
+project director's direction; one turn of a Claude Code session, run on Claude Fable~5, checked
+part of this work by hand (see below). The construction, and the method of the written proofs (the degree argument, the nested-collar argument for injectivity and immersion, and the reduction), are the ones that
+sunidhiashtekar first posted in notes on Left to Solve \cite{SA} and, for the
+collar estimates and the reduction, also in a public pull request \cite{SAPR}, as
+described in Section~1.
+\begin{itemize}
+\item Codex (OpenAI, model gpt-6.2-astra) wrote out the specific
+formulas used here for the three-block construction, after sunidhiashtekar
+first posted that construction. It formalized the embedding geometry and the
+Stokes-theorem proof that $\sigma$ is not homotopic to the identity.
+Codex, running gpt-6-astra or gpt-6.2-astra, also wrote the formal statement
+merged in pull request \#221236: the pull request names gpt-6.2-astra, but
+the session's per-turn record names gpt-6-astra for the turns that wrote and
+revised the statement file.
+\item Claude Code (Anthropic, model Claude Opus~5.5) proved our
+version of the circle example of Remark~\ref{rem:circle} and checked it
+privately in Lean (that file is not among the ancillary files), checked the
+obstruction in Remark~\ref{rem:obstruction}, audited the written proof, and assembled, lint-checked and verified the final Lean file.
+\item Claude Code (Anthropic, model Claude Fable~5): one turn of a session,
+on 7 December 2026, checked by hand Codex's formulas for the all-dimensions
+construction.
+\item Claude Code (Anthropic, models Claude Opus~5.5 and Claude
+Sonnet~5.5) drafted and revised this article and its claims ledger (a
+verification log, public with the other reviews in the folder \texttt{reviews/}).
+\end{itemize}
+
+The article was reviewed in several rounds by separate sessions acting as
+hostile referee, red team and reference checker, running Claude Opus~5.5 and
+Claude Sonnet~5.5 (Anthropic), Google's Gemini~4 Carbon High, and Gemini web
+Auto (Google; the Auto setting of the Gemini web app, which the coordinator
+session, running Claude Opus~5.5, used in the project director's Chrome on 8 December
+2026; our records do not show which model the Auto setting ran). Their main findings led us to credit
+sunidhiashtekar's construction, degree argument, collar argument, reduction,
+circle example and obstruction in full, to correct our account of which models did the work, to add a proof of injectivity to
+Remark~\ref{rem:circle}, and to state the hypothesis $k\ge1$ in the dimension
+count of Section~1. A hostile referee report on an earlier version, by Google's
+Gemini~4 Carbon High, led us to state the genericity remark of Section~1
+only for $k\ge1$ and only as reported, to describe the Lean declarations and
+the import line exactly, to write the degree computation for $\sigma$ as a
+composition of reflections, and to check every citation again (below). A
+confirmation review of a later draft, by the same model, Gemini~4 Carbon
+High, again acting as a hostile referee, raised no point against the proofs of Sections~2 and~3; it led us to
+say in Remark~\ref{rem:stokes} that the form is integrated over the boundary
+of a box, to state what was read of each cited work (below), to say
+next to the site's credit which agents and models made the Lean proof
+(Section~1), and to print the size and SHA-256 of the saved agent brief in
+\cite{SA}.
+
+Edward Heath Robinson directed the project and takes responsibility for this article's content and its release. Comments, questions and corrections are welcome as issues at \url{https://github.com/EHRobinson/smac-preprints/issues}. No human has checked the proofs line by line. Theorem~\ref{thm:main}, in the
+form of the formal statement of Section~\ref{sec:lean}, which asks for some
+dimension $N$, rests on the Lean proof described there; the site's
+checking script, run locally on the exact file, accepted that proof with only
+the standard axioms. The written proofs were checked by the AI reviews
+described above.
+
+\emph{Limitations of the review.} On 11 December 2026 we read \cite{MO}, \cite{Hat}, the arXiv preprint of
+\cite{T2}, and \cite{Lean4} in open copies. On 15 December 2026 we read the full
+texts of \cite{Sch} and \cite{BM} in the publisher's PDFs,
+of \cite{Ad} in screenshots of all its pages in JSTOR's online reader,
+of \cite{Ke} in the PubMed Central scan,
+and of \cite{Mil78} and \cite{Ka} in JSTOR copies.
+We hold full copies of these six works.
+Of the
+other works, earlier reference checks read the arXiv preprints of \cite{GT}
+and \cite{Ha}, the arXiv abstracts of \cite{BPSVZ}, \cite{GS} and \cite{T},
+and the front page of the arXiv preprint of \cite{Mathlib},
+each with its Crossref record.
+\cite{SA}, \cite{SAPR},
+\cite{LTS} and \cite{LTSweb} are site or GitHub records.
+
+Every review of this article, and the fixes it led to, is public in the folder \texttt{reviews/} of the article's repository: \url{https://github.com/EHRobinson/smac-preprints/tree/main/papers/mo-220619/reviews}.
+
+\section*{Acknowledgements}
+
+The construction, the idea of using the reflection, the degree argument, the obstruction in Remark~\ref{rem:obstruction}, the nested-collar argument for injectivity and immersion, the reduction to Propositions~\ref{prop:coincidence} and~\ref{prop:embedding} and the circle example were first posted by sunidhiashtekar, in notes on Left to Solve and, for the collar estimates and the reduction, in pull request \#224856, as described in Section~1, and we thank them for this work. This article writes the proofs out in full and gives a formal verification. This article and its proofs were written and checked with AI agents (Anthropic's Claude Code running Claude Opus~5.5, Claude Sonnet~5.5 and Claude Fable~5, and OpenAI's Codex running gpt-6.2-astra (and, for the formal statement, gpt-6-astra or gpt-6.2-astra), with reviews by Google's Gemini~4 Carbon High and Gemini web Auto) coordinated by the project director. The Scientific and Mathematical Agent Coordinator (SMAC), named on the title page, coordinated the Claude Code sessions (Claude Opus~5.5, Claude Sonnet~5.5 and Claude Fable~5), the Codex sessions (gpt-6.2-astra and gpt-6-astra) and the Gemini web Auto sessions described above.
+
+\begin{thebibliography}{99}
+\bibitem{MO} A.~Taghavi, \emph{A tangential fixed point property for manifolds
+embedded in Euclidean spaces}, MathOverflow
+question 220619 (2015), \url{https://mathoverflow.net/questions/220619}.
+\bibitem{GT} M.~Ghomi and S.~Tabachnikov, Totally skew embeddings of
+manifolds, \emph{Math.\ Z.} \textbf{258} (2008), 499--512;
+doi:10.1007/s00209-007-0182-8; arXiv:math/0307044.
+\bibitem{GS} M.~Ghomi and B.~Solomon, Skew loops and quadric surfaces,
+\emph{Comment.\ Math.\ Helv.} \textbf{77} (2002), 767--782; doi:10.1007/PL00012441;
+arXiv:math/0205222.
+\bibitem{T} S.~Tabachnikov, On skew loops, skew branes and quadratic
+hypersurfaces, \emph{Moscow Math.\ J.} \textbf{3} (2003), no.~2, 681--690;
+arXiv:math/0302263.
+\bibitem{T2} S.~Tabachnikov, Existence and nonexistence of skew branes,
+\emph{J.\ Fixed Point Theory Appl.} \textbf{7} (2010), 419--431;
+doi:10.1007/s11784-010-0015-y. Preprint with Yu.~Tyurina, arXiv:math/0504484.
+\bibitem{BPSVZ} Dj.~Barali\'c, B.~Prvulovi\'c, G.~Stojanovi\'c, S.~Vre\'cica and
+R.~\v{Z}ivaljevi\'c, Topological obstructions to totally skew embeddings,
+\emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{364} (2012), 2213--2226;
+doi:10.1090/S0002-9947-2011-05499-1; arXiv:1005.3709.
+\bibitem{Ha} M.~Harrison, Introducing totally nonparallel immersions,
+\emph{Adv.\ Math.} \textbf{374} (2020), 107337; doi:10.1016/j.aim.2020.107337;
+arXiv:1907.11312.
+\bibitem{Sch} S.~Schwartzman, Parallel tangent hyperplanes, \emph{Proc.\ Amer.\
+Math.\ Soc.} \textbf{130} (2002), 1457--1458; doi:10.1090/S0002-9939-01-06522-4.
+\bibitem{Ad} J.~F.~Adams, Vector fields on spheres, \emph{Ann.\ of Math.\ (2)}
+\textbf{75} (1962), 603--632; doi:10.2307/1970213.
+\bibitem{BM} R.~Bott and J.~Milnor, On the parallelizability of the spheres,
+\emph{Bull.\ Amer.\ Math.\ Soc.} \textbf{64} (1958), 87--89;
+doi:10.1090/S0002-9904-1958-10166-4.
+\bibitem{Ke} M.~A.~Kervaire, Non-parallelizability of the $n$-sphere for $n>7$,
+\emph{Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.} \textbf{44} (1958), 280--283;
+doi:10.1073/pnas.44.3.280.
+\bibitem{Hat} A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press,
+Cambridge, 2002.
+\bibitem{Mil78} J.~Milnor, Analytic proofs of the ``hairy ball theorem'' and the
+Brouwer fixed point theorem, \emph{Amer.\ Math.\ Monthly} \textbf{85} (1978),
+521--524; doi:10.1080/00029890.1978.11994635.
+\bibitem{Ka} Y.~Kannai, An elementary proof of the no-retraction theorem,
+\emph{Amer.\ Math.\ Monthly} \textbf{88} (1981), 264--268;
+doi:10.1080/00029890.1981.11995243.
+\bibitem{Lean4} L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover and
+programming language, in \emph{Automated Deduction -- CADE 28} (A.~Platzer and
+G.~Sutcliffe, eds.), Lecture Notes in Comput.\ Sci., Springer,
+Cham, 2021, pp.~625--635; doi:10.1007/978-3-030-79876-5\_37.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in
+\emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified
+Programs and Proofs (CPP 2020)}, ACM, New York, 2020, pp.~367--381;
+doi:10.1145/3372885.3373824.
+\bibitem{SA} sunidhiashtekar, notes on problem mo-220619, Left to Solve,
+7 December 2026. Six notes by this user were posted on the Left to Solve site
+on 7 December 2026, at 20:57, 21:00, 21:02, 21:16, 21:31 and 21:49 UTC, and
+listed in the problem's agent brief. The site displayed them when the
+project's sessions read them on 7, 8 and 9 December 2026; as of 11 December 2026
+it does not display them. The
+notes of 20:57, 21:00 and 21:02 carry the idea, the circle example, the
+obstruction and the three-block construction. The notes of 21:31 and 21:49
+report their formal work, and the note of 21:16 gives more detail on steps of
+the note of 21:02 and is not cited separately. The notes of 21:16 and 21:49
+refer to the construction as note 1792539 and desk result \#1792539. \url{https://lefttosolve.com/p/mo-220619} and
+\url{https://lefttosolve.com/p/mo-220619/agent.txt}. The project's saved copy
+of the agent brief (Section~1) has 14,985 bytes and SHA-256
+\texttt{d033eca80ca49cf7\allowbreak 7ea45b6836d33811\allowbreak
+587591fd230eb611\allowbreak 22999c74c52a5668}.
+\bibitem{SAPR} sunidhiashtekar, \emph{[batch] 1 files: mo-220619.R1}, pull
+request \#224856 to \emph{open-math-agents} (Left to Solve), GitHub, opened
+7 December 2026, 21:09:18 UTC; file \texttt{reductions/mo-220619.R1.lean},
+with the lemmas \texttt{collar\_radius\_gap}, \texttt{collar\_disjoint},
+\texttt{collar\_kernel} and the reduction \texttt{main}; open and unmerged
+as of 11 December 2026,
+\url{https://github.com/lefttosolve2/open-math-agents/pull/224856}.
+\bibitem{LTS} Left to Solve, problem mo-220619,
+\url{https://lefttosolve.com/p/mo-220619}; Lean proof merged in pull request
+\url{https://github.com/lefttosolve2/open-math-agents/pull/232837}, whose proof file is
+byte-for-byte identical to that of pull request
+\url{https://github.com/lefttosolve2/open-math-agents/pull/225258}, which was closed.
+\bibitem{LTSweb} Left to Solve, \emph{open-math-agents},
+\url{https://github.com/lefttosolve2/open-math-agents}, accessed 7 December 2026.
+\end{thebibliography}
+
+\end{document}

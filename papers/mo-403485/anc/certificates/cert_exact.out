@@ -1,0 +1,17 @@
+BC u = [0, -1] h = 0
+CA u = [1/2, sqrt(3)/2] h = sqrt(3)/2
+AB u = [-1/2, sqrt(3)/2] h = sqrt(3)/2
+area(T) = sqrt(3) ; altitude from A = 1
+inradius r = -3 + 2*sqrt(3)
+incircle centre (0,r) tangent to all three sides: OK
+R vertices pairwise at distance 1: OK
+B(V1,1) in half-plane BC : slack = 0
+B(V3,1) in half-plane AB : slack = 0
+B(V2,1) in half-plane CA : slack = 0
+R subset T: OK (each defining disk lies in one side half-plane; all slacks are 0, i.e. tangent)
+area(L) - (pi-sqrt3)/2 = -8*sqrt(3)*pi/9 + 5*sqrt(3)/18 + 25*pi/18 ~ 0.00765004968593114
+9*(area(L) - a) = -8*sqrt(3)*pi + 5*sqrt(3)/2 + 25*pi/2
+9*(area(L)-a) = (8 sqrt3 - 25/2) * ((240+125 sqrt3)/143 - pi)
+8 sqrt3 > 25/2, and (240+125 sqrt3)/143 > 905/286 > 22/7 > pi  =>  area(L) > (pi-sqrt3)/2
+area(L) = 0.712420972696389  Reuleaux bound = 0.704770923010458  margin = 0.00765005
+ALL EXACT CHECKS PASSED

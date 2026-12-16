@@ -1,0 +1,6 @@
+US30055.lean sha256: 41d4e43458cae1dfdcc284fd8c35e2c3458f3f27bf0e759e605396f65892c1c0
+witness46.txt sha256: aa629c45ee5ab7ba73002fd1020a331a302411c92b96f387ca1cc22d2b293eaa
+order in Lean file: 46  order in witness file: 46
+entries compared: 2116  entries that differ: 0
+ones in Lean matrix: 805  ones in witness matrix: 805
+PASS: the 46 bit masks of US30055.lean encode exactly the matrix N of witness46.txt.

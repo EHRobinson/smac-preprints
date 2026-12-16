@@ -1,0 +1,16 @@
+# python3 -I appendix_check.py  (run 2026-12-15T19:19:22Z, Python 3.11.2 numpy 2.4.3 scipy 1.17.1; writes appendix_tables.tex)
+wrote appendix_tables.tex
+PASS A (16 segments): needles p_i -+ s_i d_i, joins at z=30 and z=35, swing heights
+     horizontal radii of alpha_6..alpha_10: [15.0, 16.5, 16.5, 16.5, 15.0]
+PASS B_0 (13 segments): slot segments p_i -+ v_i N_i joined by drops and rises to z=-30
+PASS Lean spQ = p_i
+PASS Lean saQ = a_i
+PASS Lean sNQ = N_i
+PASS Lean sdQ = d_i
+PASS Lean lamQ = s_i
+PASS Lean vpQ = v_i
+PASS Lean vAraw (30 vertices) = alpha_0, alpha_1, alpha_2+(k/14)(alpha_3-alpha_2) k=0..14, alpha_4..alpha_16
+PASS Lean vBraw (30 vertices) = the b_{i,j} formulas of Appendix A, coefficient by coefficient in x
+PASS Lean needleSeg = 0, 17, 24, 28
+PASS no slot plane is vertical: z-components of d_i = [44.543, 6.5, 27.08, 46.21], all > 0
+ALL PASS

@@ -1,0 +1,17 @@
+Wed Dec  9 05:37:50 UTC 2026
+leanprover/lean4:v4.36.0
+/private/tmp/claude-501/s/057488965367/scratchpad/us30055/US30055.lean:127:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/private/tmp/claude-501/s/057488965367/scratchpad/us30055/US30055.lean:131:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/private/tmp/claude-501/s/057488965367/scratchpad/us30055/US30055.lean:127:6: warning: Unused tactic linter: `(rintro (a | a) (b | b) h <;> simp_all [adj])` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/private/tmp/claude-501/s/057488965367/scratchpad/us30055/US30055.lean:131:6: warning: Unused tactic linter: `(rintro (a | a) h <;> simp_all [adj])` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'US30055.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+Wed Dec  9 05:40:08 UTC 2026
