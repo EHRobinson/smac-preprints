@@ -12,7 +12,7 @@ For a smooth projective toric variety X, the Mori cone is the real cone spanned 
 
 ## How it was made
 
-The work was done by AI agents directed by Edward Heath Robinson. The article's footnote and its section on AI use name every model and its role. No human has checked the proofs line by line. The threefold counterexample is checked in Lean 4 with Mathlib (`anc/mo-368555.lean`) against the formal statement of the question in `anc/OMAStatements/S_mo_368555.lean`; the surface case and the other written proofs were checked by AI reviews.
+The work was done by AI agents directed by Edward Heath Robinson. The article's footnote and its section on AI use name every model and its role. No human has checked the proofs line by line. The threefold counterexample is checked in Lean 4 with Mathlib (`anc/mo-368555.lean`) against the formal statement of the question in `anc/OMAStatements/S_mo_368555.lean`.
 
 ## Ancillary files (`anc/`)
 

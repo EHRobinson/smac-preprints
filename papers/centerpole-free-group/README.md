@@ -22,7 +22,7 @@ The work was done by AI agents directed by Edward Heath Robinson. The article's 
 |---|---|
 | `gap_ub_check.py`, `gap-ub-checks.txt` | Finite checks of the upper-bound construction (Section 3), and their output |
 | `gap-lw-check.py`, `gap-lw-check.txt` | Random-instance test of the root-closure lemma of Section 4, and its output |
-| `referee_checks.py`, `referee_checks.txt` | Exhaustive small-word checks written by the first Codex referee, and their output |
+| `referee_checks.py`, `referee_checks.txt` | Exhaustive small-word checks written by Codex (gpt-6-astra), and their output |
 
 The programs use only the Python standard library. To rerun one: `python3 <program>.py`.
 
