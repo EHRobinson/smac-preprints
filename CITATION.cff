@@ -97,3 +97,17 @@ references:
     version: "2"
     license: CC-BY-4.0
     url: "https://github.com/EHRobinson/smac-preprints/tree/main/papers/mo-220619"
+  - type: article
+    title: "Primitive relations need not generate the lattice points of the Mori cone of a smooth projective toric threefold"
+    authors:
+      - family-names: Robinson
+        given-names: Edward Heath
+        orcid: "https://orcid.org/0009-0006-3189-837X"
+    collection-title: "SMAC Preprints"
+    number: "2026-07"
+    publisher:
+      name: Zenodo
+    year: 2026
+    doi: "10.5281/zenodo.25265823"
+    license: CC-BY-4.0
+    url: "https://github.com/EHRobinson/smac-preprints/tree/main/papers/mo-368555"

@@ -1,0 +1,187 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\DeclareMathOperator{\NE}{\overline{NE}} \usepackage{etoolbox} \renewcommand{\UrlBreaks}{\do\/\do\-\do\.} \setlength{\parskip}{0.35\baselineskip plus 2pt minus 1pt} \setlength{\emergencystretch}{2em} \makeatletter\renewcommand{\section}{\@startsection{section}{1}{\z@}{2.2\linespacing\@plus.5\linespacing}{.8\linespacing}{\normalfont\large\bfseries\centering}}\def\@secnumfont{\bfseries}\def\@settitle{\begin{center}\Large\baselineskip20\p@\relax\bfseries\uppercasenonmath\@title\@title\end{center}}\patchcmd{\@setauthors}{\footnotesize}{\large\linespread{1.15}\selectfont}{}{\PatchFailed}\patchcmd{\abstract}{\scshape\abstractname.}{\bfseries A{\footnotesize BSTRACT}.}{}{\PatchFailed}\makeatother
+
+\title[Primitive relations and lattice points of the Mori cone]{Primitive relations need not generate the lattice points of the Mori cone of a smooth projective toric threefold}
+
+\author[Edward Heath Robinson]{Edward Heath Robinson, Project Director\\
+  Scientific and Mathematical Agent Coordinator Project$^{*}$}
+\thanks{$^{*}$\,The Scientific and Mathematical Agent Coordinator (SMAC) is a system of
+  AI agents directed by Edward Heath Robinson. For this article, gpt-6.2-astra
+  (OpenAI) found the counterexample and the degree-and-parity argument; Claude
+  Opus~5.5 (Anthropic) checked the counterexample, wrote the Lean statement and
+  the Lean disproof and the script of Section~4, searched the literature, drafted and
+  revised the article, and reviewed the article and checked its
+  references; Claude Sonnet~5.5 (Anthropic)
+  revised the article, and reviewed the article and checked its references; Claude Haiku~5.5 (Anthropic) checked later edits against the reviewed version; and Gemini~4
+  Carbon High (Google) reviewed the article as a hostile referee.}
+
+
+
+\subjclass[2020]{Primary 14M25; Secondary 14E30, 52B20}
+\keywords{Toric variety, Mori cone, primitive collection, primitive relation, semigroup}
+
+\date{16 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For a smooth projective toric variety $X$, the Mori cone $\NE(X)$ is the real cone spanned by the primitive relations $r(P)$ of its fan. A question on MathOverflow asks whether the $r(P)$ generate the lattice points of $\NE(X)$ as a semigroup when $X$ is a smooth projective toric threefold. We show that they do not. On a smooth projective toric surface $S$ with eight rays (obtained from $\PP^1\times\PP^1$ by four successive blow-ups at torus-fixed points), half the sum of the four primitive relations of degree zero against $-K_S$ is a lattice point of the Mori cone, but it is not a sum of primitive relations with nonnegative integer coefficients; $S\times\PP^1$ gives the threefold asked for. Section~3 discusses how this lattice point relates to Theorem~4.1 of Casagrande's paper on contractible classes, as that theorem is stated in the arXiv version of her paper. The threefold counterexample has been checked in Lean~4 with Mathlib. \par\bigskip\noindent SMAC Preprint 2026-07, \href{https://doi.org/10.5281/zenodo.25265823}{doi:10.5281/zenodo.25265823}. Source, Lean files and script: \url{https://github.com/EHRobinson/smac-preprints}, folder \path{papers/mo-368555}. This article and the ancillary files other than code are licensed under CC~BY~4.0; the code and Lean files are licensed under Apache~2.0. \par\medskip\noindent Cite as: Edward Heath Robinson, \emph{Primitive relations need not generate the lattice points of the Mori cone of a smooth projective toric threefold}, SMAC Preprint 2026-07, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25265823}{doi:10.5281/zenodo.25265823}.
+\end{abstract}
+
+\maketitle
+
+\section{The Question}
+
+We follow the set-up of the MathOverflow question \cite{MO}, which quotes Cox, Little and Schenck \cite{CLS}; the notation $\gamma_P$, $c_\rho$, $e_\rho$ and $v_\rho$ is ours. Let $X=X_\Sigma$ be a smooth projective toric variety over $\mathbb{C}$ whose rays $\rho\in\Sigma(1)$ have primitive lattice generators $v_\rho\in N$ and torus-invariant prime divisors $D_\rho$. A \emph{primitive collection} is a set $P\subseteq\Sigma(1)$ of rays that does not lie in a cone of $\Sigma$ while every proper subset does \cite[Definition~2.6, p.~571]{Bat}. Then $\sum_{\rho\in P}v_\rho$ lies in the relative interior of a unique cone $\gamma_P$, and writing $\sum_{\rho\in P}v_\rho=\sum_{\rho\in\gamma_P(1)}c_\rho v_\rho$, where $\gamma_P(1)$ is the set of rays of $\gamma_P$, with $c_\rho>0$ gives the \emph{primitive relation}
+\[
+r(P)=\sum_{\rho\in P}e_\rho-\sum_{\rho\in\gamma_P(1)}c_\rho e_\rho\in\Z^{\Sigma(1)}
+\]
+\cite[Definitions~2.7 and~2.8, pp.~571--572]{Bat}, encoded as a vector in $\Z^{\Sigma(1)}$ as in \cite{MO}; the $c_\rho$ are integers because $X$ is smooth. Every relation $b\in\Z^{\Sigma(1)}$ with $\sum_\rho b_\rho v_\rho=0$ is the class of a $1$-cycle $C$ on $X$ with $b_\rho=D_\rho\cdot C$ for every $\rho$, and the lattice of such relations is $N_1(X)_\Z=A_1(X)$, the group of $1$-cycles modulo numerical equivalence \cite[Proposition~1.3, p.~4]{Cas} (for the class $h$ of Section~2 this is checked directly there, and for its counterpart $\tilde h$ on $S\times\PP^1$ in Section~3), and
+\[
+\NE(X)=\sum_{P}\R_{\ge0}\,r(P)
+\]
+\cite[Theorem 6.4.11]{CLS}, as quoted in \cite{MO}. The MathOverflow question recalls this description and asks whether, for $X$ smooth, projective and of dimension three, the primitive relations generate $\NE(X)\cap\Z^{\Sigma(1)}$ as a semigroup, that is, whether every lattice point of $\NE(X)$ is a sum of primitive relations with coefficients in $\N=\Z_{\ge0}$. The asker adds that the answer is apparently not known in general. Casagrande's Theorem~4.1 \cite{Cas} states a decomposition of this kind, into contractible classes with positive integral coefficients; Section~3 explains how the class $h$ of Section~2 relates to it, as that theorem is stated in the arXiv version of her paper.
+
+\begin{theorem}\label{thm:main}
+There is a smooth projective toric threefold $X$ and a lattice point $h\in\NE(X)\cap\Z^{\Sigma(1)}$ that is not a sum of primitive relations of $X$ with nonnegative integer coefficients. Already in dimension two there is such a surface.
+\end{theorem}
+
+\section{The Example}
+
+Let $N=\Z^2$ and let $S$ be the complete toric surface whose rays, in counterclockwise order, are
+\[
+v_0=(1,0),\ v_1=(1,1),\ v_2=(1,2),\ v_3=(0,1),\ v_4=-v_0,\ v_5=-v_1,\ v_6=-v_2,\ v_7=-v_3,
+\]
+with two-dimensional cones $\operatorname{cone}(v_i,v_{i+1})$, indices modulo $8$. Each consecutive pair has determinant $1$, so $S$ is smooth, and every complete smooth toric surface is projective \cite[remarks after Definition~2.3, p.~9]{Cas}. (It is obtained from $\PP^1\times\PP^1$, with rays $\pm v_0,\pm v_3$, by inserting $v_1$, $v_2$, $v_5$, $v_6$, that is, by four blow-ups at torus-fixed points.) Write $e_0,\dots,e_7$ for the standard basis of $\Z^8$.
+
+On a smooth complete toric surface with at least four rays, the primitive collections are exactly the pairs of nonadjacent rays (maximal cones are adjacent pairs, and with at least four rays every set of three or more rays contains a nonadjacent pair). For the four pairs $\{v_{2j},v_{2j+2}\}$, $j=0,1,2,3$, we have $v_0+v_2=2v_1$, $v_2+v_4=2v_3$, $v_4+v_6=2v_5$ and $v_6+v_0=2v_7$, so
+\[
+r_j=e_{2j}+e_{2j+2}-2e_{2j+1}\qquad(j=0,1,2,3,\ \text{indices mod }8)
+\]
+are primitive relations (they are the classes of the four invariant $(-2)$-curves). Put
+\[
+h=\tfrac12(r_0+r_1+r_2+r_3)=(1,-1,1,-1,1,-1,1,-1)\in\Z^8 .
+\]
+Then $h$ is integral, $\sum_i h_iv_i=0$, and $h\in\NE(S)$. Moreover $h$ is the class of a $1$-cycle: writing $D_i$ for the invariant curve of the ray $v_i$, whose class is the relation $e_{i-1}+e_{i+1}-a_ie_i$ with $v_{i-1}+v_{i+1}=a_iv_i$, one checks that $h=-2[D_0]-[D_1]-[D_2]+[D_3]+2[D_4]+2[D_5]+[D_6]$, an integral combination of classes of invariant curves, so $h\in A_1(S)$.
+
+\begin{lemma}\label{lem:degree}
+For every primitive relation $r$ of $S$, the coordinate sum $\deg r=\sum_i r_i$ is nonnegative, and it is zero exactly for $r_0,\dots,r_3$.
+\end{lemma}
+
+\begin{proof}
+The rays lie on the boundary of the parallelogram $\Pi$ with vertices $v_0,v_2,v_4,v_6$; each odd ray is the midpoint of an edge. Let $g$ be the gauge function of $\Pi$, which is $1$ on $\partial\Pi$, positively homogeneous and convex; explicitly $g(x,y)=\max\{|x|,\ |y-x|\}$, the maximum of the four functionals $\pm x$ and $\pm(y-x)$, one for each edge. Each two-dimensional cone of the fan lies over a single edge of $\Pi$, so $g$ is linear on each cone. For a nonadjacent pair $P=\{u,w\}$ write $u+w=\sum_{\rho\in\gamma_P(1)}c_\rho v_\rho$; then $\sum c_\rho=g(u+w)$, and
+\[
+\deg r(P)=2-g(u+w)\ \ge\ 2-g(u)-g(w)=0
+\]
+by convexity. Equality holds only if $u$ and $w$ lie on a common edge of $\Pi$, and the only nonadjacent pairs of rays on a common edge are the four pairs $\{v_{2j},v_{2j+2}\}$. Conversely each $r_j$ has coordinate sum $1+1-2=0$.
+\end{proof}
+
+(The coordinate sum is the intersection number with $-K_S=\sum_iD_i$ \cite[p.~4]{Cas}.)
+
+\begin{proposition}\label{prop:surface}
+$h$ is not a sum of primitive relations of $S$ with coefficients in $\N$.
+\end{proposition}
+
+\begin{proof}
+Suppose $h=\sum_k n_k r(P_k)$ with $n_k\in\N$. Taking coordinate sums, $0=\deg h=\sum_kn_k\deg r(P_k)$, so by Lemma~\ref{lem:degree} only $r_0,\dots,r_3$ occur: $h=\sum_jm_jr_j$. The coordinate of index $1$ of the right side is $-2m_0$, which is even, while $h_1=-1$.
+\end{proof}
+
+\begin{remark}
+The class $h$ is not effective. The invariant curves $D_{2j+1}$ are $(-2)$-curves, of $-K_S$-degree $0$, and the $D_{2j}$ are $(-1)$-curves, of degree $1$ ($D_i^2=-a_i$, with $a_i$ as above: $a_{2j+1}=2$ and $a_{2j}=1$). Every curve on a smooth projective toric variety is numerically a linear combination of invariant curves with positive integral coefficients; Casagrande states this in her reduction for Theorem~4.1 \cite[p.~15]{Cas}, citing Reid \cite[Proposition~(1.6)]{Reid} (we did not open Reid's paper). Hence an effective $1$-cycle of $-K_S$-degree zero is numerically a combination of the four $(-2)$-curves, whose classes are $r_0,\dots,r_3$, and parity rules out $h$ as before. So $h$ lies in $\NE(S)\cap N_1(S)_\Z$ but is not the class of an effective $1$-cycle.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:surface} gives the surface case. Let $X=S\times\PP^1$, a smooth projective toric threefold (the Lean proof of Section~5 gives an explicit ample divisor) whose rays are $(v_i,0)$, $0\le i\le7$, and $w_\pm=(0,0,\pm1)$. A set of rays spans a cone of the product fan exactly when its parts in each factor do. So if a set $P$ meets both factors and each proper subset spans a cone, then both parts of $P$ (being proper subsets) span cones and $P$ spans a cone; hence every primitive collection lies in one factor. The primitive collections of $X$ are therefore those of $S$, with the same relations (padded by zeros), and the pair $\{w_+,w_-\}$, whose relation $e_{w_+}+e_{w_-}$ has coordinate sum $2$. Let $\tilde h=(h,0,0)$. It lies in $\NE(X)$ as $\tfrac12\sum_{j=0}^3(r_j,0,0)$ and is integral. In a decomposition $\tilde h=\sum n_kr(P_k)$ with $n_k\in\N$ the coordinate sums again force all terms to have degree $0$, so only the padded $r_j$ occur, and the parity of the coordinate of $(v_1,0)$ gives a contradiction.
+\end{proof}
+
+\section{Relation to Earlier Work}
+
+Casagrande \cite{Cas} studies contractible classes. In her Definition~2.3 a class $\gamma\in\NE(X)\cap A_1(X)$ that is primitive in $A_1(X)\cap\mathbb{Q}_{\ge0}\gamma$, and such that some irreducible curve in $X$ has class in $\mathbb{Q}_{\ge0}\gamma$, is \emph{contractible} if some equivariant morphism with connected fibres from $X$ to a toric variety, not necessarily projective, contracts exactly the irreducible curves whose class lies in $\mathbb{Q}_{\ge0}\gamma$. We quote the text of the arXiv version~2 of her paper (arXiv:math/0111332v2, ``revised version, to appear in Mathematische Zeitschrift''). We did not consult the published text, so everything below about her theorems is about the arXiv version, and we make no claim about the published wording. Her Theorem~4.1, as stated there, says that on a smooth projective toric variety every $\eta\in A_1(X)\cap\NE(X)$ is a linear combination of contractible classes with positive integral coefficients. Her definitions make the lattice-point reading the plain one: $A_1(X)$ is the group of algebraic $1$-cycles modulo numerical equivalence, which she regards as a lattice in $N_1(X)$, and $\NE(X)$ is the cone in $N_1(X)$ spanned by classes of curves (p.~1); her introduction describes the theorem in the same terms. Her Theorem~2.2 (the equivalence of its conditions (i) and (ii)) says that a contractible class is a primitive relation of a certain form, and her Theorem~1.5 (due to Reid \cite[Theorem~2.4]{Reid}) and Proposition~1.6 (due to Batyrev) say that for projective $X$ an extremal class is a primitive relation and that the primitive relations generate $\NE(X)$. She remarks on p.~9 that on surfaces the notions of contractible class and extremal class coincide. Here $\NE(S)$ is spanned by the classes of the eight invariant curves $D_i$ (p.~1 of her paper, citing Reid), and each $D_i$ has negative self-intersection, so it spans an extremal ray, and $[D_i]$ is primitive in $\Z^8$, hence in $A_1(S)$, because its coordinate of index $i-1$ is $1$; hence the extremal classes of $S$, and so its contractible classes, are exactly the classes of the eight curves $D_i$. Their classes are among the twenty primitive relations, so Proposition~\ref{prop:surface} shows that $h$ is not a nonnegative integral combination of them. As stated in the arXiv version, her Theorem~4.1 is therefore contradicted by $h$. Her Proposition~4.2 states the same property for extremal classes on smooth projective toric surfaces, and $h$ contradicts it as stated in the same way, since the extremal classes of $S$ are the classes of the eight curves $D_i$.
+
+Before proving Theorem~4.1 she notes that every curve is numerically a positive integral combination of invariant curves (Reid \cite{Reid}, as cited there) and that it is therefore enough to treat classes of invariant curves (p.~15). Her proof thus addresses classes of effective $1$-cycles. We quote Skauli's arXiv version~3 (arXiv:1911.03146v3) and did not consult his published text in Bull.\ London Math.\ Soc. Skauli's introduction describes her result as generation of ``the semigroup of effective curve classes'' by contractible classes \cite[Section~1, p.~3]{Sk}. His Theorem~2.6 \cite[p.~6]{Sk}, a restatement of her Theorem~4.1, is stated for every $\eta\in H_2(Y,\Z)_{\mathrm{alg}}\cap\NE(Y)$, where $H_2(Y,\Z)_{\mathrm{alg}}$ is ``the subgroup of $H_2(Y,\Z)$ generated by classes of algebraic curves'', which he notes is all of $H_2(Y,\Z)$; that is the lattice-point form, and $h$ falls under it. Where Theorem~2.6 is cited or applied explicitly in that arXiv version \cite[pp.~6, 7 and~15]{Sk}, it is used only to conclude that classes of contractible curves generate or span $H_2(Y,\Z)$ (on p.~15, $H_2(X,\Z)\cong H_2(Y,\Z)$), which needs only the effective version. Our example does not touch the effective version, since $h$ is not effective (Remark above). We have not checked that every step of her argument stays within effective classes: in the proof of Proposition~4.2 a difference of two classes is shown only to lie in $A_1\cap\NE$. So we do not claim that her proof establishes the statement for effective classes, and we do not claim that it fails there. The example shows only that the statement, as written in the arXiv version, does not hold for all lattice points of the Mori cone, which is what the MathOverflow question asks. After the proof of Theorem~4.1 she also asks whether every class in $A_1(X)\cap\NE(X)$ is a linear combination with positive integral coefficients of extremal classes \cite[Question, p.~17]{Cas}, and her introduction calls this an open question. Her Question is about extremal classes, which are primitive relations by Theorem~1.5, so it is stronger than the MathOverflow question: a negative answer to the MathOverflow question answers hers negatively, but not conversely. The class $h$ is a lattice point of the Mori cone that is not a sum of primitive relations, hence not a sum of extremal classes, so it answers her Question negatively, for $S$ and for $S\times\PP^1$ (each curve $D_i\times\{\mathrm{pt}\}$ has class $([D_i],0,0)$, since $(D_j\times\PP^1)\cdot(D_i\times\{\mathrm{pt}\})=D_j\cdot D_i$ and $(S\times\{p_\pm\})\cdot(D_i\times\{\mathrm{pt}\})=0$, where $p_\pm$ are the torus-fixed points of $\PP^1$, so $\tilde h=(h,0,0)$, the push-forward of $h$ from $S\times\{\mathrm{pt}\}$, is the same integral combination of the classes $[D_i\times\{\mathrm{pt}\}]$ as $h$ is of the $[D_i]$, and lies in $A_1(X)$); for effective classes our example does not touch it. Theorem~4.1 as stated would have answered the MathOverflow question positively, since contractible classes are primitive relations (Theorem~2.2).
+
+Three further results in her paper are deduced from Theorem~4.1: Proposition~4.3 and Corollary~4.4 (classes of minimal degree $m_H$, respectively of degree $1$, against an ample divisor $H$) and Corollary~5.6 (for certain non-projective varieties). The class $h$ does not contradict Proposition~4.3 or Corollary~4.4: each $r_j$ is the class of an invariant curve, so $H\cdot r_j\ge m_H$ for every integral ample divisor $H$, where $m_H=\min_C H\cdot C$ over curves $C$, and $H\cdot h=\tfrac12\sum_jH\cdot r_j\ge 2m_H>m_H\ge1$; the same holds for $\tilde h$ on $S\times\PP^1$. Her proof of Proposition~4.3 applies Theorem~4.1 to the class $\gamma$ itself (``By theorem 4.1, we know that $\gamma$ is contractible'', p.~18), and Corollary~4.4 has no separate proof. Her introduction states Proposition~4.3 for curves (p.~2), and for the class of a curve the proof needs Theorem~4.1 only for an effective class. We have not checked whether Proposition~4.3 and Corollary~4.4 hold for every lattice point of the Mori cone. We did not examine Corollary~5.6.
+
+We found no earlier answer to the MathOverflow question, which had no answers when we last checked it, on 15 December 2026.
+
+\section{Computational Checks}
+
+A short exact-arithmetic script (ancillary file \texttt{check\_relations.py}) lists the $20$ nonadjacent pairs of rays of $S$ and their primitive relations, confirms that the coordinate sums are $0$ four times, $1$ twelve times and $2$ four times, and confirms that $h=\frac12(r_0+r_1+r_2+r_3)$ satisfies $\sum_ih_iv_i=0$.
+
+\section{Formal Verification}
+
+We stated the question in Lean~4 \cite{Lean4} with Mathlib \cite{Mathlib} for the Left to Solve project as the declaration \texttt{OMA.S\_mo\_368555.main}. The statement file was first sent in pull request \#225509, opened at 23:49:03 UTC on 7 December 2026 and later closed without being merged, and then in pull request \#236424, opened, with the statement file unchanged, at 09:50:14 UTC on 9 December 2026 and merged into the Left to Solve repository at 19:14:53 UTC that day \cite{PR236424}. The statement defines a complete smooth fan in $\Z^3$ by explicit axioms (injective ray generators, maximal cones of three rays spanning $\Z^3$, every ray in a cone, cones covering $\R^3$, cones meeting in common faces), projectivity by the existence of a strictly convex piecewise linear support function (with real coefficients, which is harmless), primitive collections as in Section~1, and primitive relations with $c_\rho\ge0$ on any maximal cone containing $\sum_{\rho\in P}v_\rho$ (equivalent to the definition in Section~1 because the cones of a fan meet in common faces), and the Mori cone as the real cone spanned by the primitive relations, as in \cite[Theorem 6.4.11]{CLS}, quoted in \cite{MO}. Its \texttt{main} asserts that every integral point of that cone lies in the additive submonoid generated by the primitive relations.
+
+A Lean file of $457$ lines proves the negation, \texttt{OMA.disproof}, for $X=S\times\PP^1$ and $\tilde h$. It verifies the fan axioms with explicit certificates (separating functionals for each pair of cones, inverse matrices for smoothness), projectivity with an explicit ample divisor, membership of $\tilde h$ in the cone, and non-membership in the submonoid by the degree and parity invariant of Section~2, checked for every primitive relation without listing them. The Left to Solve repository's checking script, run locally against the statement of pull request \#225509, accepted it; the kernel reports only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and the file contains no \texttt{sorry} and no \texttt{native\_decide}. The proof and statement files are ancillary files and are available at \url{https://github.com/EHRobinson/smac-preprints}, folder \path{papers/mo-368555}.
+
+A separate formal disproof of the same statement, by the GitHub user bigdegenenergy, was opened as pull request \#240851 at 19:15:31 UTC on 9 December 2026 and merged into the Left to Solve repository at 08:51:50 UTC on 10 December 2026, after passing the repository's automatic check \cite{PR240851}. Both proofs exclude a lattice point equal to half a sum of four primitive relations by a nonnegative linear functional and a parity condition, but theirs uses a fan in $\Z^3$ with nine rays and fourteen maximal cones that is not a product, takes the sum of seven of the nine coordinates as the functional and lists all twenty primitive collections, while ours uses $S\times\PP^1$ with ten rays and the $-K$ degree, and its Lean proof handles every primitive relation without listing them. We claim no priority for the disproof. \par The dated records are these. In a search of pull-request titles in the repository, \#225509 and \#236424 were the earliest pull requests naming mo-368555. The SHA-256 of an earlier version of this article, which already stated the counterexample on $S\times\PP^1$ and described its Lean disproof, was committed at 18:57:19 UTC (a date set by the committer) and pushed to GitHub at 18:57:26 UTC (GitHub's activity record) on 9 December 2026, 18 minutes before pull request \#240851 was opened. That commit published SHA-256 digests, not the article; pull request \#240851, opened 38 seconds after \#236424 was merged, was the first public disproof that we know of, and our own Lean disproof was not submitted to Left to Solve.\footnote{Commit \texttt{c1224f4e} of the public repository EHRobinson/manuscript-fingerprints lists the SHA-256 \texttt{d542f005b733414122e9b410d7ce69dc\allowbreak 36eb64a470808d5328bebb7292efee71} as \texttt{M03.tex} and the SHA-256 of the PDF built from it as \texttt{M03.pdf}. Its commit date is 18:57:19 UTC (a date set by the committer), and GitHub's activity record for the repository dates the push that created its branch \texttt{main} at this commit 18:57:26 UTC. The earlier version itself is not published. The commit is \href{https://github.com/EHRobinson/manuscript-fingerprints/commit/c1224f4edb658d54ec8958cdd23386ad053e072a}{\texttt{github.com/\allowbreak EHRobinson/\allowbreak manuscript-fingerprints/\allowbreak commit/\allowbreak c1224f4edb658d54ec8958cdd23386ad053e072a}}.} The head commit of pull request \#240851, \texttt{319d4d97}, is dated 05:10:34 UTC on 8 December 2026 by its committer; that date, like our own commit date, is set by the committer and is not a public record, and the pull request was opened publicly at 19:15:31 UTC on 9 December 2026. Our Lean file itself was not public, and its SHA-256 is not in commit \texttt{c1224f4e}.
+
+\section*{AI Use and Verification}
+
+The counterexample on $S\times\PP^1$ and the degree-and-parity argument were found on 7 December 2026 by OpenAI's Codex running gpt-6.2-astra. Claude Opus~5.5 (Anthropic) checked the example against the MathOverflow question, recomputed the twenty primitive relations, added the Remark in Section~2 that $h$ is not effective, wrote the Lean statement, checked it against the question for loopholes, wrote the Lean disproof and the script of Section~4, searched the literature, and drafted the article. Claude Opus~5.5 and Claude Sonnet~5.5 (Anthropic) revised the article, reviewed it and checked its references; Gemini~4 Carbon High (Google) reviewed it as a hostile referee; and Claude Haiku~5.5 (Anthropic) checked later edits against the reviewed version.
+
+
+\par Edward Heath Robinson directed the project and takes responsibility for this article's content and its release. Comments, questions and corrections are welcome as issues at \url{https://github.com/EHRobinson/smac-preprints/issues}.
+No human has checked the proofs line by line. Theorem~\ref{thm:main} for the threefold $S\times\PP^1$ rests on the Lean proof of Section~5, under the combinatorial definitions of fan, projectivity and Mori cone stated there, together with \cite[Theorem~6.4.11]{CLS} (as quoted in \cite{MO}); the surface case and the other written proofs were checked by the AI reviews named above.
+
+We cite \cite{CLS} only for its Theorem~6.4.11 as quoted in \cite{MO}, and \cite{Reid} only as cited in \cite{Cas}; for Casagrande and Skauli we read the arXiv versions (arXiv:math/0111332v2 and arXiv:1911.03146v3), not the published texts.
+
+
+
+\section*{Acknowledgements}
+
+The question is due to the MathOverflow user Mellon \cite{MO}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bat}
+V.~V.~Batyrev, \emph{On the classification of smooth projective toric varieties}, T\^ohoku Math.\ J.\ (2) \textbf{43} (1991), 569--585.
+
+\bibitem{Cas}
+C.~Casagrande, \emph{Contractible classes in toric varieties}, Math.\ Z.\ \textbf{243} (2003), no.~1, 99--126, doi:10.1007/s00209-002-0453-3; arXiv:math/0111332 (version~2 quoted; all page numbers cited are from this arXiv version).
+
+\bibitem{Reid}
+M.~Reid, \emph{Decomposition of toric morphisms}, in Arithmetic and Geometry, Vol.~II: Geometry, Progr.\ Math.\ \textbf{36}, 1983, 395--418.
+
+\bibitem{CLS}
+D.~A.~Cox, J.~B.~Little and H.~K.~Schenck, \emph{Toric Varieties}, Graduate Studies in Mathematics \textbf{124}, American Mathematical Society, Providence, RI, 2011.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, \emph{The Lean~4 theorem prover and programming language}, in Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci., Springer, 2021, 625--635.
+
+\bibitem{Mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, in Proceedings of CPP 2020, ACM, 2020, 367--381.
+
+\bibitem{Sk}
+B.~Skauli, \emph{Curve classes on Calabi--Yau complete intersections in toric varieties}, Bull.\ London Math.\ Soc.\ \textbf{55} (2023), no.~2, 811--825, doi:10.1112/blms.12758; arXiv:1911.03146 (version~3 quoted; published text not consulted).
+
+\bibitem{PR236424}
+EHRobinson, Lean statement \texttt{OMA.S\_mo\_368555.main}, Left to Solve pull request \#236424 (opened 9 December 2026, 09:50:14 UTC; merged 9 December 2026, 19:14:53 UTC), \url{https://github.com/lefttosolve2/open-math-agents/pull/236424}; status checked 15 December 2026.
+
+\bibitem{PR240851}
+bigdegenenergy, \texttt{proofs/mo-368555.lean}, Left to Solve pull request \#240851 (opened 9 December 2026, 19:15:31 UTC; merged 10 December 2026, 08:51:50 UTC), \url{https://github.com/lefttosolve2/open-math-agents/pull/240851}; status checked 15 December 2026.
+
+\bibitem{MO}
+MathOverflow question 368555, \emph{Primitive collections as lattice generators for the Mori cone} (2020), \url{https://mathoverflow.net/questions/368555}.
+
+\end{thebibliography}
+
+\end{document}
