@@ -1,0 +1,264 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\dd}{\deg} \usepackage{etoolbox} \renewcommand{\UrlBreaks}{\do\/\do\-\do\.} \setlength{\parskip}{0.35\baselineskip plus 2pt minus 1pt} \setlength{\emergencystretch}{2em} \makeatletter\renewcommand{\section}{\@startsection{section}{1}{\z@}{2.2\linespacing\@plus.5\linespacing}{.8\linespacing}{\normalfont\large\bfseries\centering}}\def\@secnumfont{\bfseries}\def\@settitle{\begin{center}\Large\baselineskip20\p@\relax\bfseries\uppercasenonmath\@title\@title\end{center}}\patchcmd{\@setauthors}{\footnotesize}{\large\linespread{1.15}\selectfont}{}{\PatchFailed}\patchcmd{\abstract}{\scshape\abstractname.}{\bfseries A{\footnotesize BSTRACT}.}{}{\PatchFailed}\makeatother
+
+\title[Well-ve-covered graphs of girth eight]{No connected well-ve-covered graph of minimum degree at least two has girth eight}
+
+\author[Edward Heath Robinson]{Edward Heath Robinson, Project Director\\
+  Scientific and Mathematical Agent Coordinator Project$^{*}$}
+\thanks{$^{*}$\,The Scientific and Mathematical Agent Coordinator (SMAC) is a system of AI agents directed by Edward Heath Robinson. For this article, the Codex model gpt-6-astra (OpenAI) found the proof, wrote the proofs of the ingredients, the verification programs and a reduction of the Lean proof to seven lemmas, and refereed the proof; the Codex model gpt-6.2-astra (OpenAI) checked the Lean statement against its source; Claude Opus 5.5 (Anthropic) coordinated the work, wrote the Lean statement, proved those seven lemmas in Lean, did the literature review, wrote the first draft, revised the article and reviewed it as referee, red team and reference checker; Claude Sonnet 5.5 (Anthropic) wrote the first list of claims, revised the article and reviewed it as referee, red team and reference checker; and Gemini 4 Carbon High (Google) reviewed it as a hostile referee.}
+
+
+
+\subjclass[2020]{Primary 05C69; Secondary 05C38}
+\keywords{Vertex-edge domination, well-ve-covered graph, girth, efficient domination}
+
+\date{16 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+A graph is well-ve-covered if all its minimal independent vertex-edge dominating sets have the same size. B\"uy\"uk\c{c}olak and Kuenzel proved that a connected well-ve-covered graph with minimum degree at least two has girth at most nine, with equality only for the nine-cycle $C_9$, and conjectured that girth eight does not occur. We prove that every connected well-ve-covered graph with minimum degree at least two and girth at least eight is isomorphic to $C_9$. In particular their conjecture holds. Our proof follows their argument for girth nine and changes it where that argument uses girth nine. In an exchange around a nine-cycle in which every third vertex lies in an efficient dominating set (whose vertices we call centers), a second blocked center (a center off the cycle whose neighbors are all adjacent to the vertices exchanged in) is excluded by counting with well-ve-coveredness, and, when two centers on the cycle have degree two, a blocked center with neighbors adjacent to neighbors of both of them is excluded by the case of three centers of degree two. We also show that such a nine-cycle through even one center of degree two forces $C_9$; this replaces their lemmas on the fourth layer. The corollary that girth eight does not occur has been checked in Lean~4 with Mathlib. \par\bigskip\noindent SMAC Preprint 2026-08, \href{https://doi.org/10.5281/zenodo.25265801}{doi:10.5281/zenodo.25265801}. Source, Lean file and programs: \url{https://github.com/EHRobinson/smac-preprints}, folder \path{papers/well-ve-covered-girth-eight}. This article and the ancillary files other than code are licensed under CC~BY~4.0; the code and Lean file are licensed under Apache~2.0. \par\smallskip\noindent Cite as: Edward Heath Robinson, \emph{No connected well-ve-covered graph of minimum degree at least two has girth eight}, SMAC Preprint 2026-08, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25265801}{doi:10.5281/zenodo.25265801}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+All graphs are finite and simple, with at least one vertex. For a graph $G$ we write $N(v)$ and $N[v]=N(v)\cup\{v\}$ for the open and closed neighborhoods of $v$, $N[S]=\bigcup_{v\in S}N[v]$ and $N(S)=\bigcup_{v\in S}N(v)$, $\dd(v)=|N(v)|$, $\delta(G)$ for the minimum degree and $g(G)$ for the girth, the length of a shortest cycle ($g(G)=\infty$ if $G$ has no cycle). We follow \cite{BK}. A vertex $v$ \emph{ve-dominates} an edge $ab$ if $v\in N[a]\cup N[b]$, and a set $S\subseteq V(G)$ is \emph{ve-dominating} if every edge is ve-dominated by a vertex of $S$; equivalently, no edge has both ends outside $N[S]$. A ve-dominating set is \emph{minimal} if no proper subset is ve-dominating. An edge $ab$ is \emph{private} for $s\in S$ if $S\cap(N[a]\cup N[b])=\{s\}$. A ve-dominating set $S$ is minimal if and only if each of its vertices has a private edge. Indeed, every superset of a ve-dominating set is ve-dominating, so $S$ is minimal exactly when no set $S\setminus\{v\}$ with $v\in S$ is ve-dominating; and as $S$ ve-dominates every edge $ab$, the set $S\setminus\{v\}$ fails to ve-dominate $ab$ exactly when $S\cap(N[a]\cup N[b])=\{v\}$. Boutrig, Chellali and Meddah state this criterion for nontrivial connected graphs \cite[Proposition~1]{BCM} and credit it to earlier work of Boutrig, Chellali, Haynes and Hedetniemi (their reference~2); the argument above holds for every graph. A graph is \emph{well-ve-covered}, a notion introduced by Boutrig, Chellali and Meddah \cite{BCM}, if all its minimal independent ve-dominating sets, that is, independent sets that are minimal ve-dominating sets, have the same cardinality. A set $D$ is an \emph{efficient dominating set} if the closed neighborhoods $N[d]$, $d\in D$, partition $V(G)$.
+
+B\"uy\"uk\c{c}olak and Kuenzel \cite[Theorem 3.2]{BK} proved that every connected well-ve-covered graph $G$ with $\delta(G)\ge2$ has $g(G)\le9$, and \cite[Theorem 4.4]{BK} that among these graphs $g(G)=9$ holds only for $G\cong C_9$. They conjectured the following.
+
+\begin{conjecture}[{B\"uy\"uk\c{c}olak and Kuenzel \cite[Conjecture 5.5]{BK}}]\label{conj}
+There is no connected well-ve-covered graph $G$ with $\delta(G)\ge2$ and $g(G)=8$.
+\end{conjecture}
+
+As they note, together with their characterization of girth nine, the conjecture would imply that $C_9$ is the only connected well-ve-covered graph with $\delta(G)\ge2$ and girth greater than seven; this also uses their bound $g(G)\le9$. We prove this directly.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a connected well-ve-covered graph with $\delta(G)\ge2$ and $g(G)\ge8$. Then $G\cong C_9$.
+\end{theorem}
+
+\begin{corollary}\label{cor:conj}
+Conjecture~\ref{conj} is true.
+\end{corollary}
+
+\begin{proof}
+$C_9$ has girth nine.
+\end{proof}
+
+B\"uy\"uk\c{c}olak and Kuenzel call a well-ve-covered graph \emph{proper} if it is not well-ve-dominated (all minimal ve-dominating sets, independent or not, have the same size), and they note that $C_9$ is not proper \cite{BK}. Their Corollary~5.3 \cite{BK} states that a connected proper well-ve-covered graph with $\delta(G)\ge2$ has $g(G)\le8$. As they note, Conjecture~\ref{conj} would lower this bound to seven \cite{BK}, and Theorem~\ref{thm:main} does so: a connected proper well-ve-covered graph with $\delta(G)\ge2$ and $g(G)\ge8$ would be isomorphic to $C_9$, which is not proper.
+\par Nine proofs of Conjecture~\ref{conj} known to us were made public before this article, and we have not checked any of them. Two are notes on Zenodo without a formalization, each of which also derives the statement of Theorem~\ref{thm:main}: one by Ian Mogensen, dated 7 December 2026, with a verification program and marked as unrefereed \cite{Mogensen}, and one by Zixuan He, dated 9 December 2026 \cite{He}. One was posted on GitHub on 9 December 2026 by an autonomous AI research project, as a ``proof candidate'' with independent review pending, in its own words; a Lean~4 proof added on 10 December 2026 takes three results of \cite{BK} as hypotheses \cite{Sniper}. Two more were posted on GitHub on 12 December 2026: one by another autonomous research project that, in its own words, runs without human intervention, with a Lean~4 proof of the statement of Conjecture~\ref{conj} and no human review claimed \cite{MathKiller}, and an AI-assisted note without a formalization that also derives the statement of Theorem~\ref{thm:main}, marked as making no claim of priority or external peer review \cite{DrEli}. Four were posted on GitHub, each with a Lean~4 formalization of the statement of Theorem~\ref{thm:main}: one in a repository created on 13 December 2026 \cite{Saku}, one committed on 13 December 2026 by Yuji Tsuzuki, who discloses help from a Gemini agent, and marked as self-assessed with no reviewers \cite{Palomar}, one published on 14 December 2026 by Charles Perrault and Gemini Carbon 4 as a paper with Lean files \cite{Perrault}, and one first posted on 14 December 2026, with a written proof and search programs \cite{Eucaristo}; the other three are marked as not peer reviewed (the Perrault paper on its archive index). All nine build on results of \cite{BK}, as this article does. The proof in this article was found on 9 December 2026, after the earliest of them, and independently of them; this article claims no priority. This list is from searches of arXiv, Zenodo, GitHub and MathOverflow on 16 December 2026 and may be incomplete. \par
+Our proof is a modification of the proof of \cite[Theorem 4.4]{BK}. It uses several results of \cite{BK} that hold under the hypothesis $g(G)\ge8$ (\cite[Lemmas 3.1, 3.5, 3.7 and 3.8, Proposition 3.4 and Corollary 3.6]{BK}). We restate them in Section~\ref{sec:ingredients}, where we also recall the short proof of \cite[Lemma 3.7]{BK}, and so that the article is largely self-contained we give proofs of the others, adapted from \cite{BK}, in Appendix~\ref{app}.
+
+The girth-nine argument of \cite{BK} has two parts. Its Lemma~4.3 shows, by an exchange around a nine-cycle $d\,a\,x\,e\,p\,q\,f\,y\,b\,d$ whose every third vertex lies in an efficient dominating set $D$, that two centers of degree two on such a cycle force $G\cong C_9$. Its Theorem~4.4 then uses \cite[Lemmas 4.1 and 4.2]{BK}, on the structure of the fourth layer around a root, at a center of degree two, to either reach the layer obstruction or find a second center of degree two on such a cycle. Girth nine is needed in three places: in the exchange, a second blocked center would close an eight-cycle, and a blocked center $h$ with $C_h=\{u,v\}$, $bu,pv\in E(G)$, would close the eight-cycle $b\,y\,f\,q\,p\,v\,h\,u\,b$; and the fourth-layer lemmas need girth nine. Our Lemmas~\ref{lem:exchange}, \ref{lem:three} and~\ref{lem:two} follow the proof of \cite[Lemma 4.3]{BK} closely, including its notation, and differ from it only at these points. A second blocked center is excluded by counting with well-ve-coveredness (Lemma~\ref{lem:exchange}), and, when two centers on the cycle have degree two, a blocked center of the second type is excluded by the case of three low centers (Lemma~\ref{lem:three}, which is the first case of the proof of \cite[Lemma 4.3]{BK}). The other change is Lemma~\ref{lem:one}, which needs only one center of degree two, and its use in Section~\ref{sec:proof} to show that a certain set in the fourth layer is independent. This replaces \cite[Lemma 4.1]{BK}, whose proof uses girth nine, and \cite[Lemma 4.2]{BK}, which depends on it.
+
+\section{Ingredients from B\"uy\"uk\c{c}olak and Kuenzel}\label{sec:ingredients}
+
+Throughout Sections~\ref{sec:ingredients}--\ref{sec:proof}, $G$ is a connected well-ve-covered graph with $\delta(G)\ge2$ and $g(G)\ge8$, and $s$ denotes the common size of its minimal independent ve-dominating sets. Note that $G$ contains a cycle, so $g(G)$ is finite.
+
+\begin{proposition}[{\cite[Proposition 3.4, Lemma 3.5, Corollary 3.6]{BK}}]\label{prop:efficient}
+$G$ has an efficient dominating set, every efficient dominating set has exactly $s$ vertices, and every independent dominating set with $s$ vertices is efficient.
+\end{proposition}
+
+\begin{proposition}[{\cite[Lemma 3.8]{BK}}]\label{prop:low}
+Every efficient dominating set of $G$ contains a vertex of degree two.
+\end{proposition}
+
+For a vertex $r$ let $L_i$ be the set of vertices at distance exactly $i$ from $r$, and $B_i=L_0\cup\dots\cup L_i$.
+
+\begin{proposition}[{\cite[Lemma 3.1]{BK}}]\label{prop:layer}
+For every vertex $r$, the induced subgraph $G[B_3]$ is a tree, and there is no independent set $P\subseteq L_4$ with $L_3\subseteq N(P)$.
+\end{proposition}
+
+\subsection*{Blocks}
+Fix an efficient dominating set $D$ (any one); its elements are called \emph{centers}. For $h\in D$ put $C_h=N(h)$, the \emph{block} of $h$. The sets $\{h\}\cup C_h$ partition $V(G)$, every non-center has exactly one neighbor in $D$, and $|C_h|=\dd(h)\ge2$. Each block is independent (an edge inside it would close a triangle), and between two different blocks $C_h$ and $C_j$ there is at most one edge: two such edges with a common end close a $4$-cycle through $j$ or $h$, and two disjoint ones close a $6$-cycle through $h$ and $j$ \cite[Lemma 3.7]{BK}. We use these facts, called the \emph{block rules}, without further mention.
+
+If $D'$ is another efficient dominating set, then $|D'|=|D|$ and $\sum_{h\in D}(\dd(h)+1)=|V(G)|=\sum_{h\in D'}(\dd(h)+1)$, so
+\begin{equation}\label{eq:degrees}
+\sum_{h\in D\setminus D'}\dd(h)=\sum_{h\in D'\setminus D}\dd(h).
+\end{equation}
+
+\subsection*{Aligned nine-cycles}
+A nine-cycle is \emph{aligned} (with $D$) if every third vertex of it is a center. We write such a cycle as
+\begin{equation}\label{eq:cycle}
+d\,a\,x\,e\,p\,q\,f\,y\,b\,d,\qquad d,e,f\in D,
+\end{equation}
+so that $a,b\in C_d$, $x,p\in C_e$ and $q,y\in C_f$, and $ax$, $pq$, $yb$ are the unique edges between the three blocks. A chord of a nine-cycle would create a cycle of length at most five, so aligned nine-cycles are chordless. Rotating the cycle by three positions, or reversing it, gives again a cycle of the form \eqref{eq:cycle}; so any two of the three centers can be placed in the positions of $d$ and $e$.
+
+\section{The Exchange}\label{sec:exchange}
+
+\begin{lemma}[{adapted from the proof of \cite[Lemma 4.3]{BK}}]\label{lem:exchange}
+Let \eqref{eq:cycle} be an aligned nine-cycle and let $t\in C_f\setminus\{q,y\}$. Put $T=\{a,b,p,t\}$ and $S=(D\setminus\{d,e,f\})\cup T$. Call a center $h\in D\setminus\{d,e,f\}$ \emph{blocked} if every vertex of $C_h$ has a neighbor in $T$. Then there is exactly one blocked center $h$. It has degree two, and its block $C_h=\{u,v\}$ satisfies either $au,\,tv\in E(G)$, or $bu,\,pv\in E(G)$.
+\end{lemma}
+
+\begin{proof}
+\emph{$S$ is independent.} The vertices $a,b$ lie in the independent block $C_d$. The other pairs in $T$ lie in different blocks among $C_d,C_e,C_f$, and none of them is one of the unique edges $ax$, $pq$, $yb$. A vertex of $T$ has no neighbor among the retained centers, since its only neighbor in $D$ is $d$, $e$ or $f$.
+
+\emph{$S$ is ve-dominating.} An edge with an end in $N[h]$ for a retained center $h$ is ve-dominated by $h$. Every other edge has both ends in $N[d]\cup N[e]\cup N[f]$. Edges at $d$, $e$, $f$ are ve-dominated by $a$, $p$, $t$ respectively, and the remaining such edges are $ax$, $pq$, $yb$, ve-dominated by $a$, $p$, $b$.
+
+\emph{Private edges of $T$.} Since $S$ is independent and $e,f$ have exactly one neighbor in $S$, the edges $ep$ and $ft$ are private for $p$ and $t$. For $ax$: the only vertex of $S$ in $N[a]$ is $a$, and a vertex of $S$ adjacent to $x$ would have to be $b$, $p$ or $t$. Here $bx$ is excluded by the block rules, $px$ because $C_e$ is independent, and $tx$ because it would close the seven-cycle $x\,a\,d\,b\,y\,f\,t\,x$. For $yb$: a vertex of $S\setminus\{b\}$ adjacent to $y$ would be $a$, $p$ or $t$; $ay$ and $py$ are excluded by the block rules (the $C_d$--$C_f$ edge is $yb$, the $C_e$--$C_f$ edge is $pq$), and $ty$ because $C_f$ is independent.
+
+\emph{Retained centers.} Let $h$ be a retained center. If some $u\in C_h$ has no neighbor in $T$, then $hu$ is private for $h$: no other vertex of $S$ lies in $N[h]$ or is adjacent to $u$. If $h$ is blocked, then every edge ve-dominated by $h$ has an end in $C_h$ (edges at $h$ end in $C_h$), so it is also ve-dominated by $T$.
+
+\emph{Blocked centers.} By the block rules, $a$ and $b$ together have at most one neighbor in $C_h$ (two would close a $4$- or $6$-cycle through $d$ and $h$), and each of $p$ and $t$ has at most one. The pairs $\{a,p\}$, $\{b,t\}$ and $\{p,t\}$ cannot both have a neighbor in $C_h$: joining the paths $a\,x\,e\,p$, $b\,y\,f\,t$, $p\,q\,f\,t$ with a path of length two or four through $C_h\cup\{h\}$ gives a cycle of length five or seven. Hence at most two vertices of $C_h$ have a neighbor in $T$, and if two do, the two neighbors in $T$ are $\{a,t\}$ or $\{b,p\}$. So a blocked center $h$ has $\dd(h)=|C_h|=2$, and $C_h=\{u,v\}$ with $au,tv\in E(G)$ or $bu,pv\in E(G)$.
+
+\emph{Counting.} Let $\mathcal B$ be the set of blocked centers. The set $S\setminus\mathcal B$ is independent. It is still ve-dominating, because every edge ve-dominated by a blocked center is ve-dominated by $T$. Each vertex of $S\setminus\mathcal B$ still has the private edge found above, since deleting vertices cannot destroy privacy. So $S\setminus\mathcal B$ is a minimal independent ve-dominating set with $s+1-|\mathcal B|$ vertices. As $G$ is well-ve-covered, $|\mathcal B|=1$.
+\end{proof}
+
+In \cite{BK}, a second blocked center is excluded by girth: two blocked centers $h,h'$ of the first type, with $C_h=\{u,v\}$ and $C_{h'}=\{u',v'\}$, would close the eight-cycle $a\,u\,h\,v\,t\,v'\,h'\,u'\,a$. At girth eight this cycle is allowed, and the equation $s+1-|\mathcal B|=s$ is used instead.
+
+\section{Aligned Nine-Cycles through Centers of Degree Two}\label{sec:cycles}
+
+\begin{lemma}[{\cite[proof of Lemma 4.3, first case]{BK}}]\label{lem:three}
+If all three centers of an aligned nine-cycle have degree two, then $G\cong C_9$.
+\end{lemma}
+
+\begin{proof}
+In the notation \eqref{eq:cycle}, the blocks of $d,e,f$ consist of the six non-center vertices of the cycle. The sets $(D\setminus\{d,e,f\})\cup\{a,p,y\}$ and $(D\setminus\{d,e,f\})\cup\{x,q,b\}$ are independent by the block rules, and they are dominating: $a,p,y$ dominate $\{d,a,x\}$, $\{e,p,q\}$, $\{f,y,b\}$, and $x,q,b$ dominate $\{e,x,a\}$, $\{f,q,p\}$, $\{d,b,y\}$. By Proposition~\ref{prop:efficient} they are efficient, and \eqref{eq:degrees} gives $\dd(a)+\dd(p)+\dd(y)=6=\dd(x)+\dd(q)+\dd(b)$. As $\delta(G)\ge2$, all nine vertices of the cycle have degree two, so the cycle is a connected component of $G$, and $G\cong C_9$ because $G$ is connected.
+\end{proof}
+
+\begin{lemma}[{adapted from the proof of \cite[Lemma 4.3]{BK}}]\label{lem:two}
+If at least two centers of an aligned nine-cycle have degree two, then $G\cong C_9$.
+\end{lemma}
+
+\begin{proof}
+Suppose $G\not\cong C_9$. We first prove the following claim.
+
+\smallskip
+\noindent\emph{Claim.} Let \eqref{eq:cycle} be an aligned nine-cycle with $\dd(d)=\dd(e)=2$ and $\ell=\dd(f)\ge3$. Then for every $t\in C_f\setminus\{y\}$ there is a center $h_t$ of degree two with $C_{h_t}=\{u_t,v_t\}$, $au_t\in E(G)$ and $v_tt\in E(G)$, where $h_q=e$, $u_q=x$, $v_q=p$; and $\dd(a)=\ell$, $\dd(y)=2$ and $\dd(v_t)=2$ for all $t\in C_f\setminus\{y\}$.
+
+\smallskip
+\noindent\emph{Proof of the claim.} Let $t\in C_f\setminus\{q,y\}$ and let $h$ be the blocked center of Lemma~\ref{lem:exchange}. If $C_h=\{u,v\}$ with $bu,pv\in E(G)$, then $d\,a\,x\,e\,p\,v\,h\,u\,b\,d$ is an aligned nine-cycle whose centers $d,e,h$ all have degree two, and Lemma~\ref{lem:three} gives $G\cong C_9$, which we excluded. So $au,tv\in E(G)$, and we set $h_t=h$, $u_t=u$, $v_t=v$. The definition for $t=q$ has the same properties, since $ax,pq\in E(G)$ and $\dd(e)=2$. The centers $h_t$, $t\in C_f\setminus\{y\}$, are distinct, since otherwise two edges would join one block to $C_f$.
+
+Let $D'$ be obtained from $D$ by removing $d$, $f$ and all $h_t$ ($t\in C_f\setminus\{y\}$), and adding $a$, $y$ and all $v_t$. The added vertices lie in different blocks, so $|D'|=|D|$. $D'$ is independent: $ay$ is excluded since $yb$ is the $C_d$--$C_f$ edge; $av_t$ since $au_t$ is the $C_d$--$C_{h_t}$ edge; $yv_t$ since $v_tt$ is the $C_{h_t}$--$C_f$ edge; an edge $v_tv_{t'}$ ($t\neq t'$) would close the seven-cycle $v_t\,h_t\,u_t\,a\,u_{t'}\,h_{t'}\,v_{t'}\,v_t$; and the added vertices have no neighbor among the retained centers. $D'$ is dominating: in the block of $d$, $a$ is added, $d\sim a$ and $b\sim y$; in the block of $h_t$, $v_t$ is added, $h_t\sim v_t$ and $u_t\sim a$; in the block of $f$, $y$ is added, $f\sim y$, and every $t\neq y$ is adjacent to $v_t$; the other blocks keep their centers. By Proposition~\ref{prop:efficient}, $D'$ is efficient. The removed centers have degree sum $2+\ell+2(\ell-1)=3\ell$. On the other side, $a$ is adjacent to $d$ and to the $\ell-1$ distinct vertices $u_t$, so $\dd(a)\ge\ell$, and the other $\ell$ added vertices have degree at least $2$. Now \eqref{eq:degrees} forces $\dd(a)=\ell$, $\dd(y)=2$ and $\dd(v_t)=2$ for all $t$. This proves the claim.
+
+\smallskip
+Now let an aligned nine-cycle have two centers of degree two. If its third center also has degree two, Lemma~\ref{lem:three} applies. Otherwise write it as \eqref{eq:cycle} with $\dd(d)=\dd(e)=2$ and $\ell=\dd(f)\ge3$, and take $h_t,u_t,v_t$ as in the claim.
+
+For each $t\in C_f\setminus\{y\}$, the cycle
+\[
+h_t\,u_t\,a\,d\,b\,y\,f\,t\,v_t\,h_t
+\]
+is an aligned nine-cycle of the form \eqref{eq:cycle} (with $h_t,d,f$ in the roles of $d,e,f$ and $t$ in the role of $y$). Its first two centers have degree two and the third has degree $\ell\ge3$, so the claim applied to it gives $\dd(t)=2$. Together with $\dd(y)=2$, every vertex of $C_f$ has degree two.
+
+Next apply the claim to the aligned nine-cycle $e\,x\,a\,d\,b\,y\,f\,q\,p\,e$ (with $e,d,f$ in the roles of $d,e,f$, $x$ in the role of $a$, and $q$ in the role of $y$). Since $\ell\ge3$ there is $t\in C_f\setminus\{q,y\}$. The claim gives a center $h'$ of degree two with $C_{h'}=\{u',v'\}$, $xu'\in E(G)$ and $v't\in E(G)$. As $N(t)=\{f,v_t\}$ and $v'$ is not a center, $v'=v_t$; hence $h'=h_t$, the unique center adjacent to $v_t$, and $u'=u_t$. So $x$ and $u_t$ are adjacent, and both are adjacent to $a$. Since $t\neq q$, $h_t\neq e$ and $u_t\neq x$, so $a\,x\,u_t$ is a triangle, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:one}
+If some center of an aligned nine-cycle has degree two, then $G\cong C_9$.
+\end{lemma}
+
+\begin{proof}
+Suppose $G\not\cong C_9$, and write the cycle as \eqref{eq:cycle} with $\dd(d)=2$. By Lemma~\ref{lem:two}, $\dd(e),\dd(f)\ge3$. Choose $t\in C_f\setminus\{q,y\}$ and let $h$ be the blocked center of Lemma~\ref{lem:exchange}, so $\dd(h)=2$ and $C_h=\{u,v\}$. If $au,tv\in E(G)$, then $d\,a\,u\,h\,v\,t\,f\,y\,b\,d$ is an aligned nine-cycle with the two centers $d,h$ of degree two. If $bu,pv\in E(G)$, then $d\,a\,x\,e\,p\,v\,h\,u\,b\,d$ is one, again with $d,h$ of degree two. Both contradict Lemma~\ref{lem:two}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+We follow the proof of \cite[Theorem 4.4]{BK}, with Lemma~\ref{lem:one} in place of \cite[Lemmas 4.1 and 4.2]{BK}. Suppose $G\not\cong C_9$. Let $D$ be an efficient dominating set (Proposition~\ref{prop:efficient}) and let $r\in D$ have degree two (Proposition~\ref{prop:low}); write $N(r)=\{b,c\}$ and use the layers $L_i$ about $r$. By Proposition~\ref{prop:layer}, $G[B_3]$ is a tree; in particular there are no edges inside $L_2$ or inside $L_3$. Distinct centers are at distance at least three, so no center other than $r$ lies in $L_1\cup L_2$.
+
+Put $Q=D\cap L_3$ and $P_0=D\cap L_4$. A vertex of $L_3\setminus Q$ has its center in $L_2\cup L_3\cup L_4$; not in $L_2$ (no centers there) and not in $L_3$ (no edges inside $L_3$). So $P_0$ dominates $L_3\setminus Q$.
+
+Let $Y=N(Q)\cap L_4$. Each $y\in Y$ is a non-center whose center lies in $Q$, so $Y\cap P_0=\emptyset$ and there are no edges between $Y$ and $P_0$. We claim that $Y$ is independent. Suppose $yy'$ is an edge with $y,y'\in Y$, and let $z,z'\in Q$ be the centers of $y,y'$. If $z=z'$ there is a triangle. If the tree paths from $z$ and $z'$ to $r$ pass through the same neighbor of $r$, the tree distance between $z$ and $z'$ is at most four, and together with the path $z\,y\,y'\,z'$ (whose inner vertices lie outside $B_3$) it gives a cycle of length at most seven. Otherwise, with $z_1,z_1'\in L_2$ the parents of $z,z'$,
+\[
+r\,b\,z_1\,z\,y\,y'\,z'\,z_1'\,c\,r
+\]
+(up to exchanging $b$ and $c$) is an aligned nine-cycle with centers $r,z,z'$, and $\dd(r)=2$. This contradicts Lemma~\ref{lem:one}. So $Y$ is independent.
+
+Hence $P=P_0\cup Y\subseteq L_4$ is independent. Every $z\in Q$ has exactly one neighbor in $B_3$ (its parent), so by $\delta(G)\ge2$ it has a neighbor in $L_4$, which lies in $Y$. Therefore $L_3\subseteq N(P)$, contradicting Proposition~\ref{prop:layer}. This proves Theorem~\ref{thm:main}. \qed
+
+\section{Computational Checks}\label{sec:computation}
+
+The proof does not depend on computation. The following checks were run, and the programs are included as ancillary files.
+\begin{itemize}
+\item A program \texttt{vecheck.cpp} searches for all minimal independent ve-dominating sets of a graph by branching on an uncovered edge. It was tested against direct enumeration of all vertex subsets on all $33{,}868$ labelled graphs with at most six vertices (including, in this test only, the graph with no vertices); the output of its \texttt{-{}-selftest} run is in \texttt{vecheck-selftest.txt}. A generator by ear additions with canonical labelling (\texttt{exhaustive.py}, with \texttt{experiments.py}) produced $24{,}686$ connected graphs with minimum degree at least two and girth exactly eight on at most $21$ vertices. For each of them the search finished without a cutoff and found minimal independent ve-dominating sets of two different sizes, so none is well-ve-covered; the per-graph results are in \texttt{exhaustive\_21.jsonl.gz}. That the generator finds every such graph was cross-checked only up to $16$ vertices, against the second program below.
+\item A separate check (\texttt{independent\_check.cpp}, \texttt{independent\_suite.py}), written without access to the first programs, enumerates all independent sets with no pruning. It regenerated all connected graphs with minimum degree at least two and girth at least eight on at most $16$ vertices ($115$ isomorphism classes, of which $87$ have girth eight, matching the first search), found that $C_9$ is the only well-ve-covered one, and, on every aligned nine-cycle it found in these graphs and in $178$ targeted test graphs of girth at least eight, checked the independence, ve-domination, private edges and blocker classification asserted in Lemma~\ref{lem:exchange} (for every $t$ it allows) and the replacement sets of Lemma~\ref{lem:three} (when all three centers have degree two); in the same graphs it checked the layer construction at every center of degree two.
+\end{itemize}
+
+\section{Formal Verification}\label{sec:lean}
+
+The corollary, that is, Conjecture~\ref{conj}, has been formalized in Lean~4 \cite{Lean4} with Mathlib \cite{Mathlib}. The ancillary file \texttt{well-ve-covered-girth-eight.lean} (3814 lines, SHA-256 \texttt{cc2fa0bf\ldots 3ba95}) defines ve-domination, minimal independent ve-dominating sets and well-ve-coveredness as in the introduction, and proves
+a theorem \texttt{main} stating that for every finite type $V$ and simple graph $G$ on $V$, if $G$ is connected, every vertex has degree at least $2$ and \texttt{G.girth = 8}, then $G$ is not well-ve-covered. Here \texttt{SimpleGraph.girth} is the length of a shortest cycle and is $0$ for an acyclic graph, so \texttt{G.girth = 8}, and the hypothesis $8\le\texttt{G.girth}$ of the intermediate lemmas below, also says that $G$ has a cycle. The proof follows Sections~\ref{sec:ingredients}--\ref{sec:proof} and Appendix~\ref{app}: an efficient dominating set, a low center, the exchange around aligned nine-cycles, and the layer obstruction. Where its intermediate lemmas need a bound on the girth, they assume $8\le\texttt{G.girth}$, and they assume connectivity, a lower bound on the degrees and well-ve-coveredness only where these are used. The file does not formalize the conclusion $G\cong C_9$: its lemmas for Lemmas~\ref{lem:three}, \ref{lem:two} and~\ref{lem:one} conclude \texttt{G.girth = 9} instead, and its lemmas for the claim in the proof of Lemma~\ref{lem:two} assume $\texttt{G.girth}\ne9$ in place of $G\not\cong C_9$. The theorem \texttt{main} combines them with \texttt{G.girth = 8}. We compiled a copy of exactly this file with \texttt{\#print axioms} appended, using Lean v4.33.1 and Mathlib at commit \texttt{0df444a360eaa60ab8c11dca51a86af692955474}: the compile exited with code $0$, with no error and no \texttt{sorry}, and the axioms of \texttt{main} are only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The full SHA-256 of the Lean file is
+\begin{center}\texttt{\scriptsize cc2fa0bf7d5473c663189d0d0cbe17ba4426cf8b8cdaa49875070693cbe3ba95}\end{center}
+The file is also in the repository \url{https://github.com/EHRobinson/smac-preprints}, folder \path{papers/well-ve-covered-girth-eight/anc}.
+
+\section*{AI Use and Verification}
+
+
+
+Codex (OpenAI), running the model \texttt{gpt-6-astra}, found the proof, wrote the proofs of the ingredients in Appendix~\ref{app}, wrote the programs of Section~\ref{sec:computation}, refereed the proof as first written up, and reduced the Lean proof to seven lemmas. Codex (OpenAI), running the model \texttt{gpt-6.2-astra}, checked the Lean statement of Conjecture~\ref{conj} against \cite{BK}.
+
+Claude Opus 5.5 (Anthropic) coordinated the work, wrote the Lean statement, proved the seven lemmas in Lean, did the literature review, wrote the first draft and revised the article. Claude Sonnet 5.5 (Anthropic) wrote the first list of the article's claims and their support and revised the article.
+
+Claude Opus 5.5 (Anthropic) and Claude Sonnet 5.5 (Anthropic) reviewed the article as hostile referee, red team and reference checker, and Claude Opus 5.5 reviewed the Lean file. Gemini 4 Carbon High (Google) reviewed the article as a hostile referee.
+
+Edward Heath Robinson directed the project and takes responsibility for this article's content and its release. Comments, questions and corrections are welcome as issues at \url{https://github.com/EHRobinson/smac-preprints/issues}. No human has checked the proofs line by line. Corollary~\ref{cor:conj} rests on the Lean proof (Section~\ref{sec:lean}).
+
+
+
+\appendix
+
+\section{Proofs of the Ingredients}\label{app}
+
+The arguments in this appendix are adapted from \cite{BK}. Throughout, $G$ is a well-ve-covered graph with $g(G)\ge8$ and no isolated vertices, and $s$ is the common size of its minimal independent ve-dominating sets; for Propositions~\ref{prop:low} and~\ref{prop:layer} we assume, as in Section~\ref{sec:ingredients}, that $G$ is connected and $\delta(G)\ge2$. The private-edge criterion of Section~1 holds for every graph. Minimal independent ve-dominating sets exist (a maximal independent set is dominating, hence ve-dominating, and contains a minimal ve-dominating subset, which is independent). Any independent ve-dominating set contains a minimal one, so \emph{an independent ve-dominating set with fewer than $s$ vertices is impossible, and one with exactly $s$ vertices is minimal}. We use this repeatedly.
+
+\subsection{Proof of Proposition~\ref{prop:efficient}}
+Among the minimal independent ve-dominating sets, let $\mathcal D$ be those with $|N[D]|$ maximum. For $D\in\mathcal D$ put $Z=V(G)\setminus N[D]$; for $v\in D$ put $E_v=\{p\notin D: N(p)\cap D=\{v\}\}$ and $A_v=\{p\in E_v:N(p)\cap Z\neq\emptyset\}$. Then $Z$ is independent (an edge inside $Z$ would not be ve-dominated), and each $E_v$ is independent (no triangles). An edge $vp$ with $p\in E_v$ is private for $v$, and every private edge of $v$ has an end in $E_v$; so $E_v\neq\emptyset$.
+
+\emph{(a) Singleton swap.} If $E_v=\{p\}$, then $D'=(D\setminus\{v\})\cup\{p\}$ is independent, and $N[D']\supseteq N[D]$, because $p$ dominates $v$ and every other neighbor of $v$ has a second neighbor in $D$. So $D'$ is ve-dominating with $s$ vertices, hence minimal, and $D'\in\mathcal D$ with $N[D']=N[D]$. In particular $p$ has no neighbor in $Z$.
+
+\emph{(b) No $A_v$ has exactly one element.} Suppose otherwise, and among all pairs $(D,v)$ with $D\in\mathcal D$ and $|A_v|=1$ choose one with $|E_v|$ minimal. Write $A_v=\{p\}$. By (a), $|E_v|\ge2$. First, no $q\in E_v\setminus\{p\}$ is adjacent to a vertex $t$ with $E_d=\{t\}$ for some $d\in D\setminus\{v\}$. Otherwise swap $d$ for $t$ as in (a). Then $Z$ is unchanged, $q$ leaves $E_v$, no other vertex of $E_v$ leaves (it would be a second neighbor of $t$ in $E_v$, giving a $4$-cycle through $v$ and $t$), and no vertex $w$ joins (it would be adjacent to $v$ and $d$, giving the $5$-cycle $v\,w\,d\,t\,q\,v$). So $A_v$ is still $\{p\}$ while $E_v$ is smaller, contradicting the choice.
+
+Now choose $z\in N(p)\cap Z$ and $q\in E_v\setminus\{p\}$, and let $D''=(D\setminus\{v\})\cup\{z,q\}$. It is independent ($zq$ would give the $4$-cycle $v\,p\,z\,q\,v$). Only vertices of $E_v\setminus\{p,q\}$ and of $Z$ can be undominated by $D''$, and these form an independent set because no vertex of $E_v\setminus\{p\}$ has a neighbor in $Z$; so $D''$ is ve-dominating. The edges $pz$ and $vq$ are private for $z$ and $q$. Let $d\in D\setminus\{v\}$. If $E_d=\{t\}$, then $t$ is adjacent neither to $z$ (by (a)) nor to $q$ (by the previous paragraph), so $dt$ stays private. If $|E_d|\ge2$, then each of $z,q$ has at most one neighbor in $E_d$ (two would give a $4$-cycle through $d$), and if they covered all of $E_d$ then $E_d=\{u,w\}$ with $qu,zw\in E(G)$, giving the $7$-cycle $v\,q\,u\,d\,w\,z\,p\,v$. So some $u\in E_d$ has no neighbor in $\{z,q\}$, and $du$ is private. Thus $D''$ is a minimal independent ve-dominating set with $s+1$ vertices, a contradiction.
+
+\emph{(c) Every $A_v$ is empty.} Otherwise choose $(D,v)$, $D\in\mathcal D$, with $\alpha=|A_v|>0$ minimal; by (b), $\alpha\ge2$. Write $A_v=\{p_1,\dots,p_\alpha\}$, choose $z_i\in N(p_i)\cap Z$ for $2\le i\le \alpha$, and let $X=\{p_1,z_2,\dots,z_\alpha\}$ and $D'''=(D\setminus\{v\})\cup X$. The $z_i$ are distinct, and $p_iz_j\notin E(G)$ for $i\neq j$; either failure gives a $4$-cycle through $v$. So $D'''$ is independent, and as in (b) it is ve-dominating, since only vertices of $Z\cup(E_v\setminus A_v)$ can be undominated. The edges $vp_1$ and $p_iz_i$ are private for $p_1$ and $z_i$. Let $d\in D\setminus\{v\}$. If $E_d=\{t\}$ and $t$ has a neighbor in $X$, that neighbor is $p_1$ by (a); swapping $d$ for $t$ removes exactly $p_1$ from $E_v$ (by the $4$- and $5$-cycle arguments of (b)) and leaves $A_v=\{p_2,\dots,p_\alpha\}$, contradicting minimality of $\alpha$. If $|E_d|\ge2$ and every member of $E_d$ has a neighbor in $X$: no vertex of $X$ has two neighbors in $E_d$; if $p_1$ had a neighbor $u\in E_d$, another member $w$ would have a neighbor $z_i$, giving the $7$-cycle $v\,p_1\,u\,d\,w\,z_i\,p_i\,v$; so the members of $E_d$ have distinct neighbors among the $z_i$, whence $A_d=E_d$ and $2\le|A_d|\le \alpha-1$, again contradicting minimality. So every $d\in D\setminus\{v\}$ keeps a private edge, and $D'''$ is a minimal independent ve-dominating set with $s+\alpha-1>s$ vertices, a contradiction.
+
+\emph{(d) $D$ is dominating.} Suppose $z\in Z$. As $z$ is not isolated, it has a neighbor $q$, with $q\notin D\cup Z$. Let $U=N(q)\cap D$. If $U=\{v\}$ then $q\in A_v$, contrary to (c); so $|U|\ge2$. The set $D^*=(D\setminus U)\cup\{q\}$ is independent. A vertex undominated by $D^*$ lies in $Z$ or in $E_u$ for some $u\in U$ (two members of $U$ have no common neighbor other than $q$, by girth). These vertices form an independent set: there are no edges from any $E_u$ to $Z$ by (c), and an edge between $E_u$ and $E_{u'}$, $u\neq u'$, would give a $5$-cycle through $q$. So $D^*$ is an independent ve-dominating set with $s-|U|+1<s$ vertices, which is impossible.
+
+\emph{(e) Efficiency.} Let $D$ be an independent dominating set with $s$ vertices, and suppose some $x\notin D$ has a set $U=N(x)\cap D$ with $|U|\ge2$. Then $D'=(D\setminus U)\cup\{x\}$ is independent with fewer than $s$ vertices. It is ve-dominating: an edge $ab$ not ve-dominated by $D'$ has $a,b\notin D\cup\{x\}$ and all their neighbors in $D$ inside $U$; if $a,b$ share such a neighbor there is a triangle, and otherwise there is a $5$-cycle through $x$. This is impossible, so $D$ is efficient. By (d) such a $D$ exists. Finally, every dominating set meets each of the disjoint sets $N[d]$, $d\in D$, so every efficient dominating set has $\gamma(G)$ vertices, where $\gamma(G)$ is the domination number; the efficient set $D$ found above has $s$ vertices, so $\gamma(G)=s$ and every efficient dominating set has $s$ vertices. \qed
+
+\subsection{Proof of Proposition~\ref{prop:low}}
+Let $D$ be efficient and suppose every center has degree at least three. Every non-center has a neighbor outside $D$, since it has exactly one neighbor in $D$ and degree at least two. Fix $d\in D$, distinct $a,b\in C_d$, and edges $ax$, $by$ with $x,y\notin D$; by the block rules $x\in C_e$, $y\in C_f$ with $d,e,f$ distinct. Choose $z\in C_e\setminus\{x\}$ and $w\in C_f\setminus\{y\}$ as follows. If there is no $C_e$--$C_f$ edge, choose them arbitrarily. If the $C_e$--$C_f$ edge is $z_0w_0$, then $z_0\neq x$ and $w_0\neq y$ (otherwise there is a $5$- or $7$-cycle through $a,d,b$), and we take $z=z_0$ and $w\in C_f\setminus\{y,w_0\}$, using $|C_f|\ge3$. Let $S=(D\setminus\{d,e,f\})\cup\{a,b,z,w\}$. It is independent: $zw\notin E(G)$ by the choice of $z,w$, and the other pairs are excluded by the block rules as in Lemma~\ref{lem:exchange}. It is ve-dominating: as in Lemma~\ref{lem:exchange}, with the $C_e$--$C_f$ edge $z_0w_0$, if there is one, ve-dominated by $z=z_0$. Moreover, $ax$, $by$, $ez$, $fw$ are private for $a,b,z,w$ (the only new contacts to exclude, $xw$ and $yz$, would give the $7$-cycles $x\,a\,d\,b\,y\,f\,w\,x$ and $y\,b\,d\,a\,x\,e\,z\,y$). For a retained center $h$, the vertices $a,b$ together have at most one neighbor in $C_h$, $z$ and $w$ at most one each, and neither $\{a,z\}$ nor $\{b,w\}$ can both have one (a $5$- or $7$-cycle through $a\,x\,e\,z$ or $b\,y\,f\,w$). So at most two vertices of $C_h$ have neighbors in $\{a,b,z,w\}$, and since $|C_h|\ge3$, $h$ keeps a private edge. Thus $S$ is a minimal independent ve-dominating set with $s+1$ vertices, a contradiction. \qed
+
+\subsection{Proof of Proposition~\ref{prop:layer}}
+A non-tree edge inside $B_3$ would close a cycle of length at most seven, so $G[B_3]$ is a tree; each vertex of $L_3$ has exactly one neighbor in $B_3$, hence at least one in $L_4$. Suppose $P\subseteq L_4$ is independent with $L_3\subseteq N(P)$. Extend $P$ to a maximal independent set $A$ of $G-B_3$. Then $\{r\}\cup A$ is independent and ve-dominating: $r$ ve-dominates the edges meeting $B_1$, $A$ dominates every vertex outside $B_3$, and every edge between $L_2$ and $L_3$ has its $L_3$ end adjacent to $P$. Choose $A'\subseteq A$ inclusion-minimal such that $\{r\}\cup A'$ is still ve-dominating, so each $q\in A'$ has a private edge for $\{r\}\cup A'$ (otherwise $q$ could be removed from $A'$).
+
+Let $T=N(r)\cup A'$. It is independent and ve-dominating, since every edge ve-dominated by $r$ has an end in $N[r]$. Each $a\in N(r)$ has a child $z_a\in L_2$, and $az_a$ is private for $a$ in $T$. Let $q\in A'$ with private edge $e_q$ for $\{r\}\cup A'$. If $e_q$ is not private for $q$ in $T$, it is ve-dominated by some $a\in N(r)$ but not by $r$, so $e_q=tx$ with $t\in L_2$ and $x\in L_3$; as $q\notin B_3$ ve-dominates $tx$, $q\in L_4$ and $qx\in E(G)$. Then $qx$ is private for $q$ in $T$: no other vertex of $A'$ is adjacent to $q$ (independence) or to $x$ (privacy of $tx$), and no vertex of $N(r)$ is within distance one of $q$ or $x$. So $T$ is a minimal independent ve-dominating set with $|A'|+\dd(r)\ge|A'|+2$ vertices, while $\{r\}\cup A'$ contains one with at most $|A'|+1$ vertices. This contradicts well-ve-coveredness. \qed
+
+\begin{thebibliography}{99}
+
+\bibitem{BCM}
+R.~Boutrig, M.~Chellali and N.~Meddah,
+\emph{Well ve-covered graphs},
+Commun. Comb. Optim. \textbf{10} (2025), no.~1, 69--78, doi:10.22049/cco.2023.28186.1469.
+
+\bibitem{BK}
+Y.~B\"uy\"uk\c{c}olak and K.~Kuenzel,
+\emph{Girth bounds for well-ve-covered graphs},
+arXiv:2612.08962v1, 2026.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, \emph{The Lean~4 theorem prover and programming language}, in Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ \textbf{12699}, Springer, 2021, 625--635.
+
+\bibitem{Mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, in Proceedings of CPP 2020, ACM, 2020, 367--381.
+\bibitem{Mogensen} I.~Mogensen, \emph{No well-ve-covered graph of minimum degree at least two has girth eight}, Zenodo, 7 December 2026, doi:10.5281/zenodo.24965549 (note with a verification program, marked as unrefereed), also posted on GitHub on 8 December 2026 at \url{https://github.com/ianmogensen/math-notes}; status checked 16 December 2026. \bibitem{He} Z.~He, \emph{The girth-eight gap for well-ve-covered graphs}, Zenodo, 9 December 2026, doi:10.5281/zenodo.25025204; status checked 16 December 2026. \bibitem{Sniper} FlareZ123 (GitHub user), \emph{sniper}, GitHub repository, directory \texttt{problems/well-ve-covered-girth}, \url{https://github.com/FlareZ123/sniper}, proof committed 9 December 2026 and Lean file 10 December 2026; status checked 16 December 2026. \bibitem{MathKiller} octopus-sios (GitHub user), \emph{math-killer}, GitHub repository, entry 40, directory \texttt{results/well-ve-covered-girth} and file \texttt{lean/Conjectures/WellVeCoveredGirth.lean}, \url{https://github.com/octopus-sios/math-killer}, committed 12 December 2026; status checked 16 December 2026. \bibitem{DrEli} DrEli7 (GitHub user), \emph{Well-ve-covered graphs of girth at least eight}, research note XVIII, file \texttt{papers/girth-eight.md} in the GitHub repository \emph{discrete-proof-notes}, \url{https://github.com/DrEli7/discrete-proof-notes}, committed 12 December 2026; status checked 16 December 2026. \bibitem{Saku} sakusakushiitake (GitHub user), \emph{well-ve-covered-girth-eight}, GitHub repository, \url{https://github.com/sakusakushiitake/well-ve-covered-girth-eight}, created 13 December 2026; status checked 16 December 2026. \bibitem{Palomar} Y.~Tsuzuki (GitHub user Ninjaxin), \emph{palomar-proofs}, GitHub repository, branch \texttt{arxiv-2612-08962-well-ve-covered}, \url{https://github.com/Ninjaxin/palomar-proofs}, committed 13 December 2026; status checked 16 December 2026. \bibitem{Perrault} C.~Perrault and Gemini Carbon 4, \emph{No connected well-ve-covered graph of minimum degree at least two has girth eight}, paper and Lean files, \url{https://charles-perrault.github.io/mathematical-proofs/girth-eight/} (GitHub repository Charles-Perrault/Charles-Perrault.github.io, folder \path{mathematical-proofs/girth-eight}), published 14 December 2026, 02:43:56 UTC; status checked 16 December 2026. \bibitem{Eucaristo} Matthew-Eucaristo (GitHub user), \emph{well-ve-covered-girth-eight}, GitHub repository, \url{https://github.com/Matthew-Eucaristo/well-ve-covered-girth-eight}, created 14 December 2026, now archived and continued in \url{https://github.com/Matthew-Eucaristo/math-problems}, folder \path{problems/well-ve-covered-girth-eight}; status checked 16 December 2026.
+\end{thebibliography}
+
+\end{document}

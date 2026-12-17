@@ -1,0 +1,2 @@
+# Command: g++ -O2 -std=c++17 -o vecheck vecheck.cpp && ./vecheck --selftest   (vecheck.cpp sha256 eaace0563d624c92f1089f219325c1f85ba6f2433f77ae080600025ac607021f)
+{"selftest_graphs":33868,"max_n":6,"result":"PASS: complete histogram agrees with subset enumeration"}
